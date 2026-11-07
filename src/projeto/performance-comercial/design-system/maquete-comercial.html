@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Maquete Comercial</title>
+<meta name="viewport" content="width=1280">
+<style>
+/* ---- Tokens do design system (fonte única; as medidas HTML repetem estes valores) ---- */
+:root{
+  --fundo:#0A1A4A; --menu:#0D1F55; --painel:#0F2557; --painel-elevado:#15306A; --painel-hover:#1C3A7A;
+  --borda:rgba(255,255,255,.10);
+  --texto:#FFFFFF; --texto-2:#C9CCE0; --texto-3:#9AA3B5;
+  --acento:#3987E5; --acento-claro:#86B6EF;
+  --positivo:#3FB950; --negativo:#FF6B6B; --atencao:#E3B341;
+  --cat-1:#3987E5; --cat-2:#D95926; --cat-3:#199E70; --cat-4:#9085E9; --cat-5:#D55181;
+  --raio:12px; --raio-sm:8px; --esp-1:4px; --esp-2:8px; --esp-3:12px; --esp-4:16px;
+  --fs-titulo-pag:26px; --fs-valor:26px; --fs-titulo:14px; --fs-texto:13px; --fs-detalhe:12px; --fs-legenda:11px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#050d26;font-family:"Segoe UI",system-ui,sans-serif;color:var(--texto)}
+.pagina{position:relative;width:1280px;height:720px;background:var(--fundo);overflow:hidden;margin:0 auto}
+.abs{position:absolute}
+/* Menu lateral (botões nativos: ícone + nome) */
+.menu{left:0;top:0;width:112px;height:720px;background:var(--menu);border-right:1px solid var(--borda)}
+.logo{left:28px;top:16px;width:56px;height:56px;border-radius:var(--raio);background:var(--painel-elevado);display:grid;place-items:center}
+.nav{left:12px;width:88px;height:64px;border-radius:var(--raio);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--texto-2);font-size:var(--fs-legenda)}
+.nav svg{width:22px;height:22px}
+.nav.ativo{background:var(--acento);color:#fff}
+/* Cabeçalho */
+.titulo-pag{left:128px;top:14px;font-size:var(--fs-titulo-pag);font-weight:600;line-height:34px}
+.sub-pag{left:128px;top:50px;font-size:var(--fs-detalhe);color:var(--texto-3)}
+.seletor{left:1064px;top:24px;width:200px;height:40px;border-radius:var(--raio-sm);background:var(--painel-elevado);border:1px solid var(--borda);display:flex;align-items:center;gap:8px;padding:0 12px;font-size:var(--fs-texto);color:var(--texto-2)}
+/* Painel */
+.painel{background:var(--painel);border:1px solid var(--borda);border-radius:var(--raio);padding:var(--esp-3) var(--esp-4)}
+.cab{display:flex;align-items:center;gap:8px;font-size:var(--fs-titulo);font-weight:600;margin-bottom:var(--esp-2)}
+.cab svg{width:20px;height:20px;color:var(--acento)}
+.cab .dir{margin-left:auto;font-weight:400;font-size:var(--fs-legenda);color:var(--texto-3)}
+/* KPI */
+.kpi{display:flex;gap:var(--esp-4)}
+.kpi .rot{font-size:var(--fs-texto);color:var(--texto-2)}
+.kpi .val{font-size:var(--fs-valor);font-weight:600;line-height:32px}
+.kpi .cmp{font-size:var(--fs-texto);font-weight:600;margin-top:2px}
+.kpi .det{font-size:var(--fs-detalhe);color:var(--texto-2);margin-top:2px}
+.meta{margin-left:auto;width:120px;border-left:1px solid var(--borda);padding-left:var(--esp-3)}
+.meta .r{font-size:var(--fs-legenda);color:var(--texto-3)}
+.meta .v{font-size:var(--fs-texto);font-weight:600;margin:2px 0 6px}
+.barra{height:6px;border-radius:3px;background:var(--painel-hover);overflow:hidden}
+.barra i{display:block;height:100%;border-radius:3px}
+.selo{display:inline-block;margin-top:6px;font-size:var(--fs-legenda);font-weight:600;padding:1px 8px;border-radius:10px;color:#0A1A4A}
+.pos{color:var(--positivo)} .neg{color:var(--negativo)} .neu{color:var(--texto-2)} .atn{color:var(--atencao)}
+/* Ranking */
+.rk{display:grid;grid-template-columns:18px 1fr 92px 40px;align-items:center;gap:8px;height:28px;font-size:var(--fs-texto)}
+.rk .n{color:var(--texto-3);font-weight:600}
+.rk .b{grid-column:2/4;height:4px;border-radius:2px;background:var(--painel-hover);margin-top:-6px}
+.rk .b i{display:block;height:100%;border-radius:2px;background:var(--acento)}
+.rk .p{text-align:right;color:var(--texto-2);font-size:var(--fs-detalhe)}
+.alterna{display:flex;border-radius:14px;background:var(--painel-hover);padding:2px;font-weight:400;font-size:var(--fs-legenda)}
+.alterna span{padding:3px 10px;border-radius:12px;color:var(--texto-2)} .alterna .on{background:var(--acento);color:#fff}
+/* Barras de categoria */
+.cat{display:grid;grid-template-columns:96px 1fr 56px;align-items:center;gap:8px;height:34px;font-size:var(--fs-texto)}
+.cat .t{height:14px;border-radius:0 4px 4px 0;background:var(--cat-1)}
+.cat .v{text-align:right;color:var(--texto-2);font-size:var(--fs-detalhe)}
+/* Insight */
+.ins{display:flex;gap:10px;margin-bottom:6px;line-height:16px}
+.ins .ic{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--painel-hover)}
+.ins b{display:block;font-size:var(--fs-texto)} .ins span{font-size:var(--fs-detalhe);color:var(--texto-2)}
+.nota{position:absolute;font-size:10px;color:var(--texto-3);background:rgba(10,26,74,.85);border:1px dashed var(--texto-3);border-radius:4px;padding:1px 6px}
+</style>
+</head>
+<body>
+<div class="pagina">
+  <!-- Menu lateral -->
+  <div class="abs menu"></div>
+  <div class="abs logo"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#86B6EF" stroke-width="2.4" stroke-linecap="round"><path d="M5 19V13M10 19V9M15 19V11M20 19V5"/></svg></div>
+  <div class="abs nav" style="top:96px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9h-5v-6h-6v6H4z"/></svg>Capa</div>
+  <div class="abs nav ativo" style="top:168px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 20V12M10 20V6M15 20V10M20 20V14"/></svg>Comercial</div>
+  <div class="abs nav" style="top:240px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7M9 19h4"/></svg>Analítico</div>
+  <div class="abs nav" style="top:312px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>Mapa Calor</div>
+  <div class="abs nav" style="top:384px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Vendedores</div>
+
+  <!-- Cabeçalho -->
+  <div class="abs titulo-pag">Performance Comercial</div>
+  <div class="abs sub-pag">jan/2018 a abr/2021 · dados fictícios</div>
+  <div class="abs seletor"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Todos os anos <span style="margin-left:auto">▾</span></div>
+  <span class="nota" style="left:1064px;top:68px">segmentação nativa</span>
+
+  <!-- KPIs -->
+  <div class="abs painel" style="left:128px;top:88px;width:368px;height:108px">
+    <div class="kpi"><div><div class="rot">Faturamento</div><div class="val">R$ 2,43 bi</div><div class="cmp neu">Escolha um ano para comparar</div></div>
+      <div class="meta"><div class="r">Meta comparável</div><div class="v">R$ 2,86 bi</div><div class="barra"><i style="width:84.9%;background:var(--negativo)"></i></div><span class="selo" style="background:var(--negativo)">84,9 %</span></div></div>
+  </div>
+  <div class="abs painel" style="left:512px;top:88px;width:368px;height:108px">
+    <div class="kpi"><div><div class="rot">Resultado</div><div class="val">R$ 711,4 mi</div><div class="cmp neu">Escolha um ano para comparar</div><div class="det">Sem meta de resultado nos dados</div></div></div>
+  </div>
+  <div class="abs painel" style="left:896px;top:88px;width:368px;height:108px">
+    <div class="kpi"><div><div class="rot">Margem líquida</div><div class="val">29,24 %</div><div class="cmp neu">Escolha um ano para comparar</div><div class="det">Resultado ÷ faturamento</div></div></div>
+  </div>
+  <span class="nota" style="left:128px;top:198px">os 3 indicadores: medida HTML (evolução da 67)</span>
+
+  <!-- Evolução -->
+  <div class="abs painel" style="left:128px;top:212px;width:752px;height:240px">
+    <div class="cab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 17l6-6 4 4 8-8"/></svg>Evolução do faturamento<span class="dir"><span style="color:var(--acento)">━</span> Faturamento &nbsp; <span style="color:var(--texto-2)">┅</span> Meta comparável</span></div>
+    <svg width="718" height="180" viewBox="0 0 718 180">
+      <g stroke="#1C3A7A" stroke-dasharray="2 4"><line x1="40" y1="20" x2="710" y2="20"/><line x1="40" y1="70" x2="710" y2="70"/><line x1="40" y1="120" x2="710" y2="120"/></g>
+      <line x1="40" y1="160" x2="710" y2="160" stroke="#9AA3B5" stroke-opacity=".4"/>
+      <path d="M50 120 L95 110 L140 104 L185 98 L230 86 L275 74 L320 66 L365 60 L410 92 L455 124 L500 118 L545 112 L590 100 L635 92 L680 84" fill="none" stroke="#3987E5" stroke-width="2"/>
+      <path d="M50 108 L680 78" fill="none" stroke="#C9CCE0" stroke-width="1.5" stroke-dasharray="6 4"/>
+      <g fill="#9AA3B5" font-size="11" text-anchor="middle"><text x="95" y="176">2018</text><text x="275" y="176">2019</text><text x="455" y="176">2020</text><text x="635" y="176">2021 (jan–abr)</text></g>
+    </svg>
+    <span class="nota" style="right:12px;bottom:8px;position:absolute">visual nativo de linhas — esboço, não são os dados</span>
+  </div>
+
+  <!-- Cidades -->
+  <div class="abs painel" style="left:896px;top:212px;width:368px;height:240px">
+    <div class="cab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Cidades<span class="dir"><span class="alterna"><span class="on">Faturamento</span><span>Margem</span></span></span></div>
+    <div class="rk"><span class="n">1</span><span>Petrópolis</span><span>R$ 186,7 mi</span><span class="p">7,7 %</span></div><div class="rk" style="height:6px"><span></span><span class="b"><i style="width:100%"></i></span></div>
+    <div class="rk"><span class="n">2</span><span>Varginha</span><span>R$ 158,8 mi</span><span class="p">6,5 %</span></div><div class="rk" style="height:6px"><span></span><span class="b"><i style="width:85%"></i></span></div>
+    <div class="rk"><span class="n">3</span><span>Contagem</span><span>R$ 151,9 mi</span><span class="p">6,2 %</span></div><div class="rk" style="height:6px"><span></span><span class="b"><i style="width:81%"></i></span></div>
+    <div class="rk"><span class="n">4</span><span>Poços de Caldas</span><span>R$ 83,5 mi</span><span class="p">3,4 %</span></div><div class="rk" style="height:6px"><span></span><span class="b"><i style="width:45%"></i></span></div>
+    <div class="rk"><span class="n">5</span><span>Volta Redonda</span><span>R$ 77,5 mi</span><span class="p">3,2 %</span></div><div class="rk" style="height:6px"><span></span><span class="b"><i style="width:41%"></i></span></div>
+  </div>
+  <span class="nota" style="left:896px;top:454px">medida HTML (evolução da 64) · % = participação no total</span>
+
+  <!-- Categoria -->
+  <div class="abs painel" style="left:128px;top:468px;width:368px;height:236px">
+    <div class="cab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 10h16M10 10v10"/></svg>Faturamento por categoria</div>
+    <div class="cat"><span>Computadores</span><span class="t" style="width:100%"></span><span class="v">R$ 1,5 bi</span></div>
+    <div class="cat"><span>Vídeos</span><span class="t" style="width:40%"></span><span class="v">R$ 0,6 bi</span></div>
+    <div class="cat"><span>Áudios</span><span class="t" style="width:13%"></span><span class="v">R$ 0,2 bi</span></div>
+    <div class="cat"><span>Smart TV</span><span class="t" style="width:7%"></span><span class="v">R$ 0,1 bi</span></div>
+    <span class="nota" style="position:absolute;left:16px;bottom:8px">visual nativo de barras (clicar filtra a guia)</span>
+  </div>
+
+  <!-- Gerentes -->
+  <div class="abs painel" style="left:512px;top:468px;width:368px;height:236px">
+    <div class="cab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c.8-3.5 3.2-5 6-5s5.2 1.5 6 5M15 15.5c2.6 0 4.6 1.2 5.5 4.5"/></svg>Faturamento por gerente</div>
+    <svg width="336" height="170" viewBox="0 0 336 170">
+      <g transform="translate(84 84)" fill="none" stroke-width="22">
+        <circle r="58" stroke="#3987E5" stroke-dasharray="128.8 235.6" transform="rotate(-90)"/>
+        <circle r="58" stroke="#D95926" stroke-dasharray="119.6 244.8" transform="rotate(37.2)"/>
+        <circle r="58" stroke="#199E70" stroke-dasharray="116.0 248.4" transform="rotate(155.4)"/>
+      </g>
+      <g font-size="13" fill="#FFFFFF"><circle cx="186" cy="56" r="5" fill="#3987E5"/><text x="198" y="60">Zagallo · 35,3 %</text>
+        <circle cx="186" cy="86" r="5" fill="#D95926"/><text x="198" y="90">Marta · 32,8 %</text>
+        <circle cx="186" cy="116" r="5" fill="#199E70"/><text x="198" y="120">Guardiola · 31,8 %</text></g>
+    </svg>
+    <span class="nota" style="position:absolute;left:16px;bottom:8px">visual nativo de rosca</span>
+  </div>
+
+  <!-- Insights -->
+  <div class="abs painel" style="left:896px;top:468px;width:368px;height:236px">
+    <div class="cab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0012 3z"/></svg>Insights</div>
+    <div class="ins"><span class="ic atn">!</span><div><b>Meta abaixo de 90 %</b><span>84,9 % da meta comparável atingida.</span></div></div>
+    <div class="ins"><span class="ic" style="color:var(--acento-claro)">◆</span><div><b>Computadores concentram 62 %</b><span>R$ 1,5 bi dos R$ 2,43 bi faturados.</span></div></div>
+    <div class="ins"><span class="ic" style="color:var(--acento-claro)">↑</span><div><b>Petrópolis lidera</b><span>7,7 % do faturamento; Varginha tem 6,5 %.</span></div></div>
+    <span class="nota" style="position:absolute;left:16px;bottom:8px">medida HTML: textos calculados por DAX</span>
+  </div>
+</div>
+</body>
+</html>

@@ -14,6 +14,9 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). O
 - `43 Meta Comparavel` e `44 Porcentagem Meta Comparavel`: meta só dos meses com vendas (2021 tem vendas só até abril) e só quando a comparação faz sentido. Ficam em branco com filtro de unidade, forma de pagamento, cliente ou cidade, produto ou status, porque a meta existe só por vendedor e mês.
 - `55 Periodo Analisado`: primeiro e último mês com vendas no filtro, com o aviso de dados fictícios.
 - `67 HTML Cartoes KPI`: HTML da faixa de indicadores da guia Comercial, exibido num visual HTML Content (lite).
+- [Rebrand do dashboard 2026](rebrand-2026.md): página com as fases, as decisões tomadas e em aberto e o registro de cada passo.
+- Rebrand: decidido o menu lateral com seis itens (Capa, Comercial, Analítico, Mapa Calor, Vendedores e Insights). A guia Insights será criada depois da Comercial.
+- [Design system](design-system.md) (Fase 0 do rebrand, aprovado em 06/11/2026, [ADR-014](decisoes-tecnicas.md#adr-014-design-system-e-a-regra-html-para-ler-nativo-para-interagir)): tokens de cor, tipografia e espaço, paleta dos gráficos validada para daltonismo, grade 1280 × 720, componentes e tema do Power BI, em `src/projeto/performance-comercial/design-system/`. Ainda não aplicado ao relatório.
 
 ### Alterado
 

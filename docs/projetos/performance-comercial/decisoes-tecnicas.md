@@ -156,3 +156,14 @@ Registro de decisões de arquitetura do painel no formato ADR (*Architecture Dec
 **Decisão.** Mover o projeto Power BI para `src/projeto/performance-comercial/`, corrigir o nome do projeto para "Performance Comercial" e mover os dados para `data/`, na raiz. O slug da documentação é `performance-comercial`.
 
 **Consequências.** O caminho tem um nível a mais que o padrão do kit (`src/projeto/<slug>/` em vez de `src/<slug>/`). O repositório no GitHub foi renomeado para "Performance-Comercial" em 04/11/2026, e o endereço da documentação publicada passou a ser `https://ricardo-filgueiras.github.io/Performance-Comercial/` (o endereço antigo dá 404). A pasta local do desenvolvedor e os valores dos parâmetros de caminho ainda usam a grafia antiga, "Performace-Comercial".
+
+## ADR-014: Design system e a regra "HTML para ler, nativo para interagir"
+
+- **Data:** 2026-11-06
+- **Commit:** a definir (Fase 0 do [Rebrand do dashboard 2026](rebrand-2026.md))
+
+**Contexto.** O [Rebrand do dashboard 2026](rebrand-2026.md), que redesenha a guia Comercial e depois as demais, tomou como inspiração um painel escuro com menu de ícone e nome, indicadores com barra de meta, ranking com barras e insights. As medidas HTML e SVG do projeto tinham cores e tamanhos escritos à mão, cada uma de um jeito, e o tema "Innovate" usava como primeira cor de série um azul quase igual ao fundo. A troca do cartão nativo pela faixa de indicadores em HTML mostrou também o limite de cada tipo de visual: o HTML controla o texto, mas não filtra nem navega.
+
+**Decisão.** Adotar um [design system](design-system.md) com tokens de cor, tipografia e espaço, uma paleta de gráficos validada para daltonismo, uma grade 1280 × 720 e um tema do Power BI, em `src/projeto/performance-comercial/design-system/`. Componentes só de leitura (indicadores, ranking e insights) são feitos em medidas HTML. Tudo que exige clique (menu, filtros, gráficos com drill e dicas) usa visuais nativos. Os elementos decorativos ficam na imagem de fundo, desenhada sobre a grade.
+
+**Consequências.** Cada guia redesenhada segue a mesma grade e os mesmos tokens. Os tokens ainda são repetidos dentro de cada medida HTML; mudar uma cor exige procurar o valor nas medidas da pasta `.Visuais SVG`. Aplicar o tema muda a aparência de todas as guias de uma vez, por isso fica para a fase de navegação. Insights precisam ser calculados por DAX, nunca escritos como texto fixo.
