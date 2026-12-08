@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+<title>Fundo da guia Comercial - Performance Comercial</title>
+<defs><radialGradient id="brilho" cx="1180" cy="0" r="560" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#15306A" stop-opacity=".30"/><stop offset="1" stop-color="#15306A" stop-opacity="0"/></radialGradient><filter id="sombra" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#000000" flood-opacity=".25"/></filter></defs>
+<rect width="1280" height="720" fill="#0A1A4A"/>
+<rect width="1280" height="720" fill="url(#brilho)"/>
+<rect width="112" height="720" fill="#0D1F55"/>
+<rect x="111" y="0" width="1" height="720" fill="#FFFFFF" fill-opacity=".10"/>
+<rect x="28.5" y="16.5" width="55" height="55" rx="12" fill="#15306A" stroke="#3987E5" stroke-opacity=".6"/>
+<text x="56" y="52" text-anchor="middle" font-family="'Segoe UI', 'Segoe UI Variable', sans-serif" font-size="22" font-weight="700" fill="#3987E5" letter-spacing=".5">PC</text>
+<g transform="translate(44 106) scale(1)" fill="none" stroke="#C9CCE0" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.5 12 3.5l8.5 7"/><path d="M5.5 9v11h5v-6h3v6h5V9"/></g>
+<text x="56" y="148" text-anchor="middle" font-family="'Segoe UI', 'Segoe UI Variable', sans-serif" font-size="11" font-weight="400" fill="#C9CCE0">Capa</text>
+<rect x="12" y="168" width="88" height="64" rx="12" fill="#1C3A7A"/>
+<rect x="12" y="184" width="3" height="32" rx="1.5" fill="#3987E5"/>
+<g transform="translate(44 178) scale(1)" fill="none" stroke="#3987E5" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></g>
+<text x="56" y="220" text-anchor="middle" font-family="'Segoe UI', 'Segoe UI Variable', sans-serif" font-size="11" font-weight="600" fill="#FFFFFF">Comercial</text>
+<g transform="translate(44 250) scale(1)" fill="none" stroke="#C9CCE0" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9.5h18M3 14.75h18M9 9.5V20"/></g>
+<text x="56" y="292" text-anchor="middle" font-family="'Segoe UI', 'Segoe UI Variable', sans-serif" font-size="11" font-weight="400" fill="#C9CCE0">Analítico</text>
+<g transform="translate(44 322) scale(1)" fill="none" stroke="#C9CCE0" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></g>
+<text x="56" y="364" text-anchor="middle" font-family="'Segoe UI', 'Segoe UI Variable', sans-serif" font-size="11" font-weight="400" fill="#C9CCE0">Mapa Calor</text>
+<g transform="translate(44 394) scale(1)" fill="none" stroke="#C9CCE0" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20c.8-3.5 3.2-5 6-5s5.2 1.5 6 5"/><circle cx="17" cy="9" r="2.5"/><path d="M15 15.5c2.6 0 4.6 1.2 5.5 4.5"/></g>
+<text x="56" y="436" text-anchor="middle" font-family="'Segoe UI', 'Segoe UI Variable', sans-serif" font-size="11" font-weight="400" fill="#C9CCE0">Vendedores</text>
+<g transform="translate(44 466) scale(1)" fill="none" stroke="#C9CCE0" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></g>
+<text x="56" y="508" text-anchor="middle" font-family="'Segoe UI', 'Segoe UI Variable', sans-serif" font-size="11" font-weight="400" fill="#C9CCE0">Insights</text>
+<text x="128" y="46" font-family="'Segoe UI', 'Segoe UI Variable', sans-serif" font-size="26" font-weight="600" fill="#FFFFFF">Performance Comercial</text>
+<rect x="128" y="88" width="368" height="108" rx="12" fill="#0F2557" filter="url(#sombra)"/>
+<rect x="128.5" y="88.5" width="367" height="107" rx="11.5" fill="none" stroke="#FFFFFF" stroke-opacity=".10"/>
+<rect x="512" y="88" width="368" height="108" rx="12" fill="#0F2557" filter="url(#sombra)"/>
+<rect x="512.5" y="88.5" width="367" height="107" rx="11.5" fill="none" stroke="#FFFFFF" stroke-opacity=".10"/>
+<rect x="896" y="88" width="368" height="108" rx="12" fill="#0F2557" filter="url(#sombra)"/>
+<rect x="896.5" y="88.5" width="367" height="107" rx="11.5" fill="none" stroke="#FFFFFF" stroke-opacity=".10"/>
+<rect x="128" y="212" width="752" height="240" rx="12" fill="#0F2557" filter="url(#sombra)"/>
+<rect x="128.5" y="212.5" width="751" height="239" rx="11.5" fill="none" stroke="#FFFFFF" stroke-opacity=".10"/>
+<g transform="translate(144 224) scale(0.833333)" fill="none" stroke="#3987E5" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></g>
+<text x="172" y="240" font-family="'Segoe UI', 'Segoe UI Variable', sans-serif" font-size="14" font-weight="600" fill="#FFFFFF">Evolução do faturamento</text>
+<rect x="896" y="212" width="368" height="240" rx="12" fill="#0F2557" filter="url(#sombra)"/>
+<rect x="896.5" y="212.5" width="367" height="239" rx="11.5" fill="none" stroke="#FFFFFF" stroke-opacity=".10"/>
+<g transform="translate(912 224) scale(0.833333)" fill="none" stroke="#3987E5" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></g>
+<text x="940" y="240" font-family="'Segoe UI', 'Segoe UI Variable', sans-serif" font-size="14" font-weight="600" fill="#FFFFFF">Desempenho por cidade</text>
+<rect x="128" y="468" width="368" height="236" rx="12" fill="#0F2557" filter="url(#sombra)"/>
+<rect x="128.5" y="468.5" width="367" height="235" rx="11.5" fill="none" stroke="#FFFFFF" stroke-opacity=".10"/>
+<g transform="translate(144 480) scale(0.833333)" fill="none" stroke="#3987E5" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l9 4.5-9 4.5-9-4.5z"/><path d="M3 12.5l9 4.5 9-4.5"/><path d="M3 16.5l9 4.5 9-4.5"/></g>
+<text x="172" y="496" font-family="'Segoe UI', 'Segoe UI Variable', sans-serif" font-size="14" font-weight="600" fill="#FFFFFF">Faturamento por categoria</text>
+<rect x="512" y="468" width="368" height="236" rx="12" fill="#0F2557" filter="url(#sombra)"/>
+<rect x="512.5" y="468.5" width="367" height="235" rx="11.5" fill="none" stroke="#FFFFFF" stroke-opacity=".10"/>
+<g transform="translate(528 480) scale(0.833333)" fill="none" stroke="#3987E5" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20c.8-3.5 3.2-5 6-5s5.2 1.5 6 5"/><circle cx="17" cy="9" r="2.5"/><path d="M15 15.5c2.6 0 4.6 1.2 5.5 4.5"/></g>
+<text x="556" y="496" font-family="'Segoe UI', 'Segoe UI Variable', sans-serif" font-size="14" font-weight="600" fill="#FFFFFF">Faturamento por gerente</text>
+<rect x="896" y="468" width="368" height="236" rx="12" fill="#0F2557" filter="url(#sombra)"/>
+<rect x="896.5" y="468.5" width="367" height="235" rx="11.5" fill="none" stroke="#FFFFFF" stroke-opacity=".10"/>
+<g transform="translate(912 480) scale(0.833333)" fill="none" stroke="#3987E5" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></g>
+<text x="940" y="496" font-family="'Segoe UI', 'Segoe UI Variable', sans-serif" font-size="14" font-weight="600" fill="#FFFFFF">Insights</text>
+</svg>
