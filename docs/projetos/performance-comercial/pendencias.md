@@ -10,10 +10,10 @@ Ao responder uma pendência: atualize a página de origem, tire o aviso e mova a
 
 | # | Pendência | Página | Afeta números? | Dono | Prioridade |
 |---:|---|---|---|---|---|
-| 13 | `41 Porcentagem Meta` compara 2021 (vendas só até abril) com a meta do ano inteiro e mostra 32% em vez de 83%. Ela é usada na guia Vendedores e nas dicas. Decidir se passa a usar a meta comparável (`43`), o que muda números dessas guias | [Medidas DAX](medidas-dax/01-principais.md#41-porcentagem-meta) | sim | Desenvolvedor | média |
+| 13 | `41 Porcentagem Meta` compara 2021 (vendas só até abril) com a meta do ano inteiro e mostra 32% em vez de 83%. Ela é usada na guia Vendedores e nas dicas. Decidir se passa a usar a meta comparável (`43`), o que muda números dessas guias. A decisão fica para a perspectiva Vendedor (Fase 5 do [rebrand](rebrand-2026.md)) | [Medidas DAX](medidas-dax/01-principais.md#41-porcentagem-meta) | sim | Desenvolvedor | média |
 | 5 | Revisar a descrição das 42 medidas escritas a partir do código (as 8 medidas com `///` usam o texto do modelo), em especial `50 Eixo Y max Grafico Comercial`, `53 Max Y Visual 01 pg Vendedores` e `65 SVG Percentual Meta Velocimetro` | [Medidas DAX](medidas-dax/index.md) | não | Desenvolvedor | média |
 | 6 | Revisar os textos "Para que serve" e "Como ler" das 8 páginas de guia, deduzidos dos visuais | [Guias do relatório](guias-do-relatorio/index.md) | não | Desenvolvedor | baixa |
-| 7 | Revisar as jornadas de uso, deduzidas dos visuais e não testadas com usuários | [Como usar](como-usar.md) | não | Desenvolvedor | baixa |
+| 7 | Revisar as jornadas de uso, deduzidas dos visuais e não testadas com usuários. Desde 08/12/2026 estão agrupadas pelas perspectivas supervisor e vendedor, com as jornadas planejadas da reconstrução | [Como usar](como-usar.md) | não | Desenvolvedor | baixa |
 | 8 | Conferir os nomes dos botões do Power BI Desktop no guia de atualizar os parâmetros, que não foi executado na escrita | [Fontes de dados](fontes-de-dados.md#como-atualizar-o-valor-dos-parametros) | não | Desenvolvedor | baixa |
 | 9 | Definir uma meta de tempo de resposta do relatório. O texto anterior falava em menos de 5 segundos, mas isso nunca foi medido | [Escopo](escopo.md) | não | Desenvolvedor | baixa |
 | 10 | Completar os motivos das decisões mais antigas, que o histórico do Git não registra | [Decisões técnicas](decisoes-tecnicas.md) | não | Desenvolvedor | baixa |

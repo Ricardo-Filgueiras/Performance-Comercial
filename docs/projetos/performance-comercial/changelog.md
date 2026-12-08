@@ -6,20 +6,30 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). O
 
 ## [Não publicado]
 
+**Reconstrução de 2026: duas perspectivas** (08/12/2026). O painel passa a ser organizado por quem usa: o supervisor, que vê só a sua equipe, e o vendedor, que vê os próprios números e a sua carteira ([ADR-015](decisoes-tecnicas.md#adr-015-produto-organizado-em-duas-perspectivas-supervisor-e-vendedor)). Só documentação: o relatório e as medidas não mudaram.
+
 **Guia Comercial: indicadores com contexto** (06/11/2026). A faixa de indicadores passou a mostrar a comparação com o ano anterior, a meta comparável e o período analisado, em letra legível.
 
 ### Adicionado
 
+- [ADR-015](decisoes-tecnicas.md#adr-015-produto-organizado-em-duas-perspectivas-supervisor-e-vendedor): produto organizado em duas perspectivas, supervisor e vendedor.
+- [Escopo](escopo.md): seções [Perspectivas de uso](escopo.md#perspectivas-de-uso), [Conceitos](escopo.md#conceitos) (equipe, carteira, região e geografia, conferidos nas planilhas) e [Organização das guias](escopo.md#organizacao-das-guias).
+- [Como usar](como-usar.md): jornada do vendedor nas guias atuais e [jornadas planejadas](como-usar.md#jornadas-planejadas) das duas perspectivas.
 - `36 Margem YoY p.p.`: diferença da margem contra o ano anterior em pontos percentuais. Fica em branco quando não há ano anterior.
 - `43 Meta Comparavel` e `44 Porcentagem Meta Comparavel`: meta só dos meses com vendas (2021 tem vendas só até abril) e só quando a comparação faz sentido. Ficam em branco com filtro de unidade, forma de pagamento, cliente ou cidade, produto ou status, porque a meta existe só por vendedor e mês.
 - `55 Periodo Analisado`: primeiro e último mês com vendas no filtro, com o aviso de dados fictícios.
 - `67 HTML Cartoes KPI`: HTML da faixa de indicadores da guia Comercial, exibido num visual HTML Content (lite).
 - [Rebrand do dashboard 2026](rebrand-2026.md): página com as fases, as decisões tomadas e em aberto e o registro de cada passo.
+- Rebrand, Fase 1: [especificação do fundo das guias](design-system.md#fundo-das-guias-fase-1) no design system. Ícones e nomes do menu passam a ser desenhados no fundo, com botões nativos transparentes por cima. Inclui prompts para gerar o fundo com IA.
+- Rebrand, Fase 1: `design-system/gerar_fundos.py` e o fundo da guia Comercial (`fundos/fundo-comercial.svg` e `.png`, 2560 × 1440), gerados das posições da grade e dos tokens. Ainda não aplicado ao relatório.
 - Rebrand: decidido o menu lateral com seis itens (Capa, Comercial, Analítico, Mapa Calor, Vendedores e Insights). A guia Insights será criada depois da Comercial.
 - [Design system](design-system.md) (Fase 0 do rebrand, aprovado em 06/11/2026, [ADR-014](decisoes-tecnicas.md#adr-014-design-system-e-a-regra-html-para-ler-nativo-para-interagir)): tokens de cor, tipografia e espaço, paleta dos gráficos validada para daltonismo, grade 1280 × 720, componentes e tema do Power BI, em `src/projeto/performance-comercial/design-system/`. Ainda não aplicado ao relatório.
 
 ### Alterado
 
+- [Escopo](escopo.md): o objetivo passa a citar a reconstrução de 2026; a tabela de quatro perfis não validados (diretoria, gerência, equipe comercial e controladoria) foi trocada pelas duas perspectivas; o mapa por cidade do cliente saiu do *Fora do escopo* e entrou no planejado.
+- [Como usar](como-usar.md): as jornadas atuais foram agrupadas pela perspectiva Supervisor.
+- [Rebrand do dashboard 2026](rebrand-2026.md): fases revistas (nova Fase 2, linguagem visual 2026; guias construídas por perspectiva nas Fases 4 e 5). O menu de seis itens decidido em 06/11/2026 foi substituído pelo menu por perspectiva. Fundo da guia Comercial aprovado.
 - Guia Comercial: o cartão nativo de faturamento, resultado e margem foi trocado por um visual HTML Content (lite) com a medida `67 HTML Cartoes KPI`, em 660 × 122 px. O cartão reservava uma área pequena e fixa para a imagem SVG, e o texto ficava com cerca de 6 px. As referências ao cartão antigo saíram de 4 marcadores, que guardavam só o estado de filtro dele.
 - `60 SVG Cartao Faturamento v1`, `61 SVG Cartao Margem v1` e `62 SVG Cartao Resultado v1` foram redesenhadas (duas linhas, cores em `rgb()`, margem em p.p., meta comparável, pedido de escolha de ano) e ficaram **sem uso** com a troca do cartão. Continuam no modelo.
 
