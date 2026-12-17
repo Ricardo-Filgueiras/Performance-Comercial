@@ -23,7 +23,7 @@
                   "ResourcePackageItem": {
                     "PackageName": "RegisteredResources",
                     "PackageType": 1,
-                    "ItemName": "fundo-vendedores2026121700000002.png"
+                    "ItemName": "fundo-vendedores2026121700000004.png"
                   }
                 }
               },
@@ -90,5 +90,32 @@
       }
     ]
   },
-  "visibility": "HiddenInViewMode"
+  "visibility": "HiddenInViewMode",
+  "visualInteractions": [
+    {
+      "source": "9b1cc3cfddbde5ca273c",
+      "target": "1eb7dd93e77c74eb5bb9",
+      "type": "NoFilter"
+    },
+    {
+      "source": "9b1cc3cfddbde5ca273c",
+      "target": "a42bd63c9a7bd752c15a",
+      "type": "NoFilter"
+    },
+    {
+      "source": "9b1cc3cfddbde5ca273c",
+      "target": "2b6bec291c428562345c",
+      "type": "NoFilter"
+    },
+    {
+      "source": "4b14295c16300776589e",
+      "target": "1eb7dd93e77c74eb5bb9",
+      "type": "NoFilter"
+    },
+    {
+      "source": "4b14295c16300776589e",
+      "target": "2b6bec291c428562345c",
+      "type": "NoFilter"
+    }
+  ]
 }

@@ -2,7 +2,7 @@
 # .Visuais SVG
 
 <!-- gerado:inicio resumo -->
-Medidas da pasta de exibição `.Visuais SVG`: **19**. Veja o [catálogo](index.md) para as outras pastas.
+Medidas da pasta de exibição `.Visuais SVG`: **23**. Veja o [catálogo](index.md) para as outras pastas.
 <!-- gerado:fim resumo -->
 
 ## 60 SVG Cartao Faturamento v1
@@ -974,3 +974,171 @@ RETURN
             & "<div class='p'>" & "Valor comprado em " & _per & IF( _n > _top, " · mais " & FORMAT( _n - _top, "#,0", "pt-BR" ) & " clientes" ) & "</div>" ) & "</div>" )
 ```
 <!-- gerado:fim medida:78 HTML Clientes Novos -->
+
+## 79 HTML Contexto Equipe
+
+Etiqueta do cabeçalho da guia Equipe: gerente, quantidade de vendedores e ano escolhidos.
+
+<!-- gerado:inicio medida:79 HTML Contexto Equipe -->
+- **Tabela:** `_Medidas`
+- **Formato:** padrão
+- **Usada nas guias:** [Equipe](../guias-do-relatorio/equipe.md)
+- **Depende de:** nenhuma medida
+- **É usada por:** nenhuma medida
+
+```dax
+VAR _ano = SELECTEDVALUE( dCalendario[Ano] )
+VAR _ger = SELECTEDVALUE( dVendedores[Gerente] )
+VAR _n = COUNTROWS( VALUES( dVendedores[Vendedor] ) )
+RETURN
+    "<style>.cx{--texto:#111827;--texto-2:#4B5563;--texto-3:#5F6B7A;--ok:#1A7F37;--ruim:#CF222E;--atencao:#8A5C00;--azul:#3987E5;--neutro:#C9D0DA;--trilho:#EBEEF2;font-family:'Segoe UI',sans-serif;color:var(--texto);height:calc(100vh - 6px);box-sizing:border-box;font-variant-numeric:tabular-nums;display:flex;align-items:center;justify-content:flex-end;font-size:12px;color:var(--texto-2);white-space:nowrap;overflow:hidden}.cx span{border:1px solid #E1E5EA;background:#fff;border-radius:999px;padding:4px 12px;overflow:hidden;text-overflow:ellipsis}.cx b{color:var(--texto);font-weight:600}</style><div class='cx'><span>"
+        & IF( ISBLANK( _ger ), "Escolha um gerente", "<b>" & _ger & "</b> · " & _n & " vendedores" ) & IF( ISBLANK( _ano ), "", " · " & _ano ) & "</span></div>"
+```
+<!-- gerado:fim medida:79 HTML Contexto Equipe -->
+
+## 80 HTML Indicadores Equipe
+
+Cinco indicadores da guia Equipe: faturamento, meta comparável, resultado, margem e clientes atendidos, contra o mesmo período do ano anterior. Pede um gerente e um ano. Só leitura.
+
+<!-- gerado:inicio medida:80 HTML Indicadores Equipe -->
+- **Tabela:** `_Medidas`
+- **Formato:** padrão
+- **Usada nas guias:** [Equipe](../guias-do-relatorio/equipe.md)
+- **Depende de:** [`01 Faturamento`](01-principais.md#01-faturamento), [`09 Resultado`](01-principais.md#09-resultado), [`10 Margem`](01-principais.md#10-margem), [`12 Positivação Clientes`](01-principais.md#12-positivacao-clientes), [`22 Faturamento LY`](02-temporais.md#22-faturamento-ly), [`23 Faturamento YoY %`](02-temporais.md#23-faturamento-yoy), [`26 Margem LY`](02-temporais.md#26-margem-ly), [`30 Resultado LY`](02-temporais.md#30-resultado-ly), [`31 Resultado YoY %`](02-temporais.md#31-resultado-yoy), [`36 Margem YoY p.p.`](02-temporais.md#36-margem-yoy-pp), [`43 Meta Comparavel`](01-principais.md#43-meta-comparavel), [`44 Porcentagem Meta Comparavel`](01-principais.md#44-porcentagem-meta-comparavel)
+- **É usada por:** nenhuma medida
+
+```dax
+VAR _ano = SELECTEDVALUE( dCalendario[Ano] )
+VAR _ger = SELECTEDVALUE( dVendedores[Gerente] )
+VAR _mesIni = CALCULATE( MIN( dCalendario[Mês] ), dCalendario[Datas com Venda] = TRUE() )
+VAR _mesFim = CALCULATE( MAX( dCalendario[Mês] ), dCalendario[Datas com Venda] = TRUE() )
+VAR _nomeFim = LOWER( CALCULATE( MAX( dCalendario[Mes Abreviado] ), dCalendario[Mês] = _mesFim ) )
+VAR _meses = SWITCH( TRUE(), _mesIni = 1 && _mesFim = 12, "", _mesIni = _mesFim, _nomeFim & "/", LOWER( CALCULATE( MAX( dCalendario[Mes Abreviado] ), dCalendario[Mês] = _mesIni ) ) & "–" & _nomeFim & "/" )
+VAR _ref = _meses & ( _ano - 1 )
+VAR _per = IF( _mesIni = _mesFim, _meses, "" ) & _ano
+VAR _fat = [01 Faturamento]
+VAR _meta = [43 Meta Comparavel]
+VAR _pm = [44 Porcentagem Meta Comparavel]
+VAR _corM = SWITCH( TRUE(), _pm >= 1, "ok", _pm >= 0.9, "atencao", "ruim" )
+VAR _dif = _fat - _meta
+VAR _cli = [12 Positivação Clientes]
+VAR _cliLY = CALCULATE( [12 Positivação Clientes], CALCULATETABLE( SAMEPERIODLASTYEAR( dCalendario[Id Data] ), dCalendario[Datas com Venda] = TRUE() ) )
+VAR _base = COUNTROWS( ALL( dClientes ) )
+VAR _dados =
+    UNION(
+        ROW( "@o", 1, "@nome", "Faturamento", "@v", _fat, "@var", [23 Faturamento YoY %], "@ly", [22 Faturamento LY] ),
+        ROW( "@o", 3, "@nome", "Resultado", "@v", [09 Resultado], "@var", [31 Resultado YoY %], "@ly", [30 Resultado LY] ),
+        ROW( "@o", 4, "@nome", "Margem", "@v", [10 Margem], "@var", [36 Margem YoY p.p.], "@ly", [26 Margem LY] ),
+        ROW( "@o", 5, "@nome", "Clientes atendidos", "@v", _cli, "@var", DIVIDE( _cli - _cliLY, _cliLY ), "@ly", _cliLY )
+    )
+VAR _css = "<style>.ie{--texto:#111827;--texto-2:#4B5563;--texto-3:#5F6B7A;--ok:#1A7F37;--ruim:#CF222E;--atencao:#8A5C00;--azul:#3987E5;--neutro:#C9D0DA;--trilho:#EBEEF2;font-family:'Segoe UI',sans-serif;color:var(--texto);height:calc(100vh - 6px);box-sizing:border-box;font-variant-numeric:tabular-nums;display:grid;grid-template-columns:1fr 1.25fr 1fr 1fr 1fr;align-items:center}.ie .b{min-width:0;padding:0 16px;border-left:1px solid var(--trilho)}.ie .b:first-child{border-left:0}.ie .r{font-size:12px;color:var(--texto-2)}.ie .v{font-size:24px;font-weight:600;line-height:30px;white-space:nowrap}.ie .v small{font-size:12px;font-weight:400;color:var(--texto-2)}.ie .c{font-size:12px;font-weight:600;color:var(--texto-2);white-space:nowrap;line-height:17px}.ie .d{font-size:11px;color:var(--texto-3);white-space:nowrap;line-height:16px}.ie .ok{color:var(--ok)}.ie .ruim{color:var(--ruim)}.ie .atencao{color:var(--atencao)}.ie .t{height:8px;border-radius:4px;background:var(--trilho);overflow:hidden;margin:4px 0 5px}.ie .t i{display:block;height:8px;border-radius:4px;background:currentColor}</style>"
+VAR _blocoMeta =
+    "<div class='b'><div class='r'>Meta da equipe</div>"
+        & IF( ISBLANK( _pm ), "<div class='v'>&ndash;</div><div class='c'>Não se aplica a este filtro</div><div class='d'>A meta existe só por vendedor e mês</div>",
+            "<div class='v'>" & FORMAT( _pm, "0.0 %", "pt-BR" ) & " <small>de " & ( IF( _meta < 0, "-", "" ) & "R$ " & SWITCH( TRUE(), ABS( _meta ) >= 1E9, FORMAT( ABS( _meta ) / 1E9, "0.00", "pt-BR" ) & " bi", ABS( _meta ) >= 1E6, FORMAT( ABS( _meta ) / 1E6, "0.0", "pt-BR" ) & " mi", FORMAT( ABS( _meta ) / 1E3, "0", "pt-BR" ) & " mil" ) ) & "</small></div><div class='t " & _corM & "'><i style='width:" & FORMAT( MIN( _pm, 1 ) * 100, "0.0", "en-US" ) & "%'></i></div><div class='c " & _corM & "'>" & IF( _dif >= 0, "Passou " & ( IF( _dif < 0, "-", "" ) & "R$ " & SWITCH( TRUE(), ABS( _dif ) >= 1E9, FORMAT( ABS( _dif ) / 1E9, "0.00", "pt-BR" ) & " bi", ABS( _dif ) >= 1E6, FORMAT( ABS( _dif ) / 1E6, "0.0", "pt-BR" ) & " mi", FORMAT( ABS( _dif ) / 1E3, "0", "pt-BR" ) & " mil" ) ), "Faltaram " & ( IF( ( - _dif ) < 0, "-", "" ) & "R$ " & SWITCH( TRUE(), ABS( ( - _dif ) ) >= 1E9, FORMAT( ABS( ( - _dif ) ) / 1E9, "0.00", "pt-BR" ) & " bi", ABS( ( - _dif ) ) >= 1E6, FORMAT( ABS( ( - _dif ) ) / 1E6, "0.0", "pt-BR" ) & " mi", FORMAT( ABS( ( - _dif ) ) / 1E3, "0", "pt-BR" ) & " mil" ) ) ) & "</div>" ) & "</div>"
+VAR _blocos =
+    CONCATENATEX( _dados,
+        VAR _o = [@o]
+        VAR _v = [@v]
+        VAR _ly = [@ly]
+        VAR _d = [@var]
+        VAR _txt = SWITCH( TRUE(), ISBLANK( _v ), "&ndash;", _o = 4, FORMAT( _v, "0.0 %", "pt-BR" ), _o = 5, FORMAT( _v, "#,0", "pt-BR" ), ( IF( _v < 0, "-", "" ) & "R$ " & SWITCH( TRUE(), ABS( _v ) >= 1E9, FORMAT( ABS( _v ) / 1E9, "0.00", "pt-BR" ) & " bi", ABS( _v ) >= 1E6, FORMAT( ABS( _v ) / 1E6, "0.0", "pt-BR" ) & " mi", FORMAT( ABS( _v ) / 1E3, "0", "pt-BR" ) & " mil" ) ) )
+        VAR _cmp =
+            IF( ISBLANK( _ly ), "<div class='c'>Sem ano anterior</div>",
+                "<div class='c " & SWITCH( TRUE(), _d > 0, "ok'>▲ ", _d < 0, "ruim'>▼ ", "'>" ) & IF( _o = 4, FORMAT( _d, "+0.0;-0.0;0.0", "pt-BR" ) & " p.p.", FORMAT( _d, "+0.0 %;-0.0 %;0.0 %", "pt-BR" ) ) & " vs. " & _ref & "</div>" )
+        VAR _det =
+            SWITCH( TRUE(),
+                _o = 5, "de " & FORMAT( _base, "#,0", "pt-BR" ) & " no cadastro" & IF( ISBLANK( _ly ), "", "; antes: " & FORMAT( _ly, "#,0", "pt-BR" ) ),
+                ISBLANK( _ly ), "&nbsp;",
+                _o = 4, "Antes: " & FORMAT( _ly, "0.0 %", "pt-BR" ),
+                "Antes: " & ( IF( _ly < 0, "-", "" ) & "R$ " & SWITCH( TRUE(), ABS( _ly ) >= 1E9, FORMAT( ABS( _ly ) / 1E9, "0.00", "pt-BR" ) & " bi", ABS( _ly ) >= 1E6, FORMAT( ABS( _ly ) / 1E6, "0.0", "pt-BR" ) & " mi", FORMAT( ABS( _ly ) / 1E3, "0", "pt-BR" ) & " mil" ) ) )
+        RETURN "<div class='b'><div class='r'>" & [@nome] & "</div><div class='v'>" & _txt & "</div>" & _cmp & "<div class='d'>" & _det & "</div></div>" & IF( _o = 1, _blocoMeta, "" ),
+        "", [@o], ASC )
+RETURN
+    SWITCH( TRUE(), ISBLANK( _ger ) || ISBLANK( _ano ), "<style>.vz{font-family:'Segoe UI',sans-serif;color:#4B5563;font-size:13px;height:calc(100vh - 6px);display:flex;align-items:center;justify-content:center;text-align:center}</style><div class='vz'>" & IF( ISBLANK( _ger ), "Escolha um gerente", "Escolha um ano" ) & "</div>", ISBLANK( [01 Faturamento] ), "<style>.vz{font-family:'Segoe UI',sans-serif;color:#4B5563;font-size:13px;height:calc(100vh - 6px);display:flex;align-items:center;justify-content:center;text-align:center}</style><div class='vz'>Sem vendas da equipe " & _ger & " em " & _ano & "</div>", _css & "<div class='ie'>" & _blocos & "</div>" )
+```
+<!-- gerado:fim medida:80 HTML Indicadores Equipe -->
+
+## 81 HTML Ranking Equipe
+
+Ranking dos vendedores da equipe por faturamento, com a variação contra o ano anterior e a % da meta. Guia Equipe. Só leitura.
+
+<!-- gerado:inicio medida:81 HTML Ranking Equipe -->
+- **Tabela:** `_Medidas`
+- **Formato:** padrão
+- **Usada nas guias:** [Equipe](../guias-do-relatorio/equipe.md)
+- **Depende de:** [`01 Faturamento`](01-principais.md#01-faturamento), [`23 Faturamento YoY %`](02-temporais.md#23-faturamento-yoy), [`43 Meta Comparavel`](01-principais.md#43-meta-comparavel), [`44 Porcentagem Meta Comparavel`](01-principais.md#44-porcentagem-meta-comparavel)
+- **É usada por:** nenhuma medida
+
+```dax
+VAR _ano = SELECTEDVALUE( dCalendario[Ano] )
+VAR _ger = SELECTEDVALUE( dVendedores[Gerente] )
+VAR _time = ADDCOLUMNS( CALCULATETABLE( VALUES( dVendedores[Vendedor] ), dVendedores[Gerente] = _ger ), "@f", [01 Faturamento], "@y", [23 Faturamento YoY %], "@p", [44 Porcentagem Meta Comparavel], "@m", [43 Meta Comparavel] )
+VAR _tab = FILTER( _time, NOT ISBLANK( [@f] ) )
+VAR _max = MAXX( _tab, [@f] )
+VAR _css = "<style>.re{--texto:#111827;--texto-2:#4B5563;--texto-3:#5F6B7A;--ok:#1A7F37;--ruim:#CF222E;--atencao:#8A5C00;--azul:#3987E5;--neutro:#C9D0DA;--trilho:#EBEEF2;font-family:'Segoe UI',sans-serif;color:var(--texto);height:calc(100vh - 6px);box-sizing:border-box;font-variant-numeric:tabular-nums;display:flex;flex-direction:column}.re .l{flex:1 1 0;min-height:0;max-height:44px;display:grid;grid-template-columns:62px minmax(0,1fr) 64px 58px 42px;gap:8px;align-items:center;font-size:12px;padding:0 8px;border-bottom:1px solid var(--trilho)}.re .l:last-child{border-bottom:0}.re .h{flex:none;height:22px;font-size:11px;color:var(--texto-3)}.re .n{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.re .h .n{font-weight:400}.re .t i{display:block;height:10px;border-radius:0 4px 4px 0;background:var(--neutro)}.re .um .t i{background:var(--azul)}.re .x{text-align:right;white-space:nowrap}.re .ok{color:var(--ok)}.re .ruim{color:var(--ruim)}.re .atencao{color:var(--atencao)}</style>"
+RETURN
+    SWITCH( TRUE(), ISBLANK( _ger ) || ISBLANK( _ano ), "<style>.vz{font-family:'Segoe UI',sans-serif;color:#4B5563;font-size:13px;height:calc(100vh - 6px);display:flex;align-items:center;justify-content:center;text-align:center}</style><div class='vz'>" & IF( ISBLANK( _ger ), "Escolha um gerente", "Escolha um ano" ) & "</div>", ISBLANK( [01 Faturamento] ), "<style>.vz{font-family:'Segoe UI',sans-serif;color:#4B5563;font-size:13px;height:calc(100vh - 6px);display:flex;align-items:center;justify-content:center;text-align:center}</style><div class='vz'>Sem vendas da equipe " & _ger & " em " & _ano & "</div>",
+        _css & "<div class='re'><div class='l h'><span class='n'>Vendedor</span><span></span><span class='x'>Faturam.</span><span class='x'>vs. ano ant.</span><span class='x'>Meta</span></div>"
+            & CONCATENATEX( _tab,
+                VAR _f = [@f]
+                VAR _y = [@y]
+                VAR _p = [@p]
+                RETURN "<div class='l" & IF( _f = _max, " um" ) & "'><span class='n'>" & dVendedores[Vendedor] & "</span><span class='t'><i style='width:" & FORMAT( DIVIDE( _f, _max ) * 100, "0.0", "en-US" ) & "%'></i></span><span class='x'>" & ( IF( _f < 0, "-", "" ) & "R$ " & SWITCH( TRUE(), ABS( _f ) >= 1E9, FORMAT( ABS( _f ) / 1E9, "0.00", "pt-BR" ) & " bi", ABS( _f ) >= 1E6, FORMAT( ABS( _f ) / 1E6, "0.0", "pt-BR" ) & " mi", FORMAT( ABS( _f ) / 1E3, "0", "pt-BR" ) & " mil" ) ) & "</span><span class='x " & IF( ISBLANK( _y ), "'>&ndash;", IF( _y >= 0, "ok'>▲ ", "ruim'>▼ " ) & FORMAT( _y, "+0 %;-0 %;0 %", "pt-BR" ) ) & "</span><span class='x " & IF( ISBLANK( _p ), "'>&ndash;", SWITCH( TRUE(), _p >= 1, "ok", _p >= 0.9, "atencao", "ruim" ) & "'>" & FORMAT( _p, "0 %", "pt-BR" ) ) & "</span></div>",
+                "", [@f], DESC, dVendedores[Vendedor], ASC ) & "</div>" )
+```
+<!-- gerado:fim medida:81 HTML Ranking Equipe -->
+
+## 82 HTML Pontos de Atencao
+
+Até quatro frases calculadas para a equipe: maior queda ou menor avanço, unidade com a menor margem, quem mais pesa no que faltou para as metas e quem bateu a meta em mais meses. Guia Equipe. Só leitura.
+
+<!-- gerado:inicio medida:82 HTML Pontos de Atencao -->
+- **Tabela:** `_Medidas`
+- **Formato:** padrão
+- **Usada nas guias:** [Equipe](../guias-do-relatorio/equipe.md)
+- **Depende de:** [`01 Faturamento`](01-principais.md#01-faturamento), [`10 Margem`](01-principais.md#10-margem), [`23 Faturamento YoY %`](02-temporais.md#23-faturamento-yoy), [`43 Meta Comparavel`](01-principais.md#43-meta-comparavel), [`44 Porcentagem Meta Comparavel`](01-principais.md#44-porcentagem-meta-comparavel)
+- **É usada por:** nenhuma medida
+
+```dax
+VAR _ano = SELECTEDVALUE( dCalendario[Ano] )
+VAR _ger = SELECTEDVALUE( dVendedores[Gerente] )
+VAR _mesIni = CALCULATE( MIN( dCalendario[Mês] ), dCalendario[Datas com Venda] = TRUE() )
+VAR _mesFim = CALCULATE( MAX( dCalendario[Mês] ), dCalendario[Datas com Venda] = TRUE() )
+VAR _nomeFim = LOWER( CALCULATE( MAX( dCalendario[Mes Abreviado] ), dCalendario[Mês] = _mesFim ) )
+VAR _meses = SWITCH( TRUE(), _mesIni = 1 && _mesFim = 12, "", _mesIni = _mesFim, _nomeFim & "/", LOWER( CALCULATE( MAX( dCalendario[Mes Abreviado] ), dCalendario[Mês] = _mesIni ) ) & "–" & _nomeFim & "/" )
+VAR _ref = _meses & ( _ano - 1 )
+VAR _per = IF( _mesIni = _mesFim, _meses, "" ) & _ano
+VAR _time = ADDCOLUMNS( CALCULATETABLE( VALUES( dVendedores[Vendedor] ), dVendedores[Gerente] = _ger ), "@f", [01 Faturamento], "@y", [23 Faturamento YoY %], "@p", [44 Porcentagem Meta Comparavel], "@m", [43 Meta Comparavel] )
+VAR _mg = [10 Margem]
+VAR _q = TOPN( 1, FILTER( _time, NOT ISBLANK( [@y] ) ), [@y], ASC, dVendedores[Vendedor], ASC )
+VAR _qn = MAXX( _q, dVendedores[Vendedor] )
+VAR _qv = MAXX( _q, [@y] )
+VAR _uni = FILTER( ADDCOLUMNS( VALUES( dUnidades[Unidade] ), "@mg", [10 Margem] ), NOT ISBLANK( [@mg] ) )
+VAR _u = TOPN( 1, _uni, [@mg], ASC, dUnidades[Unidade], ASC )
+VAR _un = MAXX( _u, dUnidades[Unidade] )
+VAR _uv = MAXX( _u, [@mg] )
+VAR _fa = TOPN( 1, FILTER( _time, [@m] > 0 && [@f] < [@m] ), [@m] - [@f], DESC, dVendedores[Vendedor], ASC )
+VAR _fn = MAXX( _fa, dVendedores[Vendedor] )
+VAR _fv = MAXX( _fa, [@m] - [@f] )
+VAR _falta = SUMX( FILTER( _time, [@m] > 0 && [@f] < [@m] ), [@m] - [@f] )
+VAR _mesesV = FILTER( VALUES( dCalendario[Mês] ), NOT ISBLANK( [01 Faturamento] ) )
+VAR _nm = COUNTROWS( _mesesV )
+VAR _bat = ADDCOLUMNS( SELECTCOLUMNS( _time, "@v", dVendedores[Vendedor] ), "@q", VAR _v = [@v] RETURN COUNTROWS( FILTER( _mesesV, CALCULATE( [44 Porcentagem Meta Comparavel], dVendedores[Vendedor] = _v ) >= 1 ) ) + 0 )
+VAR _bq = MAXX( _bat, [@q] )
+VAR _b = FILTER( _bat, [@q] = _bq )
+VAR _bk = COUNTROWS( _b )
+VAR _bn = CONCATENATEX( _b, "<b>" & [@v] & "</b>", IF( _bk = 2, " e ", ", " ), [@v], ASC )
+VAR _css = "<style>.pa{--texto:#111827;--texto-2:#4B5563;--texto-3:#5F6B7A;--ok:#1A7F37;--ruim:#CF222E;--atencao:#8A5C00;--azul:#3987E5;--neutro:#C9D0DA;--trilho:#EBEEF2;font-family:'Segoe UI',sans-serif;color:var(--texto);height:calc(100vh - 6px);box-sizing:border-box;font-variant-numeric:tabular-nums;display:flex;flex-direction:column;gap:6px}.pa .i{flex:1 1 0;min-height:0;max-height:48px;display:flex;align-items:center;font-size:12px;line-height:16px;color:var(--texto-2);border-left:3px solid var(--neutro);background:#F7F8FA;border-radius:0 8px 8px 0;padding:0 10px}.pa b{color:var(--texto);font-weight:600;white-space:nowrap}.pa .ruim{border-color:var(--ruim)}.pa .atencao{border-color:var(--atencao)}.pa .ok{border-color:var(--ok)}</style>"
+RETURN
+    SWITCH( TRUE(), ISBLANK( _ger ) || ISBLANK( _ano ), "<style>.vz{font-family:'Segoe UI',sans-serif;color:#4B5563;font-size:13px;height:calc(100vh - 6px);display:flex;align-items:center;justify-content:center;text-align:center}</style><div class='vz'>" & IF( ISBLANK( _ger ), "Escolha um gerente", "Escolha um ano" ) & "</div>", ISBLANK( [01 Faturamento] ), "<style>.vz{font-family:'Segoe UI',sans-serif;color:#4B5563;font-size:13px;height:calc(100vh - 6px);display:flex;align-items:center;justify-content:center;text-align:center}</style><div class='vz'>Sem vendas da equipe " & _ger & " em " & _ano & "</div>",
+        _css & "<div class='pa'>"
+            & IF( ISBLANK( _qv ), "", IF( _qv < 0,
+                "<div class='i ruim'><span><b>" & _qn & "</b> caiu <b>" & FORMAT( ( - _qv ), "0.0 %", "pt-BR" ) & "</b> contra " & _ref & ", a maior queda da equipe.</span></div>",
+                "<div class='i'><span><b>" & _qn & "</b> cresceu <b>" & FORMAT( _qv, "0.0 %", "pt-BR" ) & "</b> contra " & _ref & ", o menor avanço da equipe.</span></div>" ) )
+            & IF( COUNTROWS( _uni ) < 2, "", "<div class='i atencao'><span><b>" & _un & "</b> tem a menor margem: <b>" & FORMAT( _uv, "0.0 %", "pt-BR" ) & "</b>, " & FORMAT( ( _mg - _uv ) * 100, "0.0", "pt-BR" ) & " p.p. abaixo da equipe.</span></div>" )
+            & IF( ISBLANK( _fv ), "", "<div class='i atencao'><span><b>" & _fn & "</b> responde por <b>" & FORMAT( DIVIDE( _fv, _falta ), "0 %", "pt-BR" ) & "</b> do que faltou para as metas <span style='white-space:nowrap'>(" & ( IF( _fv < 0, "-", "" ) & "R$ " & SWITCH( TRUE(), ABS( _fv ) >= 1E9, FORMAT( ABS( _fv ) / 1E9, "0.00", "pt-BR" ) & " bi", ABS( _fv ) >= 1E6, FORMAT( ABS( _fv ) / 1E6, "0.0", "pt-BR" ) & " mi", FORMAT( ABS( _fv ) / 1E3, "0", "pt-BR" ) & " mil" ) ) & ").</span></span></div>" )
+            & IF( _bq > 0 && _nm > 1, "<div class='i ok'><span>" & IF( _bk = COUNTROWS( _bat ) && _bk > 1, "<b>Cada vendedor</b> bateu a meta em <b>" & _bq & " de " & _nm & "</b> meses.", _bn & IF( _bk > 1, " bateram", " bateu" ) & " a meta em <b>" & _bq & " de " & _nm & "</b> meses, o maior número da equipe." ) & "</span></div>" )
+            & "</div>" )
+```
+<!-- gerado:fim medida:82 HTML Pontos de Atencao -->

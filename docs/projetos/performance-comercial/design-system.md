@@ -280,7 +280,7 @@ São **sete fundos finais**, um por guia, todos em 2560 × 1440 na pasta `fundos
 | Fundo | Perspectiva | O que tem |
 |---|---|---|
 | `fundo-capa.png` | — | Marca, título, subtítulo, selos, os dois cartões de vidro com o texto de cada perspectiva, a base branca da faixa de números e o rodapé com os assentos dos três links |
-| `fundo-equipe.png` | Supervisor | Menu, cabeçalho e os seis painéis da maquete, com título e ícone |
+| `fundo-equipe.png` | Supervisor | Menu, cabeçalho e os seis painéis da guia, com título e ícone. Desde 17/12/2026 a linha de baixo é 20 px mais alta que a da maquete, para caberem as dez unidades |
 | `fundo-meu-desempenho.png` | Vendedor | Menu, cabeçalho e os cinco painéis da maquete, com título e ícone |
 | `fundo-vendedores.png`, `fundo-explorar.png`, `fundo-insights.png` | Supervisor | Só menu e cabeçalho: os painéis entram quando a spec de cada guia definir o layout |
 | `fundo-minha-carteira.png` | Vendedor | Menu, cabeçalho e os quatro painéis da guia (indicadores, Meus clientes, Para visitar e Clientes novos) |

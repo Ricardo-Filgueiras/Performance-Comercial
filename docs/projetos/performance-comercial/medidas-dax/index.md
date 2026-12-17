@@ -7,13 +7,13 @@ Para cada medida: tabela onde está, formato, guias em que aparece, de quais med
 <!-- gerado:inicio catalogo -->
 | Pasta de exibição | Medidas | Página |
 |---|---:|---|
-| .Visuais SVG | 19 | [.Visuais SVG](visuais-svg.md) |
+| .Visuais SVG | 23 | [.Visuais SVG](visuais-svg.md) |
 | 01.Principais | 27 | [01.Principais](01-principais.md) |
 | 02. Temporais | 17 | [02. Temporais](02-temporais.md) |
 | 03. Formatações | 4 | [03. Formatações](03-formatacoes.md) |
-| 04. Auxiliares | 5 | [04. Auxiliares](04-auxiliares.md) |
+| 04. Auxiliares | 6 | [04. Auxiliares](04-auxiliares.md) |
 | Tooltip Rosca | 6 | [Tooltip Rosca](tooltip-rosca.md) |
-| **Total** | 78 | |
+| **Total** | 83 | |
 
 ### Todas as medidas (A–Z)
 
@@ -72,6 +72,7 @@ Para cada medida: tabela onde está, formato, guias em que aparece, de quais med
 | [55 Periodo Analisado](04-auxiliares.md#55-periodo-analisado) | 04. Auxiliares | `_Medidas` |
 | [56 Rotulo Variacao Mensal](03-formatacoes.md#56-rotulo-variacao-mensal) | 03. Formatações | `_Medidas` |
 | [57 Cor Maior Mes Clientes](04-auxiliares.md#57-cor-maior-mes-clientes) | 04. Auxiliares | `_Medidas` |
+| [58 Cor Maior Unidade](04-auxiliares.md#58-cor-maior-unidade) | 04. Auxiliares | `_Medidas` |
 | [60 SVG Cartao Faturamento v1](visuais-svg.md#60-svg-cartao-faturamento-v1) | .Visuais SVG | `_Medidas` |
 | [61 SVG Cartao Margem v1](visuais-svg.md#61-svg-cartao-margem-v1) | .Visuais SVG | `_Medidas` |
 | [62 SVG Cartao Resultado v1](visuais-svg.md#62-svg-cartao-resultado-v1) | .Visuais SVG | `_Medidas` |
@@ -91,6 +92,10 @@ Para cada medida: tabela onde está, formato, guias em que aparece, de quais med
 | [76 HTML Indicadores Carteira](visuais-svg.md#76-html-indicadores-carteira) | .Visuais SVG | `_Medidas` |
 | [77 HTML Clientes Para Visitar](visuais-svg.md#77-html-clientes-para-visitar) | .Visuais SVG | `_Medidas` |
 | [78 HTML Clientes Novos](visuais-svg.md#78-html-clientes-novos) | .Visuais SVG | `_Medidas` |
+| [79 HTML Contexto Equipe](visuais-svg.md#79-html-contexto-equipe) | .Visuais SVG | `_Medidas` |
+| [80 HTML Indicadores Equipe](visuais-svg.md#80-html-indicadores-equipe) | .Visuais SVG | `_Medidas` |
+| [81 HTML Ranking Equipe](visuais-svg.md#81-html-ranking-equipe) | .Visuais SVG | `_Medidas` |
+| [82 HTML Pontos de Atencao](visuais-svg.md#82-html-pontos-de-atencao) | .Visuais SVG | `_Medidas` |
 | [Context Medida z](tooltip-rosca.md#context-medida-z) | Tooltip Rosca | `zMetricas` |
 | [Linha Anterior](tooltip-rosca.md#linha-anterior) | Tooltip Rosca | `zMetricas` |
 | [Linha Atual](tooltip-rosca.md#linha-atual) | Tooltip Rosca | `zMetricas` |

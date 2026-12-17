@@ -14,7 +14,7 @@ Página de entrada do relatório. É a única guia que aparece na barra de guias
 
 | Botão | Destino |
 |---|---|
-| "Equipe" e "Entrar" do supervisor | [Equipe](guias-em-construcao.md) |
+| "Equipe" e "Entrar" do supervisor | [Equipe](equipe.md) |
 | "Vendedores" | [Vendedores da equipe](guias-em-construcao.md) |
 | "Explorar" e "Insights" | [Explorar](guias-em-construcao.md) e [Insights](guias-em-construcao.md) |
 | "Meu desempenho" e "Entrar" do vendedor | [Meu desempenho](meu-desempenho.md) |

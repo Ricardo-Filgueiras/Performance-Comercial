@@ -42,7 +42,7 @@ Prefira editar pelo Power BI Desktop e salvar. Editar o TMDL à mão funciona, m
         displayFolder: 01.Principais
     ```
 
-    Hoje 40 das 78 medidas têm `///` e 8 começam com comentário `//`.
+    Hoje 45 das 83 medidas têm `///` e 8 começam com comentário `//`.
 
 ## Nomes
 
@@ -76,7 +76,7 @@ As faixas **80 a 89** (rankings) e **90 a 99** (testes e desenvolvimento) contin
 
 ## Padrões de DAX usados no projeto
 
-O que o código do modelo faz hoje (conferido nas 78 medidas):
+O que o código do modelo faz hoje (conferido nas 83 medidas):
 
 - **Divisão com `DIVIDE`:** 13 medidas usam `DIVIDE`, 12 delas no formato `DIVIDE(..., ..., BLANK())`. A `69 HTML - Visual 03 - Comerical - Medida` usa `DIVIDE` sem o terceiro argumento, que também devolve branco. O operador `/` só aparece nas medidas de visual, para abreviar valores com divisor fixo (mil, milhão, bilhão). Com denominador zero, o resultado fica em branco.
 - **Variáveis (`VAR`):** 48 medidas usam variáveis, entre elas todas as de variação (`YoY` e `MoM`), a `04 Margem Bruta` e as de SVG. As medidas curtas (soma, subtração) não usam.

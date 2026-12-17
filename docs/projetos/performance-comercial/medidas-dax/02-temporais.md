@@ -63,9 +63,9 @@ Faturamento do mesmo período do ano anterior. *(descrição deduzida do código
 <!-- gerado:inicio medida:22 Faturamento LY -->
 - **Tabela:** `_Medidas`
 - **Formato:** `"R$"\ #,0;-"R$"\ #,0;"R$"\ #,0`
-- **Usada nas guias:** [Mapa Calor](../guias-do-relatorio/mapa-calor.md), [Meu desempenho](../guias-do-relatorio/meu-desempenho.md)
+- **Usada nas guias:** [Mapa Calor](../guias-do-relatorio/mapa-calor.md), [Equipe](../guias-do-relatorio/equipe.md), [Meu desempenho](../guias-do-relatorio/meu-desempenho.md)
 - **Depende de:** [`01 Faturamento`](01-principais.md#01-faturamento)
-- **É usada por:** [`18 Situacao Cliente`](01-principais.md#18-situacao-cliente), [`23 Faturamento YoY %`](#23-faturamento-yoy), [`73 HTML Indicadores Vendedor`](visuais-svg.md#73-html-indicadores-vendedor), [`75 HTML Resumo Carteira`](visuais-svg.md#75-html-resumo-carteira), [`76 HTML Indicadores Carteira`](visuais-svg.md#76-html-indicadores-carteira), [`77 HTML Clientes Para Visitar`](visuais-svg.md#77-html-clientes-para-visitar), [`78 HTML Clientes Novos`](visuais-svg.md#78-html-clientes-novos), [`Context Medida z`](tooltip-rosca.md#context-medida-z), [`Linha Anterior`](tooltip-rosca.md#linha-anterior), [`Seta para Cima`](tooltip-rosca.md#seta-para-cima), [`Seta para baixo  ( limit Inferior )`](tooltip-rosca.md#seta-para-baixo-limit-inferior), [`Seta para baixo  ( limit sup )`](tooltip-rosca.md#seta-para-baixo-limit-sup)
+- **É usada por:** [`18 Situacao Cliente`](01-principais.md#18-situacao-cliente), [`23 Faturamento YoY %`](#23-faturamento-yoy), [`73 HTML Indicadores Vendedor`](visuais-svg.md#73-html-indicadores-vendedor), [`75 HTML Resumo Carteira`](visuais-svg.md#75-html-resumo-carteira), [`76 HTML Indicadores Carteira`](visuais-svg.md#76-html-indicadores-carteira), [`77 HTML Clientes Para Visitar`](visuais-svg.md#77-html-clientes-para-visitar), [`78 HTML Clientes Novos`](visuais-svg.md#78-html-clientes-novos), [`80 HTML Indicadores Equipe`](visuais-svg.md#80-html-indicadores-equipe), [`Context Medida z`](tooltip-rosca.md#context-medida-z), [`Linha Anterior`](tooltip-rosca.md#linha-anterior), [`Seta para Cima`](tooltip-rosca.md#seta-para-cima), [`Seta para baixo  ( limit Inferior )`](tooltip-rosca.md#seta-para-baixo-limit-inferior), [`Seta para baixo  ( limit sup )`](tooltip-rosca.md#seta-para-baixo-limit-sup)
 
 ```dax
 CALCULATE(
@@ -89,7 +89,7 @@ Variação percentual Year-over-Year do Faturamento
 - **Formato:** `0.00%;-0.00%;0.00%`
 - **Usada nas guias:** [Minha carteira](../guias-do-relatorio/minha-carteira.md)
 - **Depende de:** [`01 Faturamento`](01-principais.md#01-faturamento), [`22 Faturamento LY`](#22-faturamento-ly)
-- **É usada por:** [`60 SVG Cartao Faturamento v1`](visuais-svg.md#60-svg-cartao-faturamento-v1), [`67 HTML Cartoes KPI`](visuais-svg.md#67-html-cartoes-kpi), [`70 HTML Cartoes Vendedor`](visuais-svg.md#70-html-cartoes-vendedor), [`73 HTML Indicadores Vendedor`](visuais-svg.md#73-html-indicadores-vendedor)
+- **É usada por:** [`60 SVG Cartao Faturamento v1`](visuais-svg.md#60-svg-cartao-faturamento-v1), [`67 HTML Cartoes KPI`](visuais-svg.md#67-html-cartoes-kpi), [`70 HTML Cartoes Vendedor`](visuais-svg.md#70-html-cartoes-vendedor), [`73 HTML Indicadores Vendedor`](visuais-svg.md#73-html-indicadores-vendedor), [`80 HTML Indicadores Equipe`](visuais-svg.md#80-html-indicadores-equipe), [`81 HTML Ranking Equipe`](visuais-svg.md#81-html-ranking-equipe), [`82 HTML Pontos de Atencao`](visuais-svg.md#82-html-pontos-de-atencao)
 
 ```dax
 // Variação Year over Year do Faturamento
@@ -175,7 +175,7 @@ Margem líquida do mesmo período do ano anterior. *(descrição deduzida do có
 - **Formato:** `0.00%;-0.00%;0.00%`
 - **Usada nas guias:** nenhum visual
 - **Depende de:** [`10 Margem`](01-principais.md#10-margem)
-- **É usada por:** [`27 Margem YoY %`](#27-margem-yoy), [`36 Margem YoY p.p.`](#36-margem-yoy-pp), [`61 SVG Cartao Margem v1`](visuais-svg.md#61-svg-cartao-margem-v1), [`67 HTML Cartoes KPI`](visuais-svg.md#67-html-cartoes-kpi), [`70 HTML Cartoes Vendedor`](visuais-svg.md#70-html-cartoes-vendedor), [`73 HTML Indicadores Vendedor`](visuais-svg.md#73-html-indicadores-vendedor)
+- **É usada por:** [`27 Margem YoY %`](#27-margem-yoy), [`36 Margem YoY p.p.`](#36-margem-yoy-pp), [`61 SVG Cartao Margem v1`](visuais-svg.md#61-svg-cartao-margem-v1), [`67 HTML Cartoes KPI`](visuais-svg.md#67-html-cartoes-kpi), [`70 HTML Cartoes Vendedor`](visuais-svg.md#70-html-cartoes-vendedor), [`73 HTML Indicadores Vendedor`](visuais-svg.md#73-html-indicadores-vendedor), [`80 HTML Indicadores Equipe`](visuais-svg.md#80-html-indicadores-equipe)
 
 ```dax
 CALCULATE(
@@ -276,7 +276,7 @@ Resultado do mesmo período do ano anterior. *(descrição deduzida do código)*
 - **Formato:** `"R$"\ #,0;-"R$"\ #,0;"R$"\ #,0`
 - **Usada nas guias:** nenhum visual
 - **Depende de:** [`09 Resultado`](01-principais.md#09-resultado)
-- **É usada por:** [`31 Resultado YoY %`](#31-resultado-yoy), [`62 SVG Cartao Resultado v1`](visuais-svg.md#62-svg-cartao-resultado-v1), [`67 HTML Cartoes KPI`](visuais-svg.md#67-html-cartoes-kpi), [`70 HTML Cartoes Vendedor`](visuais-svg.md#70-html-cartoes-vendedor), [`73 HTML Indicadores Vendedor`](visuais-svg.md#73-html-indicadores-vendedor)
+- **É usada por:** [`31 Resultado YoY %`](#31-resultado-yoy), [`62 SVG Cartao Resultado v1`](visuais-svg.md#62-svg-cartao-resultado-v1), [`67 HTML Cartoes KPI`](visuais-svg.md#67-html-cartoes-kpi), [`70 HTML Cartoes Vendedor`](visuais-svg.md#70-html-cartoes-vendedor), [`73 HTML Indicadores Vendedor`](visuais-svg.md#73-html-indicadores-vendedor), [`80 HTML Indicadores Equipe`](visuais-svg.md#80-html-indicadores-equipe)
 
 ```dax
 CALCULATE(
@@ -300,7 +300,7 @@ Variação percentual do resultado em relação ao mesmo período do ano anterio
 - **Formato:** `0.00%;-0.00%;0.00%`
 - **Usada nas guias:** nenhum visual
 - **Depende de:** [`09 Resultado`](01-principais.md#09-resultado), [`30 Resultado LY`](#30-resultado-ly)
-- **É usada por:** [`62 SVG Cartao Resultado v1`](visuais-svg.md#62-svg-cartao-resultado-v1), [`67 HTML Cartoes KPI`](visuais-svg.md#67-html-cartoes-kpi), [`70 HTML Cartoes Vendedor`](visuais-svg.md#70-html-cartoes-vendedor), [`73 HTML Indicadores Vendedor`](visuais-svg.md#73-html-indicadores-vendedor)
+- **É usada por:** [`62 SVG Cartao Resultado v1`](visuais-svg.md#62-svg-cartao-resultado-v1), [`67 HTML Cartoes KPI`](visuais-svg.md#67-html-cartoes-kpi), [`70 HTML Cartoes Vendedor`](visuais-svg.md#70-html-cartoes-vendedor), [`73 HTML Indicadores Vendedor`](visuais-svg.md#73-html-indicadores-vendedor), [`80 HTML Indicadores Equipe`](visuais-svg.md#80-html-indicadores-equipe)
 
 ```dax
 VAR ResultadoAtual = [09 Resultado]
@@ -431,7 +431,7 @@ Diferença da margem contra o mesmo período do ano anterior, em pontos percentu
 - **Formato:** `+0.00" p.p.";-0.00" p.p.";0.00" p.p."`
 - **Usada nas guias:** nenhum visual
 - **Depende de:** [`10 Margem`](01-principais.md#10-margem), [`26 Margem LY`](#26-margem-ly)
-- **É usada por:** [`61 SVG Cartao Margem v1`](visuais-svg.md#61-svg-cartao-margem-v1), [`67 HTML Cartoes KPI`](visuais-svg.md#67-html-cartoes-kpi), [`70 HTML Cartoes Vendedor`](visuais-svg.md#70-html-cartoes-vendedor), [`73 HTML Indicadores Vendedor`](visuais-svg.md#73-html-indicadores-vendedor)
+- **É usada por:** [`61 SVG Cartao Margem v1`](visuais-svg.md#61-svg-cartao-margem-v1), [`67 HTML Cartoes KPI`](visuais-svg.md#67-html-cartoes-kpi), [`70 HTML Cartoes Vendedor`](visuais-svg.md#70-html-cartoes-vendedor), [`73 HTML Indicadores Vendedor`](visuais-svg.md#73-html-indicadores-vendedor), [`80 HTML Indicadores Equipe`](visuais-svg.md#80-html-indicadores-equipe)
 
 ```dax
 VAR _atual = [10 Margem]

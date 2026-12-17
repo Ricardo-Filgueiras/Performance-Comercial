@@ -2,7 +2,7 @@
 # 04. Auxiliares
 
 <!-- gerado:inicio resumo -->
-Medidas da pasta de exibição `04. Auxiliares`: **5**. Veja o [catálogo](index.md) para as outras pastas.
+Medidas da pasta de exibição `04. Auxiliares`: **6**. Veja o [catálogo](index.md) para as outras pastas.
 <!-- gerado:fim resumo -->
 
 ## 52 Rank Cidade
@@ -90,7 +90,7 @@ Cor das colunas de clientes por mês: azul no maior mês, cinza nos demais.
 <!-- gerado:inicio medida:57 Cor Maior Mes Clientes -->
 - **Tabela:** `_Medidas`
 - **Formato:** padrão
-- **Usada nas guias:** [Meu desempenho](../guias-do-relatorio/meu-desempenho.md)
+- **Usada nas guias:** [Equipe](../guias-do-relatorio/equipe.md), [Meu desempenho](../guias-do-relatorio/meu-desempenho.md)
 - **Depende de:** [`12 Positivação Clientes`](01-principais.md#12-positivacao-clientes)
 - **É usada por:** nenhuma medida
 
@@ -101,3 +101,22 @@ RETURN
     IF( [12 Positivação Clientes] = _max, "#3987E5", "#C9D0DA" )
 ```
 <!-- gerado:fim medida:57 Cor Maior Mes Clientes -->
+
+## 58 Cor Maior Unidade
+
+Cor das barras de faturamento por unidade: azul na maior, cinza nas demais.
+
+<!-- gerado:inicio medida:58 Cor Maior Unidade -->
+- **Tabela:** `_Medidas`
+- **Formato:** padrão
+- **Usada nas guias:** [Equipe](../guias-do-relatorio/equipe.md)
+- **Depende de:** [`01 Faturamento`](01-principais.md#01-faturamento)
+- **É usada por:** nenhuma medida
+
+```dax
+-- Azul na unidade com maior faturamento; cinza nas demais (design system, tema claro)
+VAR _max = MAXX( ALLSELECTED( dUnidades[Unidade] ), [01 Faturamento] )
+RETURN
+    IF( [01 Faturamento] = _max, "#3987E5", "#C9D0DA" )
+```
+<!-- gerado:fim medida:58 Cor Maior Unidade -->

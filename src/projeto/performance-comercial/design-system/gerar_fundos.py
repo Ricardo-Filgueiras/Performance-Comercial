@@ -21,6 +21,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 from pathlib import Path
 
 PASTA = Path(__file__).resolve().parent / "fundos"
@@ -214,8 +215,13 @@ SEL_VENDEDOR = [[856, 200, "Vendedor", "", "pessoa"], [1064, 200, "Ano", "", "ca
 # (painéis entram quando a spec da guia definir o layout)
 GUIAS_CLARO = {
     "capa": {"base": "capa", "tela": "telaCapa"},
-    "equipe": {"base": "supervisor", "tela": "telaEquipe"},
-    "vendedores": {"base": "supervisor", "trilha": "Supervisor", "guia": "Vendedores", "menu": MENU_SUPERVISOR, "sel": SEL_SUPERVISOR},
+    "equipe": {"base": "supervisor", "trilha": "Supervisor", "guia": "Equipe", "menu": MENU_SUPERVISOR, "sel": SEL_SUPERVISOR, "paineis": [
+        [128, 88, 1136, 108], [128, 212, 752, 220, "Evolução do faturamento (R$ mi)", "tendencia"], [896, 212, 368, 220, "Ranking", "pessoas"],
+        [128, 448, 368, 256, "Faturamento por unidade (R$ mi)", "loja"], [512, 448, 368, 256, "Clientes positivados por mês", "grafico"],
+        [896, 448, 368, 256, "Pontos de atenção", "lampada"]]},
+    "vendedores": {"base": "supervisor", "trilha": "Supervisor", "guia": "Vendedores", "menu": MENU_SUPERVISOR, "sel": SEL_SUPERVISOR, "paineis": [
+        [128, 88, 1136, 108], [128, 212, 1136, 236, "Comparação dos vendedores", "pessoas"],
+        [128, 464, 560, 240, "Meta por mês", "calendario"], [704, 464, 560, 240, "Faturamento por mês (R$ mi)", "tendencia"]]},
     "explorar": {"base": "supervisor", "trilha": "Supervisor", "guia": "Explorar", "menu": MENU_SUPERVISOR, "sel": SEL_SUPERVISOR},
     "insights": {"base": "supervisor", "trilha": "Supervisor", "guia": "Insights", "menu": MENU_SUPERVISOR, "sel": SEL_SUPERVISOR},
     "meu-desempenho": {"base": "vendedor", "tela": "telaDesempenho"},
@@ -303,14 +309,22 @@ def exportar_html(html_txt: str, png: Path, largura: int = 1280, altura: int = 7
     edge = achar_edge()
     if not edge:
         sys.exit("Microsoft Edge não encontrado.")
-    with tempfile.TemporaryDirectory() as tmp:
+    png.unlink(missing_ok=True)
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
         html = Path(tmp) / "fundo.html"
         html.write_text(html_txt, encoding="utf-8")
-        subprocess.run([edge, "--headless", "--hide-scrollbars", "--allow-file-access-from-files",
+        subprocess.run([edge, "--headless", "--disable-gpu", "--no-first-run", "--hide-scrollbars", "--allow-file-access-from-files",
                         "--force-device-scale-factor=2", f"--window-size={largura},{altura}", "--virtual-time-budget=2000",
                         f"--user-data-dir={Path(tmp) / 'perfil'}",
                         f"--screenshot={png}", html.as_uri()],
                        check=True, capture_output=True, timeout=180)
+        # o Edge pode devolver o controle antes de gravar a imagem
+        limite = time.monotonic() + 30
+        while not (png.exists() and png.stat().st_size) and time.monotonic() < limite:
+            time.sleep(0.5)
+        time.sleep(1)
+    if not png.exists():
+        sys.exit(f"O Edge não gravou {png.name}.")
 
 
 def main() -> None:
