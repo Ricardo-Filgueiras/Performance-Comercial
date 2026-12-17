@@ -1717,6 +1717,104 @@ table _Medidas
 		displayFolder: .Visuais SVG
 		lineageTag: 1718a21d-18c3-5225-b9b5-00760d085edb
 
+	/// Faturamento do período menos o do mesmo período do ano anterior. Vazio quando não há ano anterior. É a medida da árvore da guia Explorar.
+	measure '59 Variacao Faturamento' =
+			-- Faturamento do período menos o do mesmo período do ano anterior; vazio sem ano anterior
+			VAR _ly = [22 Faturamento LY]
+			VAR _fat = [01 Faturamento]
+			RETURN
+			    IF( NOT ISBLANK( _ly ) || NOT ISBLANK( CALCULATE( [22 Faturamento LY], REMOVEFILTERS( dProdutos ), REMOVEFILTERS( dClientes ), REMOVEFILTERS( dUnidades ), REMOVEFILTERS( dPagamento ), REMOVEFILTERS( dVendedores ) ) ) && NOT ISBLANK( _fat ), _fat - _ly )
+		formatString: "R$ "#,0.00;-"R$ "#,0.00
+		displayFolder: 01.Principais
+		lineageTag: 2f23b817-3dbc-5ed4-b314-a4ecc77ac07a
+
+	/// Variação do faturamento da equipe e o produto, a cidade, a unidade e o mês que mais pesaram nela. Sem ano anterior, mostra os maiores faturamentos. Guia Explorar. Só leitura.
+	measure '85 HTML Onde Variou' =
+			VAR _ano = SELECTEDVALUE( dCalendario[Ano] )
+			VAR _ger = SELECTEDVALUE( dVendedores[Gerente] )
+			VAR _mesIni = CALCULATE( MIN( dCalendario[Mês] ), dCalendario[Datas com Venda] = TRUE() )
+			VAR _mesFim = CALCULATE( MAX( dCalendario[Mês] ), dCalendario[Datas com Venda] = TRUE() )
+			VAR _nomeFim = LOWER( CALCULATE( MAX( dCalendario[Mes Abreviado] ), dCalendario[Mês] = _mesFim ) )
+			VAR _meses = SWITCH( TRUE(), _mesIni = 1 && _mesFim = 12, "", _mesIni = _mesFim, _nomeFim & "/", LOWER( CALCULATE( MAX( dCalendario[Mes Abreviado] ), dCalendario[Mês] = _mesIni ) ) & "–" & _nomeFim & "/" )
+			VAR _ref = _meses & ( _ano - 1 )
+			VAR _per = IF( _mesIni = _mesFim, _meses, "" ) & _ano
+			VAR _fat = [01 Faturamento]
+			VAR _ly = [22 Faturamento LY]
+			VAR _semLY = ISBLANK( _ly )
+			VAR _tot = IF( _semLY, _fat, _fat - _ly )
+			VAR _s = IF( _tot < 0, -1, 1 )
+			VAR _tp = ADDCOLUMNS( TOPN( 1, SELECTCOLUMNS( VALUES( dProdutos[Subcategoria] ), "@n", dProdutos[Subcategoria] & "", "@d", IF( _semLY, [01 Faturamento], [59 Variacao Faturamento] ) ), [@d] * _s, DESC, [@n], ASC ), "@o", 1, "@r", "Produto" )
+			VAR _tc = ADDCOLUMNS( TOPN( 1, SELECTCOLUMNS( VALUES( dClientes[Cidade] ), "@n", dClientes[Cidade] & "", "@d", IF( _semLY, [01 Faturamento], [59 Variacao Faturamento] ) ), [@d] * _s, DESC, [@n], ASC ), "@o", 2, "@r", "Cidade do cliente" )
+			VAR _tu = ADDCOLUMNS( TOPN( 1, SELECTCOLUMNS( VALUES( dUnidades[Unidade] ), "@n", dUnidades[Unidade] & "", "@d", IF( _semLY, [01 Faturamento], [59 Variacao Faturamento] ) ), [@d] * _s, DESC, [@n], ASC ), "@o", 3, "@r", "Unidade" )
+			VAR _tm = ADDCOLUMNS( TOPN( 1, SELECTCOLUMNS( SUMMARIZE( dCalendario, dCalendario[Mês], dCalendario[Nome do Mês] ), "@n", dCalendario[Nome do Mês] & "", "@d", IF( _semLY, [01 Faturamento], [59 Variacao Faturamento] ) ), [@d] * _s, DESC, [@n], ASC ), "@o", 4, "@r", "Mês" )
+			VAR _css = "<style>.ov{--texto:#111827;--texto-2:#4B5563;--texto-3:#5F6B7A;--ok:#1A7F37;--ruim:#CF222E;--atencao:#8A5C00;--azul:#3987E5;--neutro:#C9D0DA;--trilho:#EBEEF2;font-family:'Segoe UI',sans-serif;color:var(--texto);height:calc(100vh - 6px);box-sizing:border-box;font-variant-numeric:tabular-nums;display:grid;grid-template-columns:1.15fr 1fr 1fr 1fr 1fr;align-items:center}.ov .b{min-width:0;padding:0 16px;border-left:1px solid var(--trilho)}.ov .b:first-child{border-left:0}.ov .r{font-size:12px;color:var(--texto-2);white-space:nowrap}.ov .v{font-size:22px;font-weight:600;line-height:30px;height:30px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ov .c{font-size:12px;font-weight:600;white-space:nowrap;line-height:17px}.ov .d{font-size:11px;color:var(--texto-3);white-space:nowrap;line-height:16px}.ov .ok{color:var(--ok)}.ov .ruim{color:var(--ruim)}</style>"
+			VAR _cor = SWITCH( TRUE(), _semLY, "", _tot < 0, "ruim", "ok" )
+			VAR _nome = SWITCH( TRUE(), _semLY, "faturamento", _tot < 0, "queda", "crescimento" )
+			RETURN
+			    SWITCH( TRUE(), ISBLANK( _ger ) || ISBLANK( _ano ), "<style>.vz{font-family:'Segoe UI',sans-serif;color:#4B5563;font-size:13px;height:calc(100vh - 6px);display:flex;align-items:center;justify-content:center;text-align:center}</style><div class='vz'>" & IF( ISBLANK( _ger ), "Escolha um gerente", "Escolha um ano" ) & "</div>", ISBLANK( [01 Faturamento] ), "<style>.vz{font-family:'Segoe UI',sans-serif;color:#4B5563;font-size:13px;height:calc(100vh - 6px);display:flex;align-items:center;justify-content:center;text-align:center}</style><div class='vz'>Sem vendas da equipe " & _ger & " em " & _ano & "</div>",
+			        _css & "<div class='ov'><div class='b'><div class='r'>" & IF( _semLY, "Faturamento em ", "Variação do faturamento em " ) & _per & "</div><div class='v " & _cor & "'>" & IF( _semLY || _tot < 0, "", "+" ) & ( IF( _tot < 0, "-", "" ) & "R$ " & SWITCH( TRUE(), ABS( _tot ) >= 1E9, FORMAT( ABS( _tot ) / 1E9, "0.00", "pt-BR" ) & " bi", ABS( _tot ) >= 1E6, FORMAT( ABS( _tot ) / 1E6, "0.0", "pt-BR" ) & " mi", FORMAT( ABS( _tot ) / 1E3, "0", "pt-BR" ) & " mil" ) ) & "</div>" & IF( _semLY, "<div class='c'>Sem ano anterior</div><div class='d'>Os destaques mostram o maior faturamento</div>", "<div class='c " & _cor & "'>" & IF( _tot < 0, "▼ ", "▲ " ) & FORMAT( DIVIDE( _tot, _ly ), "+0.0 %;-0.0 %;0.0 %", "pt-BR" ) & " vs. " & _ref & "</div><div class='d'>De " & ( IF( _ly < 0, "-", "" ) & "R$ " & SWITCH( TRUE(), ABS( _ly ) >= 1E9, FORMAT( ABS( _ly ) / 1E9, "0.00", "pt-BR" ) & " bi", ABS( _ly ) >= 1E6, FORMAT( ABS( _ly ) / 1E6, "0.0", "pt-BR" ) & " mi", FORMAT( ABS( _ly ) / 1E3, "0", "pt-BR" ) & " mil" ) ) & " para " & ( IF( _fat < 0, "-", "" ) & "R$ " & SWITCH( TRUE(), ABS( _fat ) >= 1E9, FORMAT( ABS( _fat ) / 1E9, "0.00", "pt-BR" ) & " bi", ABS( _fat ) >= 1E6, FORMAT( ABS( _fat ) / 1E6, "0.0", "pt-BR" ) & " mi", FORMAT( ABS( _fat ) / 1E3, "0", "pt-BR" ) & " mil" ) ) & "</div>" ) & "</div>"
+			            & CONCATENATEX( UNION( _tp, _tc, _tu, _tm ), VAR _d = [@d] RETURN "<div class='b'><div class='r'>" & [@r] & " que mais pesou</div><div class='v'>" & UPPER( LEFT( [@n], 1 ) ) & MID( [@n], 2, 99 ) & "</div><div class='c " & _cor & "'>" & IF( _semLY || _d < 0, "", "+" ) & ( IF( _d < 0, "-", "" ) & "R$ " & SWITCH( TRUE(), ABS( _d ) >= 1E9, FORMAT( ABS( _d ) / 1E9, "0.00", "pt-BR" ) & " bi", ABS( _d ) >= 1E6, FORMAT( ABS( _d ) / 1E6, "0.0", "pt-BR" ) & " mi", FORMAT( ABS( _d ) / 1E3, "0", "pt-BR" ) & " mil" ) ) & "</div><div class='d'>" & FORMAT( DIVIDE( _d, _tot ), "0 %", "pt-BR" ) & IF( _semLY || _tot >= 0, " do ", " da " ) & _nome & "</div></div>", "", [@o], ASC ) & "</div>" )
+		displayFolder: .Visuais SVG
+		lineageTag: 5f13ab67-f2f2-5ddd-b325-ddc33985c7f5
+
+	/// Mapa de MG, RJ e SP com as cidades dos clientes: tamanho pelo faturamento, cor pela variação comparada à da equipe. Contornos do IBGE, simplificados. Guia Explorar. Só leitura.
+	measure '86 HTML Mapa Cidades' =
+			VAR _ano = SELECTEDVALUE( dCalendario[Ano] )
+			VAR _ger = SELECTEDVALUE( dVendedores[Gerente] )
+			VAR _mesIni = CALCULATE( MIN( dCalendario[Mês] ), dCalendario[Datas com Venda] = TRUE() )
+			VAR _mesFim = CALCULATE( MAX( dCalendario[Mês] ), dCalendario[Datas com Venda] = TRUE() )
+			VAR _nomeFim = LOWER( CALCULATE( MAX( dCalendario[Mes Abreviado] ), dCalendario[Mês] = _mesFim ) )
+			VAR _meses = SWITCH( TRUE(), _mesIni = 1 && _mesFim = 12, "", _mesIni = _mesFim, _nomeFim & "/", LOWER( CALCULATE( MAX( dCalendario[Mes Abreviado] ), dCalendario[Mês] = _mesIni ) ) & "–" & _nomeFim & "/" )
+			VAR _ref = _meses & ( _ano - 1 )
+			VAR _per = IF( _mesIni = _mesFim, _meses, "" ) & _ano
+			-- Contornos de MG, RJ e SP: IBGE, malhas territoriais, simplificadas. Posição das cidades em pixels do mesmo desenho
+			VAR _pos = DATATABLE( "@c", STRING, "@u", STRING, "@x", DOUBLE, "@y", DOUBLE, { { "Macaé", "RJ", 278.8, 213.7 }, { "Varginha", "MG", 189.8, 192.4 }, { "Petrópolis", "RJ", 244.8, 217.4 }, { "Araruama", "RJ", 265.3, 226.7 }, { "Itapevi", "SP", 153.2, 244.4 }, { "Mariana", "MG", 238.9, 162.0 }, { "Contagem", "MG", 223.6, 150.3 }, { "Belo Horizonte", "MG", 226.2, 150.0 }, { "São Paulo", "SP", 160.5, 244.4 }, { "Cotia", "SP", 153.4, 245.7 }, { "Niterói", "RJ", 246.8, 227.0 }, { "Osasco", "SP", 156.6, 243.9 }, { "Rio De Janeiro", "RJ", 244.3, 227.8 }, { "Limeira", "SP", 141.7, 218.7 }, { "Poços de Caldas", "MG", 162.2, 198.6 }, { "Guarulhos", "SP", 163.0, 241.8 }, { "Marília", "SP", 79.4, 209.6 }, { "Montes Claro", "MG", 228.2, 67.1 }, { "Volta Redonda", "RJ", 222.3, 217.6 }, { "Tatuí", "SP", 130.7, 239.2 }, { "Uberaba", "MG", 128.8, 145.6 }, { "Teresópolis", "RJ", 249.9, 214.8 } } )
+			VAR _varT = [23 Faturamento YoY %]
+			VAR _dados = FILTER( ADDCOLUMNS( _pos, "@f", VAR _n = [@c] RETURN CALCULATE( [01 Faturamento], dClientes[Cidade] = _n ), "@v", VAR _n = [@c] RETURN CALCULATE( [23 Faturamento YoY %], dClientes[Cidade] = _n ) ), NOT ISBLANK( [@f] ) )
+			VAR _max = MAXX( _dados, [@f] )
+			VAR _rot = FILTER( _dados, VAR _u = [@u] VAR _f = [@f] RETURN _f = MAXX( FILTER( _dados, [@u] = _u ), [@f] ) )
+			VAR _css = "<style>.mp{--texto:#111827;--texto-2:#4B5563;--texto-3:#5F6B7A;--ok:#1A7F37;--ruim:#CF222E;--atencao:#8A5C00;--azul:#3987E5;--neutro:#C9D0DA;--trilho:#EBEEF2;font-family:'Segoe UI',sans-serif;color:var(--texto);height:calc(100vh - 6px);box-sizing:border-box;font-variant-numeric:tabular-nums;display:flex;flex-direction:column}.mp svg{flex:1 1 0;min-height:0;width:100%}.mp path{fill:#EEF2F7;stroke:#C9D0DA;stroke-width:1}.mp circle{fill-opacity:.62;stroke:#fff;stroke-width:.8}.mp .m{fill:#3987E5}.mp .p{fill:#CF222E}.mp .s{fill:#5F6B7A}.mp text{font-size:10.5px;fill:#111827;font-weight:600;paint-order:stroke;stroke:#fff;stroke-width:2.5px}.mp .u{fill:#8A94A3;font-size:12px;font-weight:600}.mp .g{flex:none;display:flex;gap:12px;justify-content:center;font-size:11px;color:var(--texto-2)}.mp .g i{display:inline-block;width:9px;height:9px;border-radius:5px;margin-right:5px}</style>"
+			RETURN
+			    SWITCH( TRUE(), ISBLANK( _ger ) || ISBLANK( _ano ), "<style>.vz{font-family:'Segoe UI',sans-serif;color:#4B5563;font-size:13px;height:calc(100vh - 6px);display:flex;align-items:center;justify-content:center;text-align:center}</style><div class='vz'>" & IF( ISBLANK( _ger ), "Escolha um gerente", "Escolha um ano" ) & "</div>", ISBLANK( [01 Faturamento] ), "<style>.vz{font-family:'Segoe UI',sans-serif;color:#4B5563;font-size:13px;height:calc(100vh - 6px);display:flex;align-items:center;justify-content:center;text-align:center}</style><div class='vz'>Sem vendas da equipe " & _ger & " em " & _ano & "</div>",
+			        _css & "<div class='mp'><svg viewBox='0 0 336 291' role='img'><path d='M134.9,109.4 128.2,113.1 120.4,108.7 104.6,108.1 97.6,110.9 93.5,116.6 90.7,113.9 71.6,117.9 65.1,128.7 58,134.2 58,138.4 55.3,138.3 52.8,144.1 53.7,154.3 67.1,146.5 96.5,151.3 96.3,158.8 98.1,160.3 103,156.5 105.4,163.5 107,156.3 121.7,155.4 122.1,153.3 125.2,156 127.5,153 129.5,155.4 130.7,151.8 139.5,151.3 145.8,157.8 144.3,163 149,169.8 145.9,174.4 151.2,189.1 157.2,187.5 163.5,190.8 159,199.9 160.8,204 158.3,206.3 161.3,207.6 158.2,212.1 164.8,217.7 167.5,227.6 179.1,226.8 182.9,224.1 180.7,223.3 183.8,219 184.1,221 190.6,221.1 230.5,205.7 240.7,204.2 246,204.9 245.7,206.8 267.1,196.7 265,193.5 267.4,190.8 271.7,178.9 270,177.4 274.2,176.4 276.7,172 279.6,157.5 288,157.5 293.5,149.3 294,143.6 298.7,139.2 298.9,129.3 292.1,122.3 300.1,121.3 296.8,116.6 297.5,112 293.6,111.5 294.2,108.1 296.8,104.4 303.6,102.9 300.5,99.7 306.3,100.4 309.6,97.3 317.1,99.6 317,93.2 307.7,83.4 310.5,71.2 315.6,71.5 315.8,63 318.6,63.2 326,51.1 316.7,43 302.5,38.9 290,41.4 289.2,35 278.5,24.7 267.1,25.3 244.9,13 236.2,17.3 227.6,13.1 230.1,4.9 225.5,3.2 211.2,4.9 198,15.7 174,29 176.7,21.2 175,18.8 168.1,19.5 163.6,14.4 163.6,23.4 153.3,23.6 155.2,31.8 152.8,36.7 156.2,44.7 143.9,49 140.4,60.2 148.4,73.5 138.4,86 145,90 142.4,95.7 144.6,101.2 134.9,109.4Z'/><path d='M209.2,227.9 205.4,229.6 203.2,235.4 207.1,239.7 211.7,237.7 207.2,235.3 208.4,231.5 216.3,228.1 216.3,230.9 227.7,227.9 235.5,231.5 242.2,230.5 245.3,227.6 242.5,225.2 244,223 248.3,222.1 246.5,228.9 248.9,229.5 272.7,228.4 274.1,218.7 281.2,211.9 298,204.6 298.5,201.8 296.4,191 299,185.9 282.3,181.8 279.1,172.9 275.4,174 270,177.4 271.7,178.9 265,193.5 267.1,196.7 245.7,206.8 246,204.9 240.7,204.2 230.5,205.7 205.1,214.3 209,219.8 220.7,221.6 217,226.1 209.2,227.9Z'/><path d='M159,199.9 163.5,190.8 157.2,187.5 151.2,189.1 145.9,174.4 149,169.8 144.3,163 145.8,157.8 139.5,151.3 130.7,151.8 129.5,155.4 127.5,153 125.2,156 122.1,153.3 121.7,155.4 107,156.3 105.4,163.5 103,156.5 98.1,160.3 96.3,158.8 96.5,151.3 64.5,147.3 53.7,154.3 51.1,159.4 45.4,161.3 19.7,207.1 2.3,220.3 14.9,218.8 24.9,221.1 26,217.8 28.6,218.1 36.2,221.5 46.5,221.6 55.5,224.8 58.7,228.8 76.9,227.6 85.1,234 87.8,251.9 96.4,264.4 95,273.4 112.4,273.5 113.5,284.3 121.2,281.9 124.7,290.1 133.6,279 158.6,259.8 171.4,255.9 172.7,252.4 179.8,249.8 190.7,251.1 190.4,246.3 202.6,238.8 207.1,239.7 203.2,235.4 205.4,229.6 217,226.1 220.7,221.6 209,219.8 205,214.6 190.6,221.1 184.1,221 183.8,219 180.7,223.3 182.9,224.1 179.1,226.8 167.5,227.6 164.8,217.7 158.2,212.1 161.3,207.6 158.3,206.3 160.8,204 159,199.9Z'/><text class='u' x='180' y='105'>MG</text><text class='u' x='88' y='180'>SP</text><text class='u' x='302' y='205'>RJ</text>"
+			            & CONCATENATEX( _dados, "<circle class='" & SWITCH( TRUE(), ISBLANK( _varT ) || ISBLANK( [@v] ), "s", [@v] >= _varT, "m", "p" ) & "' cx='" & FORMAT( [@x], "0.0", "en-US" ) & "' cy='" & FORMAT( [@y], "0.0", "en-US" ) & "' r='" & FORMAT( 3 + 8 * SQRT( DIVIDE( [@f], _max ) ), "0.0", "en-US" ) & "'><title>" & [@c] & ": " & ( IF( [@f] < 0, "-", "" ) & "R$ " & SWITCH( TRUE(), ABS( [@f] ) >= 1E9, FORMAT( ABS( [@f] ) / 1E9, "0.00", "pt-BR" ) & " bi", ABS( [@f] ) >= 1E6, FORMAT( ABS( [@f] ) / 1E6, "0.0", "pt-BR" ) & " mi", FORMAT( ABS( [@f] ) / 1E3, "0", "pt-BR" ) & " mil" ) ) & IF( ISBLANK( [@v] ), "", ", " & FORMAT( [@v], "+0.0 %;-0.0 %;0.0 %", "pt-BR" ) ) & "</title></circle>", "", [@f], DESC )
+			            & CONCATENATEX( _rot, "<text x='" & FORMAT( [@x] - IF( [@x] > 240, -6, 8 ), "0.0", "en-US" ) & "' y='" & FORMAT( [@y] - 11, "0.0", "en-US" ) & "' text-anchor='" & IF( [@x] > 270, "start", "middle" ) & "'>" & [@c] & "</text>", "" )
+			            & "</svg><div class='g'>" & IF( ISBLANK( _varT ), "<span><i style='background:#8A94A3'></i>Sem ano anterior para comparar</span>", "<span><i style='background:#83B4EF'></i>Melhor que a equipe</span><span><i style='background:#E17A81'></i>Pior que a equipe</span><span>Tamanho: faturamento</span>" ) & "</div></div>" )
+		displayFolder: .Visuais SVG
+		lineageTag: 59598b3d-0919-50b5-abec-70dc2ddf4c36
+
+	/// Faturamento da equipe por mês e dia da semana, em milhões, com os totais. Guia Explorar. Só leitura.
+	measure '87 HTML Sazonalidade Equipe' =
+			VAR _ano = SELECTEDVALUE( dCalendario[Ano] )
+			VAR _ger = SELECTEDVALUE( dVendedores[Gerente] )
+			VAR _meses = ALL( dCalendario[Mês], dCalendario[Mes Abreviado] )
+			VAR _dias = ALL( dCalendario[Semana dia Num], dCalendario[Semana dia Nome] )
+			VAR _cel = ADDCOLUMNS( CROSSJOIN( _meses, _dias ), "@v", CALCULATE( [01 Faturamento], KEEPFILTERS( TREATAS( { dCalendario[Mês] }, dCalendario[Mês] ) ), KEEPFILTERS( TREATAS( { dCalendario[Semana dia Num] }, dCalendario[Semana dia Num] ) ) ) )
+			VAR _max = MAXX( _cel, [@v] )
+			VAR _min = MINX( FILTER( _cel, NOT ISBLANK( [@v] ) ), [@v] )
+			VAR _tot = SUMX( _cel, [@v] )
+			VAR _css = "<style>.sz{--texto:#111827;--texto-2:#4B5563;--texto-3:#5F6B7A;--ok:#1A7F37;--ruim:#CF222E;--atencao:#8A5C00;--azul:#3987E5;--neutro:#C9D0DA;--trilho:#EBEEF2;font-family:'Segoe UI',sans-serif;color:var(--texto);height:calc(100vh - 6px);box-sizing:border-box;font-variant-numeric:tabular-nums;display:flex;flex-direction:column;font-size:11px}.sz .l{flex:1 1 0;min-height:0;display:grid;grid-template-columns:34px repeat(12,minmax(0,1fr)) 46px;gap:2px;margin-bottom:2px}.sz .l>*{line-height:12px;min-height:0;display:flex;align-items:center;justify-content:center;border-radius:3px;white-space:nowrap}.sz .h>*{color:var(--texto-3)}.sz .n{justify-content:flex-start;font-weight:600;font-size:12px}.sz .t{justify-content:flex-end;font-weight:600}.sz .x{background:#F7F8FA;color:var(--texto-3)}</style>"
+			RETURN
+			    SWITCH( TRUE(), ISBLANK( _ger ) || ISBLANK( _ano ), "<style>.vz{font-family:'Segoe UI',sans-serif;color:#4B5563;font-size:13px;height:calc(100vh - 6px);display:flex;align-items:center;justify-content:center;text-align:center}</style><div class='vz'>" & IF( ISBLANK( _ger ), "Escolha um gerente", "Escolha um ano" ) & "</div>", ISBLANK( [01 Faturamento] ), "<style>.vz{font-family:'Segoe UI',sans-serif;color:#4B5563;font-size:13px;height:calc(100vh - 6px);display:flex;align-items:center;justify-content:center;text-align:center}</style><div class='vz'>Sem vendas da equipe " & _ger & " em " & _ano & "</div>",
+			        _css & "<div class='sz'><div class='l h'><span></span>" & CONCATENATEX( _meses, "<span>" & dCalendario[Mes Abreviado] & "</span>", "", dCalendario[Mês], ASC ) & "<span class='t'>Total</span></div>"
+			            & CONCATENATEX( _dias,
+			                VAR _d = dCalendario[Semana dia Num]
+			                VAR _lin = FILTER( _cel, dCalendario[Semana dia Num] = _d )
+			                RETURN "<div class='l'><span class='n'>" & dCalendario[Semana dia Nome] & "</span>"
+			                    & CONCATENATEX( _lin, VAR _v = [@v] VAR _k = DIVIDE( _v - _min, _max - _min, 1 )
+			                        RETURN IF( ISBLANK( _v ), "<span class='x'>&ndash;</span>", "<span style='background:" & SWITCH( TRUE(), _k >= 0.8, "#1D4F91;color:#fff;font-weight:600", _k >= 0.6, "#2F6DBB;color:#fff", _k >= 0.4, "#7EAEEB;color:#111827", _k >= 0.2, "#B4D0F3;color:#111827", "#DCE8F9;color:#111827" ) & "'>" & FORMAT( _v / 1E6, "0.0", "pt-BR" ) & "</span>" ), "", dCalendario[Mês], ASC )
+			                    & "<span class='t'>" & FORMAT( SUMX( _lin, [@v] ) / 1E6, "0.0", "pt-BR" ) & "</span></div>",
+			                "", dCalendario[Semana dia Num], ASC )
+			            & "<div class='l h'><span class='n'>Total</span>" & CONCATENATEX( _meses, VAR _m = dCalendario[Mês] VAR _t = SUMX( FILTER( _cel, dCalendario[Mês] = _m ), [@v] ) RETURN "<span style='color:#111827;font-weight:600'>" & IF( ISBLANK( _t ), "&ndash;", FORMAT( _t / 1E6, "0.0", "pt-BR" ) ) & "</span>", "", dCalendario[Mês], ASC ) & "<span class='t' style='color:#111827'>" & FORMAT( _tot / 1E6, "0.0", "pt-BR" ) & "</span></div></div>" )
+		displayFolder: .Visuais SVG
+		lineageTag: cac77da7-f48d-5216-8f3c-ad00c3bee890
+
+	/// Tamanho da variação do faturamento, sem o sinal. Serve para ordenar a árvore da guia Explorar pelo que mais pesou, em queda ou em crescimento.
+	measure '39 Variacao Absoluta' = ABS( [59 Variacao Faturamento] )
+		formatString: "R$ "#,0.00;-"R$ "#,0.00
+		displayFolder: 01.Principais
+		lineageTag: af8b91d7-56da-5f41-86d4-de1e0c1ec95a
+
 	partition _Medidas-332540c9-11b5-4161-9242-ae9d094a8fc8 = m
 		mode: import
 		source =

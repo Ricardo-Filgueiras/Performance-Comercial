@@ -42,7 +42,7 @@ Prefira editar pelo Power BI Desktop e salvar. Editar o TMDL à mão funciona, m
         displayFolder: 01.Principais
     ```
 
-    Hoje 49 das 87 medidas têm `///` e 8 começam com comentário `//`.
+    Hoje 54 das 92 medidas têm `///` e 8 começam com comentário `//`.
 
 ## Nomes
 
@@ -76,10 +76,10 @@ As faixas **80 a 89** (rankings) e **90 a 99** (testes e desenvolvimento) contin
 
 ## Padrões de DAX usados no projeto
 
-O que o código do modelo faz hoje (conferido nas 87 medidas):
+O que o código do modelo faz hoje (conferido nas 92 medidas):
 
-- **Divisão com `DIVIDE`:** 13 medidas usam `DIVIDE`, 12 delas no formato `DIVIDE(..., ..., BLANK())`. A `69 HTML - Visual 03 - Comerical - Medida` usa `DIVIDE` sem o terceiro argumento, que também devolve branco. O operador `/` só aparece nas medidas de visual, para abreviar valores com divisor fixo (mil, milhão, bilhão). Com denominador zero, o resultado fica em branco.
-- **Variáveis (`VAR`):** 48 medidas usam variáveis, entre elas todas as de variação (`YoY` e `MoM`), a `04 Margem Bruta` e as de SVG. As medidas curtas (soma, subtração) não usam.
+- **Divisão com `DIVIDE`:** 26 medidas usam `DIVIDE`; as mais antigas, no formato `DIVIDE(..., ..., BLANK())`. A `69 HTML - Visual 03 - Comerical - Medida` usa `DIVIDE` sem o terceiro argumento, que também devolve branco. O operador `/` só aparece nas medidas de visual, para abreviar valores com divisor fixo (mil, milhão, bilhão). Com denominador zero, o resultado fica em branco.
+- **Variáveis (`VAR`):** 60 medidas usam variáveis, entre elas todas as de variação (`YoY` e `MoM`), a `04 Margem Bruta` e as de SVG. As medidas curtas (soma, subtração) não usam.
 - **Filtro de status explícito:** as medidas de valor filtram `dStatus[Id Status] = 1` dentro de `CALCULATE`.
 - **Comparações no tempo:** usam `SAMEPERIODLASTYEAR`, `DATEADD` e `DATESYTD`, com o filtro `dCalendario[Datas com Venda] = TRUE()` (ver [Comparações no tempo](regras-de-negocio.md#comparacoes-no-tempo)).
 - **Quase sem `FILTER`:** só a `69 HTML - Visual 03 - Comerical - Medida` usa a função `FILTER`, sobre uma tabela já resumida por gerente.

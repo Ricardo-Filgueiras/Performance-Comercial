@@ -12,6 +12,10 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). O
 
 ### Adicionado
 
+- Guia [Explorar](guias-do-relatorio/explorar.md) (17/12/2026): o que mais pesou na variação do faturamento, árvore de decomposição, mapa e tabela das cidades dos clientes e faturamento por mês e dia da semana. Os filtros são os mesmos da Equipe. Saíram os dois botões provisórios "Ver guia atual", os últimos que restavam.
+- `59 Variacao Faturamento`, `39 Variacao Absoluta`, `85 HTML Onde Variou`, `86 HTML Mapa Cidades` e `87 HTML Sazonalidade Equipe`: medidas e painéis da guia.
+- Fundo `fundo-explorar` com os quatro painéis da guia (`gerar_fundos.py --claro`).
+- Faixa "Visão geral" na [Capa](guias-do-relatorio/capa.md) (17/12/2026), com o botão "Abrir Comercial". As guias atuais voltam a ter acesso direto pela Capa.
 - Guia [Vendedores da equipe](guias-do-relatorio/vendedores-da-equipe.md) (17/12/2026): destaques, tabela comparativa ordenável, porcentagem da meta por mês e faturamento por mês do vendedor clicado. Os filtros são os mesmos da Equipe. O botão provisório "Ver guia atual" saiu dela.
 - `37 Faturamento por Cliente`, `49 Diferenca Meta Comparavel`, `83 HTML Destaques Vendedores` e `84 HTML Meta por Mes`: indicadores e painéis da guia.
 - Fundo `fundo-vendedores` com os quatro painéis da guia. O `gerar_fundos.py` agora espera o Edge gravar a imagem e acusa erro se ela não sair.
@@ -24,7 +28,7 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). O
 - Guia [Meu desempenho](guias-do-relatorio/meu-desempenho.md) (17/12/2026), a primeira da perspectiva Vendedor: indicadores, evolução contra o ano anterior e a meta, posição na equipe e resumo da carteira, com filtros próprios de vendedor e ano.
 - `14 Clientes Novos`, `15 Clientes Inativos`, `46 Posicao na Equipe`, `47 Media Faturamento Equipe` e `48 Margem da Equipe`: indicadores da perspectiva Vendedor. Novo é quem compra do vendedor pela primeira vez, não quem só deixou de comprar no ano anterior.
 - `72 HTML Contexto Vendedor`, `73 HTML Indicadores Vendedor`, `74 HTML Posicao na Equipe`, `75 HTML Resumo Carteira` e `57 Cor Maior Mes Clientes`: painéis e cor das colunas da guia Meu desempenho.
-- [Seis guias novas](guias-do-relatorio/guias-em-construcao.md) (17/12/2026): Equipe, Vendedores da equipe, Explorar, Insights, Meu desempenho e Minha carteira. A Equipe, a Vendedores da equipe e as duas do vendedor já têm indicadores.
+- [Seis guias novas](guias-do-relatorio/guias-em-construcao.md) (17/12/2026): Equipe, Vendedores da equipe, Explorar, Insights, Meu desempenho e Minha carteira. Todas já têm indicadores, menos a Insights.
 - `71 HTML Mapa Calor`: faturamento por mês e dia da semana, com o valor em cada célula, os totais e o pico destacado.
 - `70 HTML Cartoes Vendedor`: faturamento, margem, resultado e comissão da guia Vendedores, com a variação contra o ano anterior.
 - Rebrand, [fundos de transição](design-system.md#fundos-de-transicao) (17/12/2026): `fundo-transicao-comercial`, `fundo-transicao-vendedores`, `fundo-transicao-analitico` e `fundo-transicao-mapa-calor` (PNG 2560 × 1440, `gerar_fundos.py --transicao`), com o menu das páginas atuais e painéis vazios do tamanho dos visuais que já existem. Substituem nessas páginas os fundos da Equipe, do Meu desempenho e do Explorar, cujos títulos de painel não batiam com os visuais atuais.

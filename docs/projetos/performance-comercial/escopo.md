@@ -57,7 +57,7 @@ Definidos sobre o modelo atual, sem tabelas novas. Os números foram conferidos 
 | **Equipe** | Os vendedores com `dVendedores[Gerente]` igual ao nome do gerente | 3 gerentes: Marta e Zagallo com 4 vendedores cada, Guardiola com 3 |
 | **Carteira** | Os clientes com pelo menos uma venda válida do vendedor no período filtrado. Não existe carteira fixa | Cada um dos 872 clientes comprou, em média, de 5 a 6 vendedores; só 34 compraram de um único vendedor. As carteiras se sobrepõem, por isso o total da equipe conta cada cliente uma vez só, em vez de somar as carteiras |
 | **Região** | A unidade (`dUnidades[Unidade]`): Matriz e Filiais 1 a 9 | É um recorte da organização, não da geografia: os 11 vendedores vendem nas 10 unidades, e todas as unidades vendem para clientes de MG, RJ e SP |
-| **Geografia** | A cidade e o estado **do cliente** (`dClientes`) | 23 cidades em 3 estados (MG, RJ e SP). É a base do mapa |
+| **Geografia** | A cidade e o estado **do cliente** (`dClientes`) | 22 cidades em 3 estados (MG, RJ e SP). É a base do mapa |
 
 ## Organização das guias
 
@@ -68,7 +68,7 @@ As guias abaixo são o alvo da reconstrução. A coluna "Hoje" diz de qual guia 
 | Capa | — | Escolha da perspectiva | [Capa](guias-do-relatorio/capa.md), redesenhada |
 | Equipe | Supervisor | Indicadores da equipe contra o ano anterior e a meta, evolução e desempenho por unidade | [Pronta](guias-do-relatorio/equipe.md) |
 | Vendedores | Supervisor | Ranking dos vendedores da equipe por faturamento, margem, porcentagem da meta e tamanho da carteira | [Pronta](guias-do-relatorio/vendedores-da-equipe.md) |
-| Explorar | Supervisor | Exploração livre (árvore de decomposição ou dispersão), sazonalidade, detalhamento e mapa por cidade do cliente | [Analítico](guias-do-relatorio/analitico.md) e [Mapa Calor](guias-do-relatorio/mapa-calor.md) |
+| Explorar | Supervisor | [Exploração livre](guias-do-relatorio/explorar.md) por árvore de decomposição, sazonalidade, e mapa e tabela por cidade do cliente | [Analítico](guias-do-relatorio/analitico.md) e [Mapa Calor](guias-do-relatorio/mapa-calor.md) |
 | Insights | Supervisor | Pontos de atenção calculados por DAX, como o vendedor com a maior queda ou a unidade com a menor margem | Nova |
 | Meu desempenho | Vendedor | Indicadores, meta, evolução e a posição na equipe | [Pronta](guias-do-relatorio/meu-desempenho.md) |
 | Minha carteira | Vendedor | Tamanho da carteira, clientes novos, clientes que pararam de comprar e ranking dos clientes | [Pronta](guias-do-relatorio/minha-carteira.md) |

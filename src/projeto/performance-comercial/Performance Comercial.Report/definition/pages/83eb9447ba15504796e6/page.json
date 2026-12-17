@@ -23,7 +23,7 @@
                   "ResourcePackageItem": {
                     "PackageName": "RegisteredResources",
                     "PackageType": 1,
-                    "ItemName": "fundo-explorar2026121700000002.png"
+                    "ItemName": "fundo-explorar2026121700000004.png"
                   }
                 }
               },
@@ -90,5 +90,22 @@
       }
     ]
   },
-  "visibility": "HiddenInViewMode"
+  "visibility": "HiddenInViewMode",
+  "visualInteractions": [
+    {
+      "source": "48d01993a4008f456b28",
+      "target": "d0f1236249a06d7fd052",
+      "type": "NoFilter"
+    },
+    {
+      "source": "48d01993a4008f456b28",
+      "target": "6ade018f53a3906e021c",
+      "type": "NoFilter"
+    },
+    {
+      "source": "55324934376fbe76bf19",
+      "target": "d0f1236249a06d7fd052",
+      "type": "NoFilter"
+    }
+  ]
 }

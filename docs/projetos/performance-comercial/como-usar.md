@@ -75,7 +75,7 @@ O painel tem duas perspectivas de uso, o **supervisor** e o **vendedor** (ver [E
 2. Aplique os filtros (ano, mês, unidade, vendedor, forma de pagamento).
 3. Na **matriz**, abra os níveis (cidade, estado, subcategoria, unidade) e leia abatimento, faturamento, margem, positivação de clientes e de produtos, quantidade de vendas e resultado.
 
-A guia [Equipe](guias-do-relatorio/equipe.md) já mostra a situação da equipe do gerente e os pontos de atenção: entre pela Capa, no cartão Supervisor. A guia [Vendedores da equipe](guias-do-relatorio/vendedores-da-equipe.md) compara os vendedores e mostra quem bateu a meta em cada mês.
+A guia [Equipe](guias-do-relatorio/equipe.md) já mostra a situação da equipe do gerente e os pontos de atenção: entre pela Capa, no cartão Supervisor. A guia [Vendedores da equipe](guias-do-relatorio/vendedores-da-equipe.md) compara os vendedores e mostra quem bateu a meta em cada mês. A guia [Explorar](guias-do-relatorio/explorar.md) mostra o que explica a variação do faturamento.
 
 ## Perspectiva Vendedor
 

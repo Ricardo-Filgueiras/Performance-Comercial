@@ -222,7 +222,9 @@ GUIAS_CLARO = {
     "vendedores": {"base": "supervisor", "trilha": "Supervisor", "guia": "Vendedores", "menu": MENU_SUPERVISOR, "sel": SEL_SUPERVISOR, "paineis": [
         [128, 88, 1136, 108], [128, 212, 1136, 236, "Comparação dos vendedores", "pessoas"],
         [128, 464, 560, 240, "Meta por mês", "calendario"], [704, 464, 560, 240, "Faturamento por mês (R$ mi)", "tendencia"]]},
-    "explorar": {"base": "supervisor", "trilha": "Supervisor", "guia": "Explorar", "menu": MENU_SUPERVISOR, "sel": SEL_SUPERVISOR},
+    "explorar": {"base": "supervisor", "trilha": "Supervisor", "guia": "Explorar", "menu": MENU_SUPERVISOR, "sel": SEL_SUPERVISOR, "paineis": [
+        [128, 88, 1136, 108], [128, 212, 752, 284, "O que explica a variação", "bussola"],
+        [128, 512, 752, 192, "Quando a equipe vende (R$ mi)", "calendario"], [896, 212, 368, 492, "Onde estão os clientes", "pessoas"]]},
     "insights": {"base": "supervisor", "trilha": "Supervisor", "guia": "Insights", "menu": MENU_SUPERVISOR, "sel": SEL_SUPERVISOR},
     "meu-desempenho": {"base": "vendedor", "tela": "telaDesempenho"},
     "minha-carteira": {"base": "vendedor", "trilha": "Vendedor", "guia": "Minha carteira", "menu": MENU_VENDEDOR, "sel": SEL_VENDEDOR, "paineis": [

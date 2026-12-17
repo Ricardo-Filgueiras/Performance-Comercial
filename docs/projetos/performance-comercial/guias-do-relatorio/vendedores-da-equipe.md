@@ -26,7 +26,7 @@ Em 2021, com vendas só até abril, a comparação é com janeiro a abril de 202
 
 ## Navegação
 
-O menu lateral tem cinco botões: [Capa](capa.md), [Equipe](equipe.md), Vendedores da equipe, [Explorar e Insights](guias-em-construcao.md).
+O menu lateral tem cinco botões: [Capa](capa.md), [Equipe](equipe.md), Vendedores da equipe, [Explorar](explorar.md) e [Insights](guias-em-construcao.md).
 
 ??? info "Detalhes técnicos"
 

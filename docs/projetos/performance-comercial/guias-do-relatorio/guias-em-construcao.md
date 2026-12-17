@@ -1,15 +1,15 @@
 # Guias em construção
 
-Duas guias da perspectiva Supervisor, parte da [reconstrução de 2026](../escopo.md#organizacao-das-guias), criadas em 17/12/2026 para os botões da [Capa](capa.md) terem destino. Cada uma tem o fundo e o menu da sua perspectiva, mas **ainda não tem indicadores nem filtros**: os dois espaços no cabeçalho são dos seletores que virão. A [Equipe](equipe.md) e a [Vendedores da equipe](vendedores-da-equipe.md), do supervisor, e as duas do vendedor, [Meu desempenho](meu-desempenho.md) e [Minha carteira](minha-carteira.md), já estão prontas.
+Falta uma das seis guias da [reconstrução de 2026](../escopo.md#organizacao-das-guias), criadas em 17/12/2026 para os botões da [Capa](capa.md) terem destino: a **Insights**, da perspectiva Supervisor. Ela tem o fundo e o menu, mas **ainda não tem indicadores nem filtros**: os dois espaços no cabeçalho são dos seletores que virão.
 
-| Guia | Perspectiva | Botão "Ver guia atual" | Identificador |
-|---|---|---|---|
-| Explorar | Supervisor | [Analítico](analitico.md) e [Mapa Calor](mapa-calor.md) | `83eb9447ba15504796e6` |
-| Insights | Supervisor | nenhum | `5adc080ca42f35fe12a9` |
+Já estão prontas [Equipe](equipe.md), [Vendedores da equipe](vendedores-da-equipe.md) e [Explorar](explorar.md), do supervisor, e [Meu desempenho](meu-desempenho.md) e [Minha carteira](minha-carteira.md), do vendedor.
+
+| Guia | Perspectiva | Identificador |
+|---|---|---|
+| Insights | Supervisor | `5adc080ca42f35fe12a9` |
 
 ## Navegação
 
-- **Supervisor:** Capa, [Equipe](equipe.md), [Vendedores da equipe](vendedores-da-equipe.md), Explorar e Insights.
-- O botão "Ver guia atual" é provisório. Ele mantém as guias atuais acessíveis no relatório publicado e sai quando a guia nova tiver conteúdo. Hoje só existe na Explorar. A [Comercial](comercial.md) abre direto pela [Capa](capa.md), na faixa "Visão geral".
+O menu lateral tem cinco botões: Capa, [Equipe](equipe.md), [Vendedores da equipe](vendedores-da-equipe.md), [Explorar](explorar.md) e Insights.
 
-As duas têm 1280 × 720 e estão ocultas na barra de guias, como as demais.
+A guia tem 1280 × 720 e está oculta na barra de guias, como as demais.

@@ -18,7 +18,7 @@ Em 08/12/2026 as fases foram revistas para a organização do painel em duas per
 | 1. Fundo e grade | Imagem de fundo por guia, conforme a [especificação do fundo](design-system.md#fundo-das-guias-fase-1) | Claude, com `gerar_fundos.py` (o desenvolvedor pode refinar no Figma ou com IA) | Fundo da Comercial **aprovado** em 08/12/2026; fundos das guias novas a fazer, com a linguagem da Fase 2 |
 | 2. Linguagem visual 2026 | Cor de destaque por perspectiva, cabeçalho com trilha e seletor, componentes HTML, CSS e SVG com micro-interações, recursos recentes do Power BI, maquete interativa, Capa nova e tema gerado de uma fonte única de tokens | Claude propõe, desenvolvedor aprova a maquete | **Em andamento:** maquete v2 e tema claro **aprovados** em 08/12/2026; falta o teste no Power BI Desktop e levar os componentes ao modelo |
 | 3. Navegação e tema | Capa com a escolha da perspectiva, menu lateral por perspectiva, seletores de gerente e de vendedor, tema do Power BI aplicado | Claude, com o Power BI Desktop fechado | A fazer |
-| 4. Perspectiva Supervisor | Guias Equipe (a partir da Comercial), Vendedores, Explorar (com o mapa por cidade do cliente) e Insights | Claude (medidas e arquivos), desenvolvedor confere | Em andamento: Equipe e Vendedores da equipe feitas em 17/12/2026 |
+| 4. Perspectiva Supervisor | Guias Equipe (a partir da Comercial), Vendedores, Explorar (com o mapa por cidade do cliente) e Insights | Claude (medidas e arquivos), desenvolvedor confere | Em andamento: Equipe, Vendedores da equipe e Explorar feitas em 17/12/2026. Falta a Insights |
 | 5. Perspectiva Vendedor | Guias Meu desempenho (a partir da Vendedores) e Minha carteira | Claude (medidas e arquivos), desenvolvedor confere | Feita em 17/12/2026 |
 | 6. Fechamento | Acessibilidade (texto alternativo e ordem de tabulação), documentação e nova versão | Claude | A fazer |
 
@@ -76,3 +76,4 @@ Entregue em 06/11/2026, antes de o rebrand ganhar nome, a partir de uma avaliaç
 | 2026-12-17 | Guia [Minha carteira](guias-do-relatorio/minha-carteira.md) construída, com o mockup aprovado antes. A perspectiva Vendedor está completa |
 | 2026-12-17 | Guia [Equipe](guias-do-relatorio/equipe.md) construída, com o mockup aprovado antes. É a primeira da perspectiva Supervisor |
 | 2026-12-17 | Guia [Vendedores da equipe](guias-do-relatorio/vendedores-da-equipe.md) construída, com o mockup aprovado antes |
+| 2026-12-17 | Guia [Explorar](guias-do-relatorio/explorar.md) construída, com o mockup aprovado antes. O mapa é desenhado na medida, sem serviço externo |
