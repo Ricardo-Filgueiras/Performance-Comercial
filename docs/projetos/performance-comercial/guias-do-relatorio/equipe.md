@@ -29,7 +29,7 @@ Em 2021, com vendas só até abril, a comparação é com janeiro a abril de 202
 
 ## Navegação
 
-O menu lateral tem cinco botões, para [Capa](capa.md), Equipe, [Vendedores da equipe](vendedores-da-equipe.md) e as duas [guias em construção](guias-em-construcao.md), Explorar e Insights. As guias atuais continuam acessíveis pelos botões "Ver guia atual" da Explorar; a [Comercial](comercial.md) abre pelo menu lateral delas.
+O menu lateral tem cinco botões, para [Capa](capa.md), Equipe, [Vendedores da equipe](vendedores-da-equipe.md) e as duas [guias em construção](guias-em-construcao.md), Explorar e Insights. Para ver todas as equipes juntas, volte à Capa e abra a [Comercial](comercial.md) pela faixa "Visão geral".
 
 ??? info "Detalhes técnicos"
 

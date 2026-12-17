@@ -6,8 +6,8 @@ O nome do arquivo de cada página foi escolhido pelo assunto da guia, não pelo 
 
 | # | Guia | Visuais | Como se chega |
 |---:|---|---:|---|
-| 1 | [Capa](capa.md) | 11 | Guia visível; é a primeira ao abrir o relatório |
-| 2 | [Comercial](comercial.md) | 25 | Menu lateral das guias atuais |
+| 1 | [Capa](capa.md) | 13 | Guia visível; é a primeira ao abrir o relatório |
+| 2 | [Comercial](comercial.md) | 25 | Capa e menu lateral das guias atuais |
 | 3 | [Vendedores](vendedores.md) | 23 | Botão provisório de Vendedores da equipe e menu lateral das guias atuais |
 | 4 | [Analítico](analitico.md) | 16 | Botão provisório de Explorar e menu lateral das guias atuais |
 | 5 | [Mapa Calor](mapa-calor.md) | 18 | Botão provisório de Explorar e menu lateral das guias atuais |
@@ -21,7 +21,7 @@ O nome do arquivo de cada página foi escolhido pelo assunto da guia, não pelo 
 | 13 | [Dica de ferramenta: gerente e vendedores](dica-gerente-vendedores.md) | 2 | Dica de ferramenta: aparece ao passar o mouse sobre visuais da guia Comercial |
 | 14 | [Dica de ferramenta: tabela de vendedores](dica-tabela-vendedores.md) | 2 | Dica de ferramenta: aparece ao passar o mouse sobre visuais da guia Comercial |
 
-São 158 visuais no total, sem contar os grupos.
+São 160 visuais no total, sem contar os grupos.
 
 ## Navegação em transição
 
@@ -29,7 +29,7 @@ O relatório está no meio do [rebrand de 2026](../rebrand-2026.md), e a navega�
 
 - O menu lateral das quatro guias atuais (Comercial, Vendedores, Analítico e Mapa Calor) tem cinco botões transparentes sobre o desenho do fundo: Capa, Comercial, Vendedores, Analítico e Mapa Calor.
 - As quatro guias de análise têm menus suspensos de mês, ano e unidade no cabeçalho.
-- Na Capa, os oito botões de página levam às seis guias novas. A Equipe, a Vendedores da equipe e as duas do vendedor estão prontas. Na Explorar, dois botões "Ver guia atual" no cabeçalho abrem a Analítico e a Mapa Calor. É o único caminho da Capa até as quatro guias atuais.
+- Na Capa, os oito botões de página levam às seis guias novas. A Equipe, a Vendedores da equipe e as duas do vendedor estão prontas. Na Explorar, dois botões "Ver guia atual" no cabeçalho abrem a Analítico e a Mapa Calor. As quatro guias atuais também abrem pela faixa "Visão geral" da Capa, que leva à Comercial; o menu lateral dela leva às outras três.
 - O relatório não tem mais marcadores. Os botões que dependiam deles (abrir e fechar o painel de filtros, alternar as visões de cidades) continuam nas guias, sem efeito.
 - O painel com os filtros das quatro guias de análise está oculto, e nenhum botão o abre.
 

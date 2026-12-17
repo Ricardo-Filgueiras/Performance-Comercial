@@ -10,6 +10,6 @@ Duas guias da perspectiva Supervisor, parte da [reconstrução de 2026](../escop
 ## Navegação
 
 - **Supervisor:** Capa, [Equipe](equipe.md), [Vendedores da equipe](vendedores-da-equipe.md), Explorar e Insights.
-- O botão "Ver guia atual" é provisório. Ele mantém as guias atuais acessíveis no relatório publicado e sai quando a guia nova tiver conteúdo. Hoje só existe na Explorar: de lá se abre a [Analítico](analitico.md) ou a [Mapa Calor](mapa-calor.md), e o menu lateral delas leva à [Comercial](comercial.md) e à [Vendedores](vendedores.md).
+- O botão "Ver guia atual" é provisório. Ele mantém as guias atuais acessíveis no relatório publicado e sai quando a guia nova tiver conteúdo. Hoje só existe na Explorar. A [Comercial](comercial.md) abre direto pela [Capa](capa.md), na faixa "Visão geral".
 
 As duas têm 1280 × 720 e estão ocultas na barra de guias, como as demais.
