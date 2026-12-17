@@ -3,11 +3,11 @@
   "name": "db3afd7d688fbb91d556",
   "position": {
     "x": 128.3790523690773,
-    "y": 303.44139650872819,
+    "y": 303.4413965087282,
     "z": 1000,
-    "height": 193.91521197007481,
-    "width": 556.60847880299252,
-    "tabOrder": 2000
+    "height": 193.9152119700748,
+    "width": 556.6084788029925,
+    "tabOrder": 1300
   },
   "visual": {
     "visualType": "lineChart",
@@ -281,6 +281,19 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Linha do faturamento por dia do mês'"
                 }
               }
             }

@@ -7,7 +7,7 @@
     "z": 0,
     "height": 288,
     "width": 544,
-    "tabOrder": 10000
+    "tabOrder": 1000
   },
   "visual": {
     "visualType": "lineChart",
@@ -271,6 +271,19 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Linhas do faturamento por mês: ano atual e anterior'"
                 }
               }
             }

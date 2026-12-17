@@ -7,7 +7,7 @@
     "z": 4000,
     "height": 44,
     "width": 196,
-    "tabOrder": 4000
+    "tabOrder": 400
   },
   "visual": {
     "visualType": "slicer",
@@ -311,6 +311,19 @@
               "expr": {
                 "Literal": {
                   "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Filtro de Vendedor'"
                 }
               }
             }

@@ -7,7 +7,7 @@
     "z": 4000,
     "height": 44,
     "width": 196,
-    "tabOrder": 4000
+    "tabOrder": 600
   },
   "visual": {
     "visualType": "slicer",
@@ -102,7 +102,7 @@
                           [
                             {
                               "Literal": {
-                                "Value": "'Zagallo'"
+                                "Value": "'Guardiola'"
                               }
                             }
                           ]
@@ -311,6 +311,19 @@
               "expr": {
                 "Literal": {
                   "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Filtro de Gerente'"
                 }
               }
             }

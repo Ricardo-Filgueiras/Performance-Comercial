@@ -5,9 +5,9 @@
     "x": 820,
     "y": 115.83333333333334,
     "z": 7000,
-    "height": 474.16666666666669,
+    "height": 474.1666666666667,
     "width": 395.83333333333337,
-    "tabOrder": 2000
+    "tabOrder": 1400
   },
   "visual": {
     "visualType": "tableEx",
@@ -460,6 +460,19 @@
                       "Percent": -0.5
                     }
                   }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Tabela das cidades com faturamento e margem'"
                 }
               }
             }

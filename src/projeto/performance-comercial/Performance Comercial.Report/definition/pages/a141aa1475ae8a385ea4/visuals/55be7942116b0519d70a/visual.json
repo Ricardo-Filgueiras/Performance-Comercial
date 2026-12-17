@@ -7,7 +7,7 @@
     "z": 4100,
     "height": 44,
     "width": 196,
-    "tabOrder": 4100
+    "tabOrder": 700
   },
   "visual": {
     "visualType": "slicer",
@@ -102,7 +102,7 @@
                           [
                             {
                               "Literal": {
-                                "Value": "2019L"
+                                "Value": "2020L"
                               }
                             }
                           ]
@@ -311,6 +311,19 @@
               "expr": {
                 "Literal": {
                   "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Filtro de Ano'"
                 }
               }
             }

@@ -89,7 +89,7 @@ Variação percentual Year-over-Year do Faturamento
 - **Formato:** `0.00%;-0.00%;0.00%`
 - **Usada nas guias:** [Vendedores da equipe](../guias-do-relatorio/vendedores-da-equipe.md), [Explorar](../guias-do-relatorio/explorar.md), [Minha carteira](../guias-do-relatorio/minha-carteira.md)
 - **Depende de:** [`01 Faturamento`](01-principais.md#01-faturamento), [`22 Faturamento LY`](#22-faturamento-ly)
-- **É usada por:** [`60 SVG Cartao Faturamento v1`](visuais-svg.md#60-svg-cartao-faturamento-v1), [`67 HTML Cartoes KPI`](visuais-svg.md#67-html-cartoes-kpi), [`70 HTML Cartoes Vendedor`](visuais-svg.md#70-html-cartoes-vendedor), [`73 HTML Indicadores Vendedor`](visuais-svg.md#73-html-indicadores-vendedor), [`80 HTML Indicadores Equipe`](visuais-svg.md#80-html-indicadores-equipe), [`81 HTML Ranking Equipe`](visuais-svg.md#81-html-ranking-equipe), [`82 HTML Pontos de Atencao`](visuais-svg.md#82-html-pontos-de-atencao), [`83 HTML Destaques Vendedores`](visuais-svg.md#83-html-destaques-vendedores), [`84 HTML Meta por Mes`](visuais-svg.md#84-html-meta-por-mes), [`86 HTML Mapa Cidades`](visuais-svg.md#86-html-mapa-cidades), [`88 HTML Resumo Equipe`](visuais-svg.md#88-html-resumo-equipe), [`89 HTML Pontos a Investigar`](visuais-svg.md#89-html-pontos-a-investigar), [`90 HTML Pontos Fortes`](visuais-svg.md#90-html-pontos-fortes)
+- **É usada por:** [`67 HTML Cartoes KPI`](visuais-svg.md#67-html-cartoes-kpi), [`70 HTML Cartoes Vendedor`](visuais-svg.md#70-html-cartoes-vendedor), [`73 HTML Indicadores Vendedor`](visuais-svg.md#73-html-indicadores-vendedor), [`80 HTML Indicadores Equipe`](visuais-svg.md#80-html-indicadores-equipe), [`81 HTML Ranking Equipe`](visuais-svg.md#81-html-ranking-equipe), [`82 HTML Pontos de Atencao`](visuais-svg.md#82-html-pontos-de-atencao), [`83 HTML Destaques Vendedores`](visuais-svg.md#83-html-destaques-vendedores), [`84 HTML Meta por Mes`](visuais-svg.md#84-html-meta-por-mes), [`86 HTML Mapa Cidades`](visuais-svg.md#86-html-mapa-cidades), [`88 HTML Resumo Equipe`](visuais-svg.md#88-html-resumo-equipe), [`89 HTML Pontos a Investigar`](visuais-svg.md#89-html-pontos-a-investigar), [`90 HTML Pontos Fortes`](visuais-svg.md#90-html-pontos-fortes)
 
 ```dax
 // Variação Year over Year do Faturamento
@@ -175,7 +175,7 @@ Margem líquida do mesmo período do ano anterior. *(descrição deduzida do có
 - **Formato:** `0.00%;-0.00%;0.00%`
 - **Usada nas guias:** nenhum visual
 - **Depende de:** [`10 Margem`](01-principais.md#10-margem)
-- **É usada por:** [`27 Margem YoY %`](#27-margem-yoy), [`36 Margem YoY p.p.`](#36-margem-yoy-pp), [`61 SVG Cartao Margem v1`](visuais-svg.md#61-svg-cartao-margem-v1), [`67 HTML Cartoes KPI`](visuais-svg.md#67-html-cartoes-kpi), [`70 HTML Cartoes Vendedor`](visuais-svg.md#70-html-cartoes-vendedor), [`73 HTML Indicadores Vendedor`](visuais-svg.md#73-html-indicadores-vendedor), [`80 HTML Indicadores Equipe`](visuais-svg.md#80-html-indicadores-equipe)
+- **É usada por:** [`27 Margem YoY %`](#27-margem-yoy), [`36 Margem YoY p.p.`](#36-margem-yoy-pp), [`67 HTML Cartoes KPI`](visuais-svg.md#67-html-cartoes-kpi), [`70 HTML Cartoes Vendedor`](visuais-svg.md#70-html-cartoes-vendedor), [`73 HTML Indicadores Vendedor`](visuais-svg.md#73-html-indicadores-vendedor), [`80 HTML Indicadores Equipe`](visuais-svg.md#80-html-indicadores-equipe)
 
 ```dax
 CALCULATE(
@@ -276,7 +276,7 @@ Resultado do mesmo período do ano anterior. *(descrição deduzida do código)*
 - **Formato:** `"R$"\ #,0;-"R$"\ #,0;"R$"\ #,0`
 - **Usada nas guias:** nenhum visual
 - **Depende de:** [`09 Resultado`](01-principais.md#09-resultado)
-- **É usada por:** [`31 Resultado YoY %`](#31-resultado-yoy), [`62 SVG Cartao Resultado v1`](visuais-svg.md#62-svg-cartao-resultado-v1), [`67 HTML Cartoes KPI`](visuais-svg.md#67-html-cartoes-kpi), [`70 HTML Cartoes Vendedor`](visuais-svg.md#70-html-cartoes-vendedor), [`73 HTML Indicadores Vendedor`](visuais-svg.md#73-html-indicadores-vendedor), [`80 HTML Indicadores Equipe`](visuais-svg.md#80-html-indicadores-equipe)
+- **É usada por:** [`31 Resultado YoY %`](#31-resultado-yoy), [`67 HTML Cartoes KPI`](visuais-svg.md#67-html-cartoes-kpi), [`70 HTML Cartoes Vendedor`](visuais-svg.md#70-html-cartoes-vendedor), [`73 HTML Indicadores Vendedor`](visuais-svg.md#73-html-indicadores-vendedor), [`80 HTML Indicadores Equipe`](visuais-svg.md#80-html-indicadores-equipe)
 
 ```dax
 CALCULATE(
@@ -300,7 +300,7 @@ Variação percentual do resultado em relação ao mesmo período do ano anterio
 - **Formato:** `0.00%;-0.00%;0.00%`
 - **Usada nas guias:** nenhum visual
 - **Depende de:** [`09 Resultado`](01-principais.md#09-resultado), [`30 Resultado LY`](#30-resultado-ly)
-- **É usada por:** [`62 SVG Cartao Resultado v1`](visuais-svg.md#62-svg-cartao-resultado-v1), [`67 HTML Cartoes KPI`](visuais-svg.md#67-html-cartoes-kpi), [`70 HTML Cartoes Vendedor`](visuais-svg.md#70-html-cartoes-vendedor), [`73 HTML Indicadores Vendedor`](visuais-svg.md#73-html-indicadores-vendedor), [`80 HTML Indicadores Equipe`](visuais-svg.md#80-html-indicadores-equipe)
+- **É usada por:** [`67 HTML Cartoes KPI`](visuais-svg.md#67-html-cartoes-kpi), [`70 HTML Cartoes Vendedor`](visuais-svg.md#70-html-cartoes-vendedor), [`73 HTML Indicadores Vendedor`](visuais-svg.md#73-html-indicadores-vendedor), [`80 HTML Indicadores Equipe`](visuais-svg.md#80-html-indicadores-equipe)
 
 ```dax
 VAR ResultadoAtual = [09 Resultado]
@@ -376,7 +376,7 @@ Variação percentual da comissão em relação ao mesmo período do ano anterio
 - **Formato:** `0.00%;-0.00%;0.00%`
 - **Usada nas guias:** nenhum visual
 - **Depende de:** [`07 Comissao`](01-principais.md#07-comissao), [`33 Comissao LY`](#33-comissao-ly)
-- **É usada por:** [`63 SVG Cartao Comissao v1`](visuais-svg.md#63-svg-cartao-comissao-v1), [`70 HTML Cartoes Vendedor`](visuais-svg.md#70-html-cartoes-vendedor), [`73 HTML Indicadores Vendedor`](visuais-svg.md#73-html-indicadores-vendedor)
+- **É usada por:** [`70 HTML Cartoes Vendedor`](visuais-svg.md#70-html-cartoes-vendedor), [`73 HTML Indicadores Vendedor`](visuais-svg.md#73-html-indicadores-vendedor)
 
 ```dax
 VAR ComissaoAtual = [07 Comissao]
@@ -431,7 +431,7 @@ Diferença da margem contra o mesmo período do ano anterior, em pontos percentu
 - **Formato:** `+0.00" p.p.";-0.00" p.p.";0.00" p.p."`
 - **Usada nas guias:** nenhum visual
 - **Depende de:** [`10 Margem`](01-principais.md#10-margem), [`26 Margem LY`](#26-margem-ly)
-- **É usada por:** [`61 SVG Cartao Margem v1`](visuais-svg.md#61-svg-cartao-margem-v1), [`67 HTML Cartoes KPI`](visuais-svg.md#67-html-cartoes-kpi), [`70 HTML Cartoes Vendedor`](visuais-svg.md#70-html-cartoes-vendedor), [`73 HTML Indicadores Vendedor`](visuais-svg.md#73-html-indicadores-vendedor), [`80 HTML Indicadores Equipe`](visuais-svg.md#80-html-indicadores-equipe)
+- **É usada por:** [`67 HTML Cartoes KPI`](visuais-svg.md#67-html-cartoes-kpi), [`70 HTML Cartoes Vendedor`](visuais-svg.md#70-html-cartoes-vendedor), [`73 HTML Indicadores Vendedor`](visuais-svg.md#73-html-indicadores-vendedor), [`80 HTML Indicadores Equipe`](visuais-svg.md#80-html-indicadores-equipe)
 
 ```dax
 VAR _atual = [10 Margem]

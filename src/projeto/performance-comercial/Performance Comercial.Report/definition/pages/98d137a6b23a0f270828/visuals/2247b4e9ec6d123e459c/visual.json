@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "2247b4e9ec6d123e459c",
   "position": {
-    "x": 793.33333333333326,
-    "y": 22.222222222222221,
+    "x": 793.3333333333333,
+    "y": 22.22222222222222,
     "z": 20001,
     "height": 43.888888888888886,
     "width": 156.66666666666666,
-    "tabOrder": 101
+    "tabOrder": 600
   },
   "visual": {
     "visualType": "slicer",
@@ -263,6 +263,19 @@
               "expr": {
                 "Literal": {
                   "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Filtro de Mês'"
                 }
               }
             }

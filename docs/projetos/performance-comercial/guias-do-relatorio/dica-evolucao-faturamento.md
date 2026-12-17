@@ -27,7 +27,7 @@ Dica de ferramenta: não tem navegação. Aparece quando o mouse passa sobre um 
 
     **Tipos de visual:** `cardVisual` (1).
 
-    **Medidas usadas:** [`01 Faturamento`](../medidas-dax/01-principais.md#01-faturamento), [`40 Meta`](../medidas-dax/01-principais.md#40-meta), [`41 Porcentagem Meta`](../medidas-dax/01-principais.md#41-porcentagem-meta).
+    **Medidas usadas:** [`01 Faturamento`](../medidas-dax/01-principais.md#01-faturamento), [`41 Porcentagem Meta`](../medidas-dax/01-principais.md#41-porcentagem-meta), [`43 Meta Comparavel`](../medidas-dax/01-principais.md#43-meta-comparavel).
 
     **Colunas usadas:**
 

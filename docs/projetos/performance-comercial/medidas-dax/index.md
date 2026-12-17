@@ -7,13 +7,13 @@ Para cada medida: tabela onde está, formato, guias em que aparece, de quais med
 <!-- gerado:inicio catalogo -->
 | Pasta de exibição | Medidas | Página |
 |---|---:|---|
-| .Visuais SVG | 31 | [.Visuais SVG](visuais-svg.md) |
+| .Visuais SVG | 25 | [.Visuais SVG](visuais-svg.md) |
 | 01.Principais | 32 | [01.Principais](01-principais.md) |
 | 02. Temporais | 17 | [02. Temporais](02-temporais.md) |
 | 03. Formatações | 4 | [03. Formatações](03-formatacoes.md) |
 | 04. Auxiliares | 6 | [04. Auxiliares](04-auxiliares.md) |
 | Tooltip Rosca | 6 | [Tooltip Rosca](tooltip-rosca.md) |
-| **Total** | 96 | |
+| **Total** | 90 | |
 
 ### Todas as medidas (A–Z)
 
@@ -78,13 +78,7 @@ Para cada medida: tabela onde está, formato, guias em que aparece, de quais med
 | [57 Cor Maior Mes Clientes](04-auxiliares.md#57-cor-maior-mes-clientes) | 04. Auxiliares | `_Medidas` |
 | [58 Cor Maior Unidade](04-auxiliares.md#58-cor-maior-unidade) | 04. Auxiliares | `_Medidas` |
 | [59 Variacao Faturamento](01-principais.md#59-variacao-faturamento) | 01.Principais | `_Medidas` |
-| [60 SVG Cartao Faturamento v1](visuais-svg.md#60-svg-cartao-faturamento-v1) | .Visuais SVG | `_Medidas` |
-| [61 SVG Cartao Margem v1](visuais-svg.md#61-svg-cartao-margem-v1) | .Visuais SVG | `_Medidas` |
-| [62 SVG Cartao Resultado v1](visuais-svg.md#62-svg-cartao-resultado-v1) | .Visuais SVG | `_Medidas` |
-| [63 SVG Cartao Comissao v1](visuais-svg.md#63-svg-cartao-comissao-v1) | .Visuais SVG | `_Medidas` |
 | [64 SVG Tabela HTML Content Lite v1](visuais-svg.md#64-svg-tabela-html-content-lite-v1) | .Visuais SVG | `_Medidas` |
-| [65 SVG Percentual Meta Velocimetro](visuais-svg.md#65-svg-percentual-meta-velocimetro) | .Visuais SVG | `_Medidas` |
-| [66 Meta Cor](visuais-svg.md#66-meta-cor) | .Visuais SVG | `_Medidas` |
 | [67 HTML Cartoes KPI](visuais-svg.md#67-html-cartoes-kpi) | .Visuais SVG | `_Medidas` |
 | [68 HTML Anel Meta](visuais-svg.md#68-html-anel-meta) | .Visuais SVG | `_Medidas` |
 | [69 HTML - Visual 03 - Comerical - Medida](visuais-svg.md#69-html-visual-03-comerical-medida) | .Visuais SVG | `_Medidas` |
@@ -124,10 +118,10 @@ O modelo renomeou as medidas com prefixo numérico (por exemplo, `Faturamento` v
 | Nome antigo | Medida atual | Guias |
 |---|---|---|
 | `Abatimento` | `08 Abatimento` | [Analítico](../guias-do-relatorio/analitico.md) |
-| `cartao  faturamento svg v1` | `60 SVG Cartao Faturamento v1` | [Vendedores](../guias-do-relatorio/vendedores.md) |
-| `cartao  margem svg v1` | `61 SVG Cartao Margem v1` | [Comercial](../guias-do-relatorio/comercial.md), [Vendedores](../guias-do-relatorio/vendedores.md) |
-| `cartao  resultado svg v1` | `62 SVG Cartao Resultado v1` | [Comercial](../guias-do-relatorio/comercial.md), [Vendedores](../guias-do-relatorio/vendedores.md) |
-| `cartao comissao svg v1` | `63 SVG Cartao Comissao v1` | [Vendedores](../guias-do-relatorio/vendedores.md) |
+| `cartao  faturamento svg v1` | `60 SVG Cartao Faturamento v1` (removida em 17/12/2026) | [Vendedores](../guias-do-relatorio/vendedores.md) |
+| `cartao  margem svg v1` | `61 SVG Cartao Margem v1` (removida em 17/12/2026) | [Comercial](../guias-do-relatorio/comercial.md), [Vendedores](../guias-do-relatorio/vendedores.md) |
+| `cartao  resultado svg v1` | `62 SVG Cartao Resultado v1` (removida em 17/12/2026) | [Comercial](../guias-do-relatorio/comercial.md), [Vendedores](../guias-do-relatorio/vendedores.md) |
+| `cartao comissao svg v1` | `63 SVG Cartao Comissao v1` (removida em 17/12/2026) | [Vendedores](../guias-do-relatorio/vendedores.md) |
 | `Comissao` | `07 Comissao` | [Vendedores](../guias-do-relatorio/vendedores.md) |
 | `Diferença Meta` | `42 Diferença Meta` | [Vendedores](../guias-do-relatorio/vendedores.md) |
 | `Eixo Y max Grafico Comercial` | `50 Eixo Y max Grafico Comercial` | [Comercial](../guias-do-relatorio/comercial.md) |
@@ -139,7 +133,7 @@ O modelo renomeou as medidas com prefixo numérico (por exemplo, `Faturamento` v
 | `Margem` | `10 Margem` | [Comercial](../guias-do-relatorio/comercial.md), [Analítico](../guias-do-relatorio/analitico.md), [Vendedores](../guias-do-relatorio/vendedores.md) |
 | `max Y visual 01 pg Vendedores` | `53 Max Y Visual 01 pg Vendedores` | [Vendedores](../guias-do-relatorio/vendedores.md) |
 | `Meta` | `40 Meta` | [Vendedores](../guias-do-relatorio/vendedores.md), [TooltiposGrafico01](../guias-do-relatorio/dica-evolucao-faturamento.md) |
-| `Meta Cor` | `66 Meta Cor` | [Vendedores](../guias-do-relatorio/vendedores.md) |
+| `Meta Cor` | `66 Meta Cor` (removida em 17/12/2026) | [Vendedores](../guias-do-relatorio/vendedores.md) |
 | `nome vendedor` | `54 Nome Vendedor` | [TooltipRosca](../guias-do-relatorio/dica-gerente-vendedores.md) |
 | `Porcentagem Meta` | `41 Porcentagem Meta` | [Vendedores](../guias-do-relatorio/vendedores.md), [TooltiposGrafico01](../guias-do-relatorio/dica-evolucao-faturamento.md), [TooltiposTabela](../guias-do-relatorio/dica-tabela-vendedores.md) |
 | `Positivação Clientes` | `12 Positivação Clientes` | [Analítico](../guias-do-relatorio/analitico.md), [Vendedores](../guias-do-relatorio/vendedores.md) |

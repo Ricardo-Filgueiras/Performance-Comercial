@@ -12,6 +12,7 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). O
 
 ### Adicionado
 
+- Acessibilidade (17/12/2026): texto alternativo em todos os visuais, dica nos botões de link da Capa e ordem de tabulação em todas as guias.
 - Guia [Insights](guias-do-relatorio/insights.md) (17/12/2026), que completa a perspectiva Supervisor: resumo da equipe em uma frase, pontos para investigar e pontos fortes calculados, clientes que deixaram de comprar e variação por mês. Os filtros são os mesmos da Equipe.
 - `38 Faturamento Clientes Inativos`, `88 HTML Resumo Equipe`, `89 HTML Pontos a Investigar` e `90 HTML Pontos Fortes`: indicador e painéis da guia.
 - Fundo `fundo-insights` com os cinco painéis da guia (`gerar_fundos.py --claro`).
@@ -57,6 +58,9 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). O
 
 ### Alterado
 
+- **Muda números:** `41 Porcentagem Meta`, `42 Diferença Meta` e `68 HTML Anel Meta` (17/12/2026) usam a meta comparável (`43 Meta Comparavel`). Em 2021, a porcentagem passa de 32% para 83%; 2018 a 2020 não mudam. Com filtro de unidade, produto ou cliente, ficam vazias, porque a meta não existe nesse detalhe. O cartão da guia Vendedores e a dica de evolução acompanham.
+- Dica por vendedor (17/12/2026): sem a coluna de porcentagem da meta, que não vale por cidade ou produto.
+- Guia Comercial (17/12/2026): a tabela de cidades ocupa o espaço dos botões removidos.
 - Tema do relatório (17/12/2026): o `tema-performance-comercial.json`, claro, substituiu o "Innovate", que pintava de escuro os itens das segmentações e deixava os títulos brancos. Vale para todas as guias.
 - Vendedores, Analítico e Mapa Calor (17/12/2026): mesmas cores e títulos da Comercial, com nomes de medida sem o número. Em Vendedores, os quatro cartões viraram a medida `70 HTML Cartoes Vendedor`. No Analítico, todas as linhas da matriz ficaram legíveis. No Mapa Calor, a matriz, as barras de mês e de dia e a legenda viraram a medida `71 HTML Mapa Calor`, e os títulos dos gráficos de linha foram corrigidos. Cores do tema claro em `60 SVG Cartao Faturamento v1`, `61 SVG Cartao Margem v1`, `62 SVG Cartao Resultado v1`, `63 SVG Cartao Comissao v1` e `68 HTML Anel Meta`.
 - Dicas de ferramenta (17/12/2026): fundos claros (`gerar_fundos.py --dicas`) e cores do tema claro. A dica da evolução mostra os quatro valores sem rolagem.
@@ -85,6 +89,9 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). O
 
 ### Removido
 
+- `60 SVG Cartao Faturamento v1`, `61 SVG Cartao Margem v1`, `62 SVG Cartao Resultado v1`, `63 SVG Cartao Comissao v1`, `65 SVG Percentual Meta Velocimetro` e `66 Meta Cor` (17/12/2026): nenhum visual as usava.
+- Painel oculto de filtros das quatro guias de análise e os oito botões que dependiam de marcadores (17/12/2026). Com ele saíram os filtros de vendedor e de forma de pagamento, que já não podiam ser abertos.
+- Registro do visual personalizado PureViz Infographic (17/12/2026).
 - Guias "Comercial antes", "Analítico antes", "Mapa Calor antes" e "Vendedores antes" (17/12/2026), que guardavam a versão anterior das guias de análise. O relatório passou de 12 para 8 guias. A página *Guias anteriores* saiu da documentação, e a [ADR-009](decisoes-tecnicas.md#adr-009-manter-as-guias-antes-como-historico) foi encerrada. Nenhuma medida foi removida; a `52 Rank Cidade` e a `66 Meta Cor` não aparecem mais em nenhum visual.
 - Todos os marcadores do relatório, o navegador de páginas da Capa e os botões de menu de Vendedores, Analítico e Mapa Calor (17/12/2026). A navegação será refeita na Fase 3 do rebrand (ver [Navegação em transição](guias-do-relatorio/index.md#navegacao-em-transicao)).
 - Visual personalizado Image by CloudScope: estava empacotado no relatório, mas nenhum visual o usava.

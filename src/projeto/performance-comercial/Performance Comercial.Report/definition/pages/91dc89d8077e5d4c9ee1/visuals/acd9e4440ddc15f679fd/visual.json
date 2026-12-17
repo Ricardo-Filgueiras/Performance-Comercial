@@ -3,11 +3,11 @@
   "name": "acd9e4440ddc15f679fd",
   "position": {
     "x": 129.27680798004988,
-    "y": 87.980049875311721,
+    "y": 87.98004987531172,
     "z": 1000,
-    "height": 616.75810473815454,
+    "height": 616.7581047381545,
     "width": 1129.3765586034913,
-    "tabOrder": 3000
+    "tabOrder": 900
   },
   "visual": {
     "visualType": "pivotTable",
@@ -1340,6 +1340,19 @@
               "expr": {
                 "Literal": {
                   "Value": "11D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Matriz por estado, cidade, unidade e subcategoria; abra as linhas para ver o detalhe'"
                 }
               }
             }

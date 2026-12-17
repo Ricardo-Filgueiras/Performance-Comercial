@@ -3,10 +3,11 @@
   "name": "5a021fdb38fae768419c",
   "position": {
     "x": 124.78802992518703,
-    "y": 91.571072319201988,
+    "y": 91.57107231920199,
     "z": 0,
     "height": 143.64089775561098,
-    "width": 753.216957605985
+    "width": 753.216957605985,
+    "tabOrder": 900
   },
   "visual": {
     "visualType": "htmlContent443BE3AD55E043BF878BED274D3A6865",
@@ -106,6 +107,19 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Faturamento, resultado e margem do filtro, com a variação contra o ano anterior e a porcentagem da meta'"
                 }
               }
             }

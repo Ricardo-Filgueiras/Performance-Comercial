@@ -7,7 +7,7 @@
     "z": 2000,
     "height": 227.5,
     "width": 368.75,
-    "tabOrder": 3000
+    "tabOrder": 1200
   },
   "visual": {
     "visualType": "htmlContent443BE3AD55E043BF878BED274D3A6865",
@@ -125,6 +125,19 @@
               "expr": {
                 "Literal": {
                   "Value": "'9b097549a60ba5037c9f'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Rosca do faturamento por gerente, com o total, o percentual e o valor de cada um'"
                 }
               }
             }

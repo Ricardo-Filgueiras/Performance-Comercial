@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "3a3616821d2463c0b3fb",
   "position": {
-    "x": 732.56857855361591,
-    "y": 91.571072319201988,
+    "x": 732.5685785536159,
+    "y": 91.57107231920199,
     "z": 5000,
     "height": 187.63092269326683,
     "width": 245.08728179551122,
-    "tabOrder": 6000
+    "tabOrder": 1100
   },
   "visual": {
     "visualType": "cardVisual",
@@ -23,10 +23,10 @@
                       "Entity": "_Medidas"
                     }
                   },
-                  "Property": "40 Meta"
+                  "Property": "43 Meta Comparavel"
                 }
               },
-              "queryRef": "_Medidas.40 Meta",
+              "queryRef": "_Medidas.43 Meta Comparavel",
               "nativeQueryRef": "Meta",
               "displayName": "Meta"
             },
@@ -58,7 +58,7 @@
                     "Entity": "_Medidas"
                   }
                 },
-                "Property": "40 Meta"
+                "Property": "43 Meta Comparavel"
               }
             },
             "direction": "Descending"
@@ -160,7 +160,7 @@
             }
           },
           "selector": {
-            "metadata": "_Medidas.40 Meta"
+            "metadata": "_Medidas.43 Meta Comparavel"
           }
         },
         {
@@ -363,6 +363,19 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Cartão com a meta dos meses com vendas e a diferença para ela'"
                 }
               }
             }

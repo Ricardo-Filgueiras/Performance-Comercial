@@ -42,7 +42,7 @@ Prefira editar pelo Power BI Desktop e salvar. Editar o TMDL à mão funciona, m
         displayFolder: 01.Principais
     ```
 
-    Hoje 58 das 96 medidas têm `///` e 8 começam com comentário `//`.
+    Hoje 55 das 90 medidas têm `///` e 8 começam com comentário `//`.
 
 ## Nomes
 
@@ -65,7 +65,7 @@ Prefira editar pelo Power BI Desktop e salvar. Editar o TMDL à mão funciona, m
 | 20 a 36 | Comparações no tempo | `22 Faturamento LY`, `23 Faturamento YoY %` |
 | 40 a 45 | Metas | `40 Meta`, `41 Porcentagem Meta` |
 | 50 a 56 | Auxiliares e formatação | `50 Eixo Y max Grafico Comercial`, `52 Rank Cidade` |
-| 60 a 90 | Visuais SVG, HTML e cores | `60 SVG Cartao Faturamento v1`, `66 Meta Cor` |
+| 60 a 90 | Visuais SVG, HTML e cores | `67 HTML Cartoes KPI`, `68 HTML Anel Meta` |
 | sem número | Tabela `zMetricas` | `Linha Atual`, `Seta para Cima` |
 
 Sufixos de tempo: `LY` (mesmo período do ano anterior), `LM` (mês anterior), `YoY` (variação contra o ano anterior) e `MoM` (variação contra o mês anterior). O acumulado no ano (YTD) é `Acumulado`, sem sufixo.
@@ -76,10 +76,10 @@ As faixas **80 a 89** (rankings) e **90 a 99** (testes e desenvolvimento) tinham
 
 ## Padrões de DAX usados no projeto
 
-O que o código do modelo faz hoje (conferido nas 96 medidas):
+O que o código do modelo faz hoje (conferido nas 90 medidas):
 
 - **Divisão com `DIVIDE`:** 28 medidas usam `DIVIDE`; as mais antigas, no formato `DIVIDE(..., ..., BLANK())`. A `69 HTML - Visual 03 - Comerical - Medida` usa `DIVIDE` sem o terceiro argumento, que também devolve branco. O operador `/` só aparece nas medidas de visual, para abreviar valores com divisor fixo (mil, milhão, bilhão). Com denominador zero, o resultado fica em branco.
-- **Variáveis (`VAR`):** 64 medidas usam variáveis, entre elas todas as de variação (`YoY` e `MoM`), a `04 Margem Bruta` e as de SVG. As medidas curtas (soma, subtração) não usam.
+- **Variáveis (`VAR`):** 60 medidas usam variáveis, entre elas todas as de variação (`YoY` e `MoM`), a `04 Margem Bruta` e as de SVG. As medidas curtas (soma, subtração) não usam.
 - **Filtro de status explícito:** as medidas de valor filtram `dStatus[Id Status] = 1` dentro de `CALCULATE`.
 - **Comparações no tempo:** usam `SAMEPERIODLASTYEAR`, `DATEADD` e `DATESYTD`, com o filtro `dCalendario[Datas com Venda] = TRUE()` (ver [Comparações no tempo](regras-de-negocio.md#comparacoes-no-tempo)).
 - **Quase sem `FILTER`:** só a `69 HTML - Visual 03 - Comerical - Medida` usa a função `FILTER`, sobre uma tabela já resumida por gerente.

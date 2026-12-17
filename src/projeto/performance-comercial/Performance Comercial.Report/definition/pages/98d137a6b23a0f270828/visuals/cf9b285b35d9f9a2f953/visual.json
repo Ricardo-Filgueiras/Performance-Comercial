@@ -5,9 +5,9 @@
     "x": 124.44444444444444,
     "y": 255.35353535353534,
     "z": 1000,
-    "height": 211.71717171717171,
+    "height": 211.7171717171717,
     "width": 753.131313131313,
-    "tabOrder": 1000
+    "tabOrder": 1100
   },
   "visual": {
     "visualType": "areaChart",
@@ -620,6 +620,19 @@
               "expr": {
                 "Literal": {
                   "Value": "'f8b9922666ba8d85bb97'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Área do faturamento por mês, com a meta em linha tracejada'"
                 }
               }
             }

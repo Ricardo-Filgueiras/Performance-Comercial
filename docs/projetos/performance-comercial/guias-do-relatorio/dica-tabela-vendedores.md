@@ -2,11 +2,11 @@
 
 ## Para que serve
 
-Dica de ferramenta das cidades e dos produtos da guia [Comercial](comercial.md): lista os vendedores com faturamento, margem e porcentagem da meta (*deduzido dos visuais*).
+Dica de ferramenta das cidades e dos produtos da guia [Comercial](comercial.md): lista os vendedores com faturamento e margem (*deduzido dos visuais*).
 
 ## Como ler
 
-- Uma tabela com vendedor, faturamento, margem e porcentagem da meta.
+- Uma tabela com vendedor, faturamento e margem. A porcentagem da meta saiu em 17/12/2026: a meta é por vendedor e mês, e não existe por cidade ou produto.
 - A página tem um filtro fixo por `dCalendario[Mes-Ano]`.
 
 ## Navegação
@@ -27,7 +27,7 @@ Dica de ferramenta: não tem navegação. Aparece quando o mouse passa sobre um 
 
     **Tipos de visual:** `actionButton` (1), `tableEx` (1).
 
-    **Medidas usadas:** [`01 Faturamento`](../medidas-dax/01-principais.md#01-faturamento), [`10 Margem`](../medidas-dax/01-principais.md#10-margem), [`41 Porcentagem Meta`](../medidas-dax/01-principais.md#41-porcentagem-meta).
+    **Medidas usadas:** [`01 Faturamento`](../medidas-dax/01-principais.md#01-faturamento), [`10 Margem`](../medidas-dax/01-principais.md#10-margem).
 
     **Colunas usadas:**
 

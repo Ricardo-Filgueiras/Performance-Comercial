@@ -487,9 +487,9 @@ Soma de `Valor Meta`, a meta de vendas dos vendedores. *(descrição deduzida do
 <!-- gerado:inicio medida:40 Meta -->
 - **Tabela:** `_Medidas`
 - **Formato:** `"R$"\ #,0;-"R$"\ #,0;"R$"\ #,0`
-- **Usada nas guias:** [Vendedores](../guias-do-relatorio/vendedores.md), *TooltiposGrafico01*
+- **Usada nas guias:** nenhum visual
 - **Depende de:** nenhuma medida
-- **É usada por:** [`41 Porcentagem Meta`](#41-porcentagem-meta), [`42 Diferença Meta`](#42-diferenca-meta), [`43 Meta Comparavel`](#43-meta-comparavel), [`68 HTML Anel Meta`](visuais-svg.md#68-html-anel-meta)
+- **É usada por:** [`43 Meta Comparavel`](#43-meta-comparavel)
 
 ```dax
 SUM(fMetas[Valor Meta])
@@ -505,14 +505,14 @@ Percentual de atingimento: Faturamento / Meta
 <!-- gerado:inicio medida:41 Porcentagem Meta -->
 - **Tabela:** `_Medidas`
 - **Formato:** `0.00%;-0.00%;0.00%`
-- **Usada nas guias:** *TooltiposGrafico01*, *TooltiposTabela*
-- **Depende de:** [`01 Faturamento`](#01-faturamento), [`40 Meta`](#40-meta)
-- **É usada por:** [`66 Meta Cor`](visuais-svg.md#66-meta-cor), [`68 HTML Anel Meta`](visuais-svg.md#68-html-anel-meta)
+- **Usada nas guias:** *TooltiposGrafico01*
+- **Depende de:** [`01 Faturamento`](#01-faturamento), [`43 Meta Comparavel`](#43-meta-comparavel)
+- **É usada por:** [`68 HTML Anel Meta`](visuais-svg.md#68-html-anel-meta)
 
 ```dax
-// Percentual de atingimento da meta
+// Percentual de atingimento da meta comparável: só os meses com vendas
 VAR _Faturamento = [01 Faturamento]
-VAR _Meta = [40 Meta]
+VAR _Meta = [43 Meta Comparavel]
 
 RETURN
     DIVIDE(
@@ -534,11 +534,11 @@ Diferença, em valor absoluto, entre a meta e o faturamento. *(descrição deduz
 - **Tabela:** `_Medidas`
 - **Formato:** `"R$"\ #,0;-"R$"\ #,0;"R$"\ #,0`
 - **Usada nas guias:** [Vendedores](../guias-do-relatorio/vendedores.md)
-- **Depende de:** [`01 Faturamento`](#01-faturamento), [`40 Meta`](#40-meta)
+- **Depende de:** [`01 Faturamento`](#01-faturamento), [`43 Meta Comparavel`](#43-meta-comparavel)
 - **É usada por:** nenhuma medida
 
 ```dax
-ABS( [40 Meta] - [01 Faturamento] )
+IF( NOT ISBLANK( [43 Meta Comparavel] ), ABS( [43 Meta Comparavel] - [01 Faturamento] ) )
 ```
 <!-- gerado:fim medida:42 Diferença Meta -->
 
@@ -549,9 +549,9 @@ Meta só dos meses com vendas, e só quando a comparação faz sentido. Fica em 
 <!-- gerado:inicio medida:43 Meta Comparavel -->
 - **Tabela:** `_Medidas`
 - **Formato:** `"R$"\ #,0;-"R$"\ #,0;"R$"\ #,0`
-- **Usada nas guias:** [Equipe](../guias-do-relatorio/equipe.md), [Vendedores da equipe](../guias-do-relatorio/vendedores-da-equipe.md), [Meu desempenho](../guias-do-relatorio/meu-desempenho.md)
+- **Usada nas guias:** [Vendedores](../guias-do-relatorio/vendedores.md), [Equipe](../guias-do-relatorio/equipe.md), [Vendedores da equipe](../guias-do-relatorio/vendedores-da-equipe.md), [Meu desempenho](../guias-do-relatorio/meu-desempenho.md), *TooltiposGrafico01*
 - **Depende de:** [`40 Meta`](#40-meta)
-- **É usada por:** [`44 Porcentagem Meta Comparavel`](#44-porcentagem-meta-comparavel), [`45 Meta Grafico Evolucao`](03-formatacoes.md#45-meta-grafico-evolucao), [`49 Diferenca Meta Comparavel`](#49-diferenca-meta-comparavel), [`73 HTML Indicadores Vendedor`](visuais-svg.md#73-html-indicadores-vendedor), [`80 HTML Indicadores Equipe`](visuais-svg.md#80-html-indicadores-equipe), [`81 HTML Ranking Equipe`](visuais-svg.md#81-html-ranking-equipe), [`82 HTML Pontos de Atencao`](visuais-svg.md#82-html-pontos-de-atencao), [`88 HTML Resumo Equipe`](visuais-svg.md#88-html-resumo-equipe), [`89 HTML Pontos a Investigar`](visuais-svg.md#89-html-pontos-a-investigar), [`90 HTML Pontos Fortes`](visuais-svg.md#90-html-pontos-fortes)
+- **É usada por:** [`41 Porcentagem Meta`](#41-porcentagem-meta), [`42 Diferença Meta`](#42-diferenca-meta), [`44 Porcentagem Meta Comparavel`](#44-porcentagem-meta-comparavel), [`45 Meta Grafico Evolucao`](03-formatacoes.md#45-meta-grafico-evolucao), [`49 Diferenca Meta Comparavel`](#49-diferenca-meta-comparavel), [`68 HTML Anel Meta`](visuais-svg.md#68-html-anel-meta), [`73 HTML Indicadores Vendedor`](visuais-svg.md#73-html-indicadores-vendedor), [`80 HTML Indicadores Equipe`](visuais-svg.md#80-html-indicadores-equipe), [`81 HTML Ranking Equipe`](visuais-svg.md#81-html-ranking-equipe), [`82 HTML Pontos de Atencao`](visuais-svg.md#82-html-pontos-de-atencao), [`88 HTML Resumo Equipe`](visuais-svg.md#88-html-resumo-equipe), [`89 HTML Pontos a Investigar`](visuais-svg.md#89-html-pontos-a-investigar), [`90 HTML Pontos Fortes`](visuais-svg.md#90-html-pontos-fortes)
 
 ```dax
 VAR _filtroSemMeta =
@@ -573,7 +573,7 @@ Faturamento dividido pela meta comparável. Em branco quando a meta não se apli
 - **Formato:** `0.0%;-0.0%;0.0%`
 - **Usada nas guias:** [Vendedores da equipe](../guias-do-relatorio/vendedores-da-equipe.md)
 - **Depende de:** [`01 Faturamento`](#01-faturamento), [`43 Meta Comparavel`](#43-meta-comparavel)
-- **É usada por:** [`60 SVG Cartao Faturamento v1`](visuais-svg.md#60-svg-cartao-faturamento-v1), [`67 HTML Cartoes KPI`](visuais-svg.md#67-html-cartoes-kpi), [`70 HTML Cartoes Vendedor`](visuais-svg.md#70-html-cartoes-vendedor), [`73 HTML Indicadores Vendedor`](visuais-svg.md#73-html-indicadores-vendedor), [`74 HTML Posicao na Equipe`](visuais-svg.md#74-html-posicao-na-equipe), [`80 HTML Indicadores Equipe`](visuais-svg.md#80-html-indicadores-equipe), [`81 HTML Ranking Equipe`](visuais-svg.md#81-html-ranking-equipe), [`82 HTML Pontos de Atencao`](visuais-svg.md#82-html-pontos-de-atencao), [`83 HTML Destaques Vendedores`](visuais-svg.md#83-html-destaques-vendedores), [`84 HTML Meta por Mes`](visuais-svg.md#84-html-meta-por-mes), [`88 HTML Resumo Equipe`](visuais-svg.md#88-html-resumo-equipe), [`89 HTML Pontos a Investigar`](visuais-svg.md#89-html-pontos-a-investigar), [`90 HTML Pontos Fortes`](visuais-svg.md#90-html-pontos-fortes)
+- **É usada por:** [`67 HTML Cartoes KPI`](visuais-svg.md#67-html-cartoes-kpi), [`70 HTML Cartoes Vendedor`](visuais-svg.md#70-html-cartoes-vendedor), [`73 HTML Indicadores Vendedor`](visuais-svg.md#73-html-indicadores-vendedor), [`74 HTML Posicao na Equipe`](visuais-svg.md#74-html-posicao-na-equipe), [`80 HTML Indicadores Equipe`](visuais-svg.md#80-html-indicadores-equipe), [`81 HTML Ranking Equipe`](visuais-svg.md#81-html-ranking-equipe), [`82 HTML Pontos de Atencao`](visuais-svg.md#82-html-pontos-de-atencao), [`83 HTML Destaques Vendedores`](visuais-svg.md#83-html-destaques-vendedores), [`84 HTML Meta por Mes`](visuais-svg.md#84-html-meta-por-mes), [`88 HTML Resumo Equipe`](visuais-svg.md#88-html-resumo-equipe), [`89 HTML Pontos a Investigar`](visuais-svg.md#89-html-pontos-a-investigar), [`90 HTML Pontos Fortes`](visuais-svg.md#90-html-pontos-fortes)
 
 ```dax
 DIVIDE( [01 Faturamento], [43 Meta Comparavel], BLANK() )

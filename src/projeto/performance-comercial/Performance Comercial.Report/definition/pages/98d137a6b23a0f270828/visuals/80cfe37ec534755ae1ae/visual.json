@@ -7,7 +7,7 @@
     "z": 3000,
     "height": 227.5,
     "width": 351.75,
-    "tabOrder": 8000
+    "tabOrder": 1300
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -310,6 +310,19 @@
               "expr": {
                 "Literal": {
                   "Value": "'268e7edaf0b9edd4e1db'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Barras do faturamento por categoria, subcategoria e produto'"
                 }
               }
             }

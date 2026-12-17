@@ -6,7 +6,8 @@
     "y": 6,
     "z": 0,
     "height": 320,
-    "width": 180
+    "width": 180,
+    "tabOrder": 100
   },
   "visual": {
     "visualType": "cardVisual",
@@ -56,10 +57,10 @@
                       "Entity": "_Medidas"
                     }
                   },
-                  "Property": "40 Meta"
+                  "Property": "43 Meta Comparavel"
                 }
               },
-              "queryRef": "_Medidas.40 Meta",
+              "queryRef": "_Medidas.43 Meta Comparavel",
               "nativeQueryRef": "Meta",
               "displayName": "Meta"
             },
@@ -490,6 +491,19 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Cartão com mês, faturamento, meta e porcentagem da meta'"
                 }
               }
             }

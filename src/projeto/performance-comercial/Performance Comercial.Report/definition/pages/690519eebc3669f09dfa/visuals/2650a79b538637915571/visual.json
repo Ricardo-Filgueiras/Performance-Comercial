@@ -3,11 +3,11 @@
   "name": "2650a79b538637915571",
   "position": {
     "x": 128.3790523690773,
-    "y": 86.184538653366587,
+    "y": 86.18453865336659,
     "z": 7000,
-    "height": 199.30174563591021,
+    "height": 199.3017456359102,
     "width": 173.26683291770573,
-    "tabOrder": 8000
+    "tabOrder": 900
   },
   "visual": {
     "visualType": "cardVisual",
@@ -333,6 +333,19 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Foto do vendedor'"
                 }
               }
             }

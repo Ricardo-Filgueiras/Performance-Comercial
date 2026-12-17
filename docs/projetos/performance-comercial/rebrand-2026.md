@@ -15,12 +15,12 @@ Em 08/12/2026 as fases foram revistas para a organização do painel em duas per
 | Fase | Entrega | Quem faz | Situação |
 |---|---|---|---|
 | 0. Design system | Tokens, paleta validada, grade 1280 × 720, componentes, tema do Power BI, maquete da guia Comercial | Claude propõe, desenvolvedor aprova | **Concluída** em 06/11/2026 |
-| 1. Fundo e grade | Imagem de fundo por guia, conforme a [especificação do fundo](design-system.md#fundo-das-guias-fase-1) | Claude, com `gerar_fundos.py` (o desenvolvedor pode refinar no Figma ou com IA) | Fundo da Comercial **aprovado** em 08/12/2026; fundos das guias novas a fazer, com a linguagem da Fase 2 |
-| 2. Linguagem visual 2026 | Cor de destaque por perspectiva, cabeçalho com trilha e seletor, componentes HTML, CSS e SVG com micro-interações, recursos recentes do Power BI, maquete interativa, Capa nova e tema gerado de uma fonte única de tokens | Claude propõe, desenvolvedor aprova a maquete | **Em andamento:** maquete v2 e tema claro **aprovados** em 08/12/2026; falta o teste no Power BI Desktop e levar os componentes ao modelo |
-| 3. Navegação e tema | Capa com a escolha da perspectiva, menu lateral por perspectiva, seletores de gerente e de vendedor, tema do Power BI aplicado | Claude, com o Power BI Desktop fechado | A fazer |
-| 4. Perspectiva Supervisor | Guias Equipe (a partir da Comercial), Vendedores, Explorar (com o mapa por cidade do cliente) e Insights | Claude (medidas e arquivos), desenvolvedor confere | Feita em 17/12/2026 |
-| 5. Perspectiva Vendedor | Guias Meu desempenho (a partir da Vendedores) e Minha carteira | Claude (medidas e arquivos), desenvolvedor confere | Feita em 17/12/2026 |
-| 6. Fechamento | Acessibilidade (texto alternativo e ordem de tabulação), documentação e nova versão | Claude | A fazer |
+| 1. Fundo e grade | Imagem de fundo por guia, conforme a [especificação do fundo](design-system.md#fundo-das-guias-fase-1) | Claude, com `gerar_fundos.py` (o desenvolvedor pode refinar no Figma ou com IA) | **Concluída** em 17/12/2026 |
+| 2. Linguagem visual 2026 | Cor de destaque por perspectiva, cabeçalho com trilha e seletor, componentes HTML, CSS e SVG com micro-interações, recursos recentes do Power BI, maquete interativa, Capa nova e tema gerado de uma fonte única de tokens | Claude propõe, desenvolvedor aprova a maquete | **Concluída** em 17/12/2026 |
+| 3. Navegação e tema | Capa com a escolha da perspectiva, menu lateral por perspectiva, seletores de gerente e de vendedor, tema do Power BI aplicado | Claude, com o Power BI Desktop fechado | **Concluída** em 17/12/2026 |
+| 4. Perspectiva Supervisor | Guias Equipe (a partir da Comercial), Vendedores, Explorar (com o mapa por cidade do cliente) e Insights | Claude (medidas e arquivos), desenvolvedor confere | **Concluída** em 17/12/2026 |
+| 5. Perspectiva Vendedor | Guias Meu desempenho (a partir da Vendedores) e Minha carteira | Claude (medidas e arquivos), desenvolvedor confere | **Concluída** em 17/12/2026 |
+| 6. Fechamento | Acessibilidade (texto alternativo e ordem de tabulação), documentação e nova versão | Claude | **Em andamento** desde 17/12/2026 |
 
 ## Antes do rebrand (P1 da guia Comercial)
 
@@ -46,7 +46,7 @@ Entregue em 06/11/2026, antes de o rebrand ganhar nome, a partir de uma avaliaç
 
 ## Decisões em aberto
 
-- Se `41 Porcentagem Meta` passa a usar a meta comparável (pendência 13; muda números da guia Vendedores). Decidir na Fase 5, perspectiva Vendedor.
+Nenhuma. A da `41 Porcentagem Meta` foi decidida em 17/12/2026: ela usa a meta comparável.
 
 ## Registro
 
@@ -78,3 +78,4 @@ Entregue em 06/11/2026, antes de o rebrand ganhar nome, a partir de uma avaliaç
 | 2026-12-17 | Guia [Vendedores da equipe](guias-do-relatorio/vendedores-da-equipe.md) construída, com o mockup aprovado antes |
 | 2026-12-17 | Guia [Explorar](guias-do-relatorio/explorar.md) construída, com o mockup aprovado antes. O mapa é desenhado na medida, sem serviço externo |
 | 2026-12-17 | Guia [Insights](guias-do-relatorio/insights.md) construída, com o mockup aprovado antes. A perspectiva Supervisor está completa, e as seis guias novas estão prontas |
+| 2026-12-17 | Construção concluída (Fases 1 a 5) e Fase 6, fechamento, iniciada. `41 Porcentagem Meta` passou a usar a meta comparável; saíram seis medidas sem uso, o painel oculto de filtros, oito botões sem efeito e o registro do PureViz; todos os visuais ganharam texto alternativo e ordem de tabulação |

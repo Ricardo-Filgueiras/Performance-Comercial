@@ -92,14 +92,14 @@ As três dependem do contexto de filtro do visual: período, vendedor, cidade e 
 | Regra | Cálculo | Onde |
 |---|---|---|
 | Meta | `SUM( fMetas[Valor Meta] )`. A meta é por vendedor e mês | `40 Meta` |
-| Porcentagem da meta | `DIVIDE( [01 Faturamento], [40 Meta], BLANK() )` | `41 Porcentagem Meta` |
-| Diferença para a meta | `ABS( [40 Meta] - [01 Faturamento] )`. O resultado é sempre positivo | `42 Diferença Meta` |
-| Cor da meta | Verde se `[41 Porcentagem Meta] >= 0,6`; vermelho se for menor que `0,10`; cinza nos demais casos | `66 Meta Cor` |
+| Porcentagem da meta | `DIVIDE( [01 Faturamento], [43 Meta Comparavel], BLANK() )`. Conta só os meses com vendas | `41 Porcentagem Meta` |
+| Diferença para a meta | `ABS( [43 Meta Comparavel] - [01 Faturamento] )`. O resultado é sempre positivo | `42 Diferença Meta` |
+| Cor da meta | Verde se `[41 Porcentagem Meta] >= 0,6`; vermelho se for menor que `0,10`; azul nos demais casos | `68 HTML Anel Meta` |
 
 - A diferença para a meta **não diz** se o faturamento ficou acima ou abaixo da meta, porque usa valor absoluto.
-- A cor usa dois limites fixos no código (60% e 10%). Entre 10% e 60%, a cor é cinza.
+- A cor usa dois limites fixos no código (60% e 10%). Entre 10% e 60%, a cor é azul.
 - `42 Diferença Meta` não é usada por outra medida. Aparece num cartão da guia Vendedores.
-- `66 Meta Cor` não é mais usada. O anel da guia Vendedores (`68 HTML Anel Meta`) aplica os mesmos limites no próprio código.
+- Com filtro de unidade, forma de pagamento, cliente, produto ou status, a meta não existe, e as três ficam vazias.
 
 Os limites de 60% e 10% da cor da meta e o uso de valor absoluto na diferença para a meta são **intencionais** (confirmado pelo desenvolvedor).
 

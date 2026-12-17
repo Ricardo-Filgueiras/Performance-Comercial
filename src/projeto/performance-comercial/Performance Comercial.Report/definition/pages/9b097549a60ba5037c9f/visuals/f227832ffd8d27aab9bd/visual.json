@@ -7,7 +7,7 @@
     "z": 1000,
     "height": 194.76190476190476,
     "width": 281.42857142857144,
-    "tabOrder": 1000
+    "tabOrder": 200
   },
   "visual": {
     "visualType": "lineClusteredColumnComboChart",
@@ -838,6 +838,19 @@
                     }
                   },
                   "Property": "54 Nome Vendedor"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Colunas e linha do faturamento dos vendedores do gerente: atual e ano anterior'"
                 }
               }
             }

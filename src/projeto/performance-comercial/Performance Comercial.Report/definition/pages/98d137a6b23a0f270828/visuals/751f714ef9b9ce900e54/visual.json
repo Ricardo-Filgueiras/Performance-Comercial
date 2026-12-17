@@ -5,8 +5,9 @@
     "x": 900,
     "y": 91.25,
     "z": 0,
-    "height": 552.5,
-    "width": 355
+    "height": 606,
+    "width": 355,
+    "tabOrder": 1000
   },
   "visual": {
     "visualType": "htmlContent443BE3AD55E043BF878BED274D3A6865",
@@ -174,6 +175,19 @@
               "expr": {
                 "Literal": {
                   "Value": "11D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Tabela das cidades dos clientes com o faturamento e a variação da margem'"
                 }
               }
             }

@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "217143c63ebaecad0d41",
   "position": {
-    "x": 962.22222222222217,
-    "y": 22.222222222222221,
+    "x": 962.2222222222222,
+    "y": 22.22222222222222,
     "z": 6501,
     "height": 43.888888888888886,
     "width": 159.44444444444443,
-    "tabOrder": 3014
+    "tabOrder": 700
   },
   "visual": {
     "visualType": "slicer",
@@ -304,6 +304,19 @@
               "expr": {
                 "Literal": {
                   "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Filtro de Ano'"
                 }
               }
             }

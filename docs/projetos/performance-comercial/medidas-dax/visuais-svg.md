@@ -2,7 +2,7 @@
 # .Visuais SVG
 
 <!-- gerado:inicio resumo -->
-Medidas da pasta de exibição `.Visuais SVG`: **31**. Veja o [catálogo](index.md) para as outras pastas.
+Medidas da pasta de exibição `.Visuais SVG`: **25**. Veja o [catálogo](index.md) para as outras pastas.
 <!-- gerado:fim resumo -->
 
 ## 60 SVG Cartao Faturamento v1
@@ -10,45 +10,8 @@ Medidas da pasta de exibição `.Visuais SVG`: **31**. Veja o [catálogo](index.
 **Fora da guia Comercial desde 06/11/2026; em uso na guia Vendedores.** O cartão da Comercial que mostrava esta imagem foi trocado pela faixa de KPIs em HTML, desenhada pela [`67 HTML Cartoes KPI`](#67-html-cartoes-kpi). A medida continua no modelo; a versão atual desenha duas linhas em 219 × 38, conforme a descrição do modelo abaixo.
 
 <!-- gerado:inicio medida:60 SVG Cartao Faturamento v1 -->
-- **Tabela:** `_Medidas`
-- **Formato:** padrão
-- **Usada nas guias:** nenhum visual
-- **Depende de:** [`23 Faturamento YoY %`](02-temporais.md#23-faturamento-yoy), [`44 Porcentagem Meta Comparavel`](01-principais.md#44-porcentagem-meta-comparavel)
-- **É usada por:** nenhuma medida
-
-```dax
--- A comparação com o ano anterior só é mostrada com um ano no filtro
-VAR _umAno = HASONEVALUE( dCalendario[Ano] )
-VAR _percent = IF( _umAno, [23 Faturamento YoY %] )
-VAR _pctMeta = [44 Porcentagem Meta Comparavel]
--- Cores em rgb(): o caractere # quebraria a imagem data:image/svg+xml
-VAR _cor =
-    SWITCH( TRUE(), _percent > 0, "rgb(26,127,55)", _percent < 0, "rgb(207,34,46)", "rgb(75,85,99)" )
-VAR _seta = SWITCH( TRUE(), _percent > 0, "▲ ", _percent < 0, "▼ ", "" )
-VAR _linha1 =
-    SWITCH(
-        TRUE(),
-        NOT _umAno, "Escolha um ano para comparar",
-        ISBLANK( _percent ), "Sem ano anterior",
-        _seta & FORMAT( _percent, "+0.0 %;-0.0 %;0.0 %" ) & " vs. ano anterior"
-    )
-VAR _corMeta =
-    SWITCH(
-        TRUE(),
-        ISBLANK( _pctMeta ), "rgb(95,107,122)",
-        _pctMeta >= 1, "rgb(26,127,55)",
-        _pctMeta >= 0.9, "rgb(138,92,0)",
-        "rgb(207,34,46)"
-    )
-VAR _linha2 =
-    IF( ISBLANK( _pctMeta ), "Meta: não se aplica a este filtro", "Meta: " & FORMAT( _pctMeta, "0.0 %" ) & " atingida" )
-RETURN
-    "data:image/svg+xml,<svg viewBox='0 0 219 38' fill='none' xmlns='http://www.w3.org/2000/svg'>"
-        & "<g font-family='Segoe UI' text-anchor='start'>"
-        & "<text x='1' y='14' fill='" & _cor & "' font-size='13' font-weight='600'>" & _linha1 & "</text>"
-        & "<text x='1' y='32' fill='" & _corMeta & "' font-size='11'>" & _linha2 & "</text>"
-        & "</g></svg>"
-```
+!!! pendente "Removido do modelo"
+    Este item não existe mais no modelo. Mova a seção para `arquivo/` ou apague-a, e registre no changelog.
 <!-- gerado:fim medida:60 SVG Cartao Faturamento v1 -->
 
 ## 61 SVG Cartao Margem v1
@@ -56,36 +19,8 @@ RETURN
 **Fora da guia Comercial desde 06/11/2026; em uso na guia Vendedores.** O cartão da Comercial que mostrava esta imagem foi trocado pela faixa de KPIs em HTML, desenhada pela [`67 HTML Cartoes KPI`](#67-html-cartoes-kpi). A medida continua no modelo; a versão atual desenha duas linhas em 219 × 38, conforme a descrição do modelo abaixo.
 
 <!-- gerado:inicio medida:61 SVG Cartao Margem v1 -->
-- **Tabela:** `_Medidas`
-- **Formato:** padrão
-- **Usada nas guias:** nenhum visual
-- **Depende de:** [`26 Margem LY`](02-temporais.md#26-margem-ly), [`36 Margem YoY p.p.`](02-temporais.md#36-margem-yoy-pp)
-- **É usada por:** nenhuma medida
-
-```dax
--- A comparação com o ano anterior só é mostrada com um ano no filtro
-VAR _umAno = HASONEVALUE( dCalendario[Ano] )
-VAR _pp = IF( _umAno, [36 Margem YoY p.p.] )
-VAR _ly = IF( _umAno, [26 Margem LY] )
--- Cores em rgb(): o caractere # quebraria a imagem data:image/svg+xml
-VAR _cor =
-    SWITCH( TRUE(), _pp > 0, "rgb(26,127,55)", _pp < 0, "rgb(207,34,46)", "rgb(75,85,99)" )
-VAR _seta = SWITCH( TRUE(), _pp > 0, "▲ ", _pp < 0, "▼ ", "" )
-VAR _linha1 =
-    SWITCH(
-        TRUE(),
-        NOT _umAno, "Escolha um ano para comparar",
-        ISBLANK( _pp ), "Sem ano anterior",
-        _seta & FORMAT( _pp, "+0.00;-0.00;0.00" ) & " p.p. vs. ano anterior"
-    )
-VAR _linha2 = IF( ISBLANK( _ly ), "", "Ano anterior: " & FORMAT( _ly, "0.00 %" ) )
-RETURN
-    "data:image/svg+xml,<svg viewBox='0 0 219 38' fill='none' xmlns='http://www.w3.org/2000/svg'>"
-        & "<g font-family='Segoe UI' text-anchor='start'>"
-        & "<text x='1' y='14' fill='" & _cor & "' font-size='13' font-weight='600'>" & _linha1 & "</text>"
-        & "<text x='1' y='32' fill='rgb(75,85,99)' font-size='11'>" & _linha2 & "</text>"
-        & "</g></svg>"
-```
+!!! pendente "Removido do modelo"
+    Este item não existe mais no modelo. Mova a seção para `arquivo/` ou apague-a, e registre no changelog.
 <!-- gerado:fim medida:61 SVG Cartao Margem v1 -->
 
 ## 62 SVG Cartao Resultado v1
@@ -93,43 +28,8 @@ RETURN
 **Fora da guia Comercial desde 06/11/2026; em uso na guia Vendedores.** O cartão da Comercial que mostrava esta imagem foi trocado pela faixa de KPIs em HTML, desenhada pela [`67 HTML Cartoes KPI`](#67-html-cartoes-kpi). A medida continua no modelo; a versão atual desenha duas linhas em 219 × 38, conforme a descrição do modelo abaixo.
 
 <!-- gerado:inicio medida:62 SVG Cartao Resultado v1 -->
-- **Tabela:** `_Medidas`
-- **Formato:** padrão
-- **Usada nas guias:** nenhum visual
-- **Depende de:** [`30 Resultado LY`](02-temporais.md#30-resultado-ly), [`31 Resultado YoY %`](02-temporais.md#31-resultado-yoy)
-- **É usada por:** nenhuma medida
-
-```dax
--- A comparação com o ano anterior só é mostrada com um ano no filtro
-VAR _umAno = HASONEVALUE( dCalendario[Ano] )
-VAR _percent = IF( _umAno, [31 Resultado YoY %] )
-VAR _ly = IF( _umAno, [30 Resultado LY] )
--- Cores em rgb(): o caractere # quebraria a imagem data:image/svg+xml
-VAR _cor =
-    SWITCH( TRUE(), _percent > 0, "rgb(26,127,55)", _percent < 0, "rgb(207,34,46)", "rgb(75,85,99)" )
-VAR _seta = SWITCH( TRUE(), _percent > 0, "▲ ", _percent < 0, "▼ ", "" )
-VAR _linha1 =
-    SWITCH(
-        TRUE(),
-        NOT _umAno, "Escolha um ano para comparar",
-        ISBLANK( _percent ), "Sem ano anterior",
-        _seta & FORMAT( _percent, "+0.0 %;-0.0 %;0.0 %" ) & " vs. ano anterior"
-    )
-VAR _lyTexto =
-    SWITCH(
-        TRUE(),
-        ABS( _ly ) >= 1E9, FORMAT( _ly / 1E9, "0.00" ) & " bi",
-        ABS( _ly ) >= 1E6, FORMAT( _ly / 1E6, "0.0" ) & " mi",
-        FORMAT( _ly / 1E3, "0" ) & " mil"
-    )
-VAR _linha2 = IF( ISBLANK( _ly ), "", "Ano anterior: R$ " & _lyTexto )
-RETURN
-    "data:image/svg+xml,<svg viewBox='0 0 219 38' fill='none' xmlns='http://www.w3.org/2000/svg'>"
-        & "<g font-family='Segoe UI' text-anchor='start'>"
-        & "<text x='1' y='14' fill='" & _cor & "' font-size='13' font-weight='600'>" & _linha1 & "</text>"
-        & "<text x='1' y='32' fill='rgb(75,85,99)' font-size='11'>" & _linha2 & "</text>"
-        & "</g></svg>"
-```
+!!! pendente "Removido do modelo"
+    Este item não existe mais no modelo. Mova a seção para `arquivo/` ou apague-a, e registre no changelog.
 <!-- gerado:fim medida:62 SVG Cartao Resultado v1 -->
 
 ## 63 SVG Cartao Comissao v1
@@ -137,50 +37,8 @@ RETURN
 Desenha, em SVG, a variação da comissão contra o ano anterior (`34 Comissao YoY %`), com seta e cor. *(descrição deduzida do código)*
 
 <!-- gerado:inicio medida:63 SVG Cartao Comissao v1 -->
-- **Tabela:** `_Medidas`
-- **Formato:** padrão
-- **Usada nas guias:** nenhum visual
-- **Depende de:** [`34 Comissao YoY %`](02-temporais.md#34-comissao-yoy)
-- **É usada por:** nenhuma medida
-
-```dax
-VAR _percent = [34 Comissao YoY %]
-VAR _format = FORMAT( _percent + 0 , " +0.00 %; -0.00 %; -")
-VAR _seta = 
-SWITCH(
-    TRUE(),
-    _percent > 0 , "▲",
-    _percent < 0 , "▼",
-    " - "
-)
-VAR _cor_seta = 
-SWITCH(
-    TRUE(),
-    _percent > 0 , "rgb(26,127,55)",
-    _percent < 0 , "rgb(207,34,46)",
-    "rgb(75,85,99)"
-)
-
-VAR _text =
-    "data:image/svg+xml,
-    <svg  viewBox='0 0 190 50' fill='none' xmlns='http://www.w3.org/2000/svg'>
-        <g id='varia&#195;&#167;&#195;&#163;o'>
-            <text id='rot_cat' fill='rgb(75,85,99)' xml:space='preserve' style='white-space: pre' font-family='Segoe UI' font-size='12' font-weight='400' letter-spacing='0em'>
-                <tspan x='88' y='40.9688'>Vs. Ano Anterior</tspan>
-            </text>
-            <text id='rot_dados' fill='"& _cor_seta &"' xml:space='preserve' style='white-space: pre' font-family='Segoe UI' font-size='14' font-weight='600' letter-spacing='0em'>
-                <tspan x='88' y='21.2969'>"& _format &"</tspan>
-            </text>
-            <text id='seta' fill='"& _cor_seta &"' xml:space='preserve' style='white-space: pre' font-family='Segoe UI' font-size='14' font-weight='600' letter-spacing='0em'>
-                <tspan x='68' y='31.2969'>"& _seta &"</tspan>
-            </text>
-        </g>
-    </svg>
-    "
-
-RETURN 
-    _text
-```
+!!! pendente "Removido do modelo"
+    Este item não existe mais no modelo. Mova a seção para `arquivo/` ou apague-a, e registre no changelog.
 <!-- gerado:fim medida:63 SVG Cartao Comissao v1 -->
 
 ## 64 SVG Tabela HTML Content Lite v1
@@ -261,15 +119,8 @@ Medida de nome "velocímetro", cuja expressão é apenas o valor `1`. *(descriç
 - **Observação:** O formato de exibição é `0` e a expressão é o valor fixo `1`.
 
 <!-- gerado:inicio medida:65 SVG Percentual Meta Velocimetro -->
-- **Tabela:** `_Medidas`
-- **Formato:** `0`
-- **Usada nas guias:** nenhum visual
-- **Depende de:** nenhuma medida
-- **É usada por:** nenhuma medida
-
-```dax
-1
-```
+!!! pendente "Removido do modelo"
+    Este item não existe mais no modelo. Mova a seção para `arquivo/` ou apague-a, e registre no changelog.
 <!-- gerado:fim medida:65 SVG Percentual Meta Velocimetro -->
 
 ## 66 Meta Cor
@@ -279,20 +130,8 @@ Cor da meta conforme o percentual atingido: verde a partir de 60%, vermelho abai
 - **Regra de negócio:** [Metas](../regras-de-negocio.md#metas)
 
 <!-- gerado:inicio medida:66 Meta Cor -->
-- **Tabela:** `_Medidas`
-- **Formato:** padrão
-- **Usada nas guias:** nenhum visual
-- **Depende de:** [`41 Porcentagem Meta`](01-principais.md#41-porcentagem-meta)
-- **É usada por:** nenhuma medida
-
-```dax
-SWITCH(
-    TRUE(),
-    [41 Porcentagem Meta] >= 0.6, "green",
-    [41 Porcentagem Meta] < 0.10 , "red",
-    "grey"
-)
-```
+!!! pendente "Removido do modelo"
+    Este item não existe mais no modelo. Mova a seção para `arquivo/` ou apague-a, e registre no changelog.
 <!-- gerado:fim medida:66 Meta Cor -->
 
 ## 67 HTML Cartoes KPI
@@ -388,14 +227,14 @@ HTML do anel de atingimento da meta da guia Vendedores, para o visual HTML Conte
 - **Tabela:** `_Medidas`
 - **Formato:** padrão
 - **Usada nas guias:** [Vendedores](../guias-do-relatorio/vendedores.md)
-- **Depende de:** [`01 Faturamento`](01-principais.md#01-faturamento), [`40 Meta`](01-principais.md#40-meta), [`41 Porcentagem Meta`](01-principais.md#41-porcentagem-meta)
+- **Depende de:** [`01 Faturamento`](01-principais.md#01-faturamento), [`41 Porcentagem Meta`](01-principais.md#41-porcentagem-meta), [`43 Meta Comparavel`](01-principais.md#43-meta-comparavel)
 - **É usada por:** nenhuma medida
 
 ```dax
 VAR _p = [41 Porcentagem Meta]
 VAR _fat = [01 Faturamento]
-VAR _meta = [40 Meta]
--- Mesmos limites da medida 66 Meta Cor
+VAR _meta = [43 Meta Comparavel]
+-- Verde a partir de 60%, vermelho abaixo de 10%, azul entre os dois
 VAR _estado = SWITCH( TRUE(), ISBLANK( _p ), "", _p >= 0.6, "pos", _p < 0.1, "neg", "" )
 VAR _circ = 364.42
 VAR _arco = FORMAT( MIN( MAX( _p, 0 ), 1 ) * _circ, "0.00", "en-US" )
@@ -404,7 +243,7 @@ VAR _css = "<style>.am{--trilho:#EBEEF2;--texto:#111827;--texto-2:#4B5563;--text
 RETURN
     IF(
         ISBLANK( _meta ),
-        _css & "<div class='am'><span class='am-rot'>Sem meta no filtro</span></div>",
+        _css & "<div class='am'><span class='am-rot'>A meta não se aplica a este filtro</span></div>",
         _css
             & "<div class='am " & _estado & "'><span class='am-rot'>Atingimento da meta</span>"
             & "<div class='am-centro'><svg width='132' height='132'>"
