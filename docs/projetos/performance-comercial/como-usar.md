@@ -10,8 +10,8 @@ O painel tem duas perspectivas de uso, o **supervisor** e o **vendedor** (ver [E
 ## Antes de começar
 
 - **Abrir o relatório:** use o [painel publicado](readme.md#links) ou abra o arquivo `.pbip` no Power BI Desktop (ver [Como atualizar o valor dos parâmetros](fontes-de-dados.md#como-atualizar-o-valor-dos-parametros)).
-- **Navegar:** comece pela [Capa](guias-do-relatorio/capa.md). O navegador de páginas leva às quatro guias de análise, e cada guia tem um menu de botões para as outras.
-- **Filtrar:** as guias de análise têm filtros por unidade, ano, mês, vendedor e forma de pagamento. Os filtros valem para os visuais da guia.
+- **Navegar:** comece pela [Capa](guias-do-relatorio/capa.md). A navegação está sendo refeita: hoje só parte dos botões leva a outra guia (ver [Navegação em transição](guias-do-relatorio/index.md#navegacao-em-transicao)).
+- **Filtrar:** as guias de análise têm filtros por unidade, ano, mês, vendedor e forma de pagamento. Os filtros valem para os visuais da guia. O painel deles está oculto até a navegação ser refeita.
 - **Período dos dados:** vendas de janeiro de 2018 a abril de 2021. Escolha o ano antes de ler os números; sem um ano escolhido, os cartões pedem a escolha em vez de comparar com o ano anterior.
 
 ## Perspectiva Supervisor
@@ -50,7 +50,7 @@ O painel tem duas perspectivas de uso, o **supervisor** e o **vendedor** (ver [E
 - **Decisão:** onde concentrar esforço.
 
 1. Abra a guia [Comercial](guias-do-relatorio/comercial.md).
-2. Na área das cidades, use os botões para alternar entre as visões de **ranking** e de **desempenho** por cidade (alguns desses botões têm problemas, ver [Guias do relatório](guias-do-relatorio/index.md#problemas-encontrados-nos-botoes)). A tabela personalizada alterna, ao passar o mouse, entre o faturamento e a variação da margem.
+2. Na área das cidades, leia a tabela personalizada. Ela alterna, ao passar o mouse, entre o faturamento e a variação da margem.
 3. Passe o mouse sobre uma cidade ou um produto para ver, na dica de ferramenta, os vendedores com faturamento, margem e porcentagem da meta.
 4. Nas barras por produto, compare categorias, produtos e subcategorias.
 

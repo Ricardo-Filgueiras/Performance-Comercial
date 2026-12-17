@@ -5,7 +5,7 @@ table dCalendario
 	column 'Id Data'
 		dataType: dateTime
 		isKey
-		formatString: Long Date
+		formatString: Short Date
 		lineageTag: 755a9d64-4ceb-48ca-8251-33da746b916d
 		summarizeBy: none
 		sourceColumn: Id Data

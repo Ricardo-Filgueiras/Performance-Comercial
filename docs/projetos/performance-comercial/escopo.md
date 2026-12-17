@@ -73,7 +73,7 @@ As guias abaixo são o alvo da reconstrução. A coluna "Hoje" diz de qual guia 
 | Meu desempenho | Vendedor | Indicadores, meta, evolução e a posição na equipe | [Vendedores](guias-do-relatorio/vendedores.md) |
 | Minha carteira | Vendedor | Tamanho da carteira, clientes novos, clientes que pararam de comprar e ranking dos clientes | Nova |
 
-O menu lateral mostra a Capa e as guias da perspectiva escolhida: cinco itens para o supervisor e três para o vendedor. As guias "antes" e as dicas de ferramenta continuam no relatório, fora do menu (ver [ADR-009](decisoes-tecnicas.md#adr-009-manter-as-guias-antes-como-historico)).
+O menu lateral mostra a Capa e as guias da perspectiva escolhida: cinco itens para o supervisor e três para o vendedor. As dicas de ferramenta continuam no relatório, fora do menu.
 
 Até a reconstrução terminar, o relatório publicado continua com as guias atuais, descritas em [Guias do relatório](guias-do-relatorio/index.md) e em [Como usar](como-usar.md).
 

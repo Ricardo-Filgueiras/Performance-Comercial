@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.3.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "acd9e4440ddc15f679fd",
   "position": {
-    "x": 117.5,
-    "y": 112.5,
+    "x": 129.27680798004988,
+    "y": 87.980049875311721,
     "z": 1000,
-    "height": 560,
-    "width": 1118.75,
+    "height": 616.75810473815454,
+    "width": 1129.3765586034913,
     "tabOrder": 3000
   },
   "visual": {
@@ -91,7 +91,8 @@
                 }
               },
               "queryRef": "_Medidas.01 Faturamento",
-              "nativeQueryRef": "01 Faturamento"
+              "nativeQueryRef": "Faturamento",
+              "displayName": "Faturamento"
             },
             {
               "field": {
@@ -105,7 +106,8 @@
                 }
               },
               "queryRef": "_Medidas.08 Abatimento",
-              "nativeQueryRef": "08 Abatimento"
+              "nativeQueryRef": "Abatimento",
+              "displayName": "Abatimento"
             },
             {
               "field": {
@@ -119,7 +121,8 @@
                 }
               },
               "queryRef": "_Medidas.09 Resultado",
-              "nativeQueryRef": "09 Resultado"
+              "nativeQueryRef": "Resultado",
+              "displayName": "Resultado"
             },
             {
               "field": {
@@ -133,7 +136,8 @@
                 }
               },
               "queryRef": "_Medidas.10 Margem",
-              "nativeQueryRef": "10 Margem"
+              "nativeQueryRef": "Margem",
+              "displayName": "Margem"
             },
             {
               "field": {
@@ -147,7 +151,8 @@
                 }
               },
               "queryRef": "_Medidas.11 Qtde Vendas",
-              "nativeQueryRef": "11 Qtde Vendas"
+              "nativeQueryRef": "Qtde. de vendas",
+              "displayName": "Qtde. de vendas"
             },
             {
               "field": {
@@ -161,7 +166,8 @@
                 }
               },
               "queryRef": "_Medidas.13 Positivação Produtos",
-              "nativeQueryRef": "13 Positivação Produtos"
+              "nativeQueryRef": "Produtos positivados",
+              "displayName": "Produtos positivados"
             },
             {
               "field": {
@@ -175,7 +181,8 @@
                 }
               },
               "queryRef": "_Medidas.12 Positivação Clientes",
-              "nativeQueryRef": "12 Positivação Clientes"
+              "nativeQueryRef": "Clientes positivados",
+              "displayName": "Clientes positivados"
             }
           ]
         }
@@ -266,7 +273,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "172.47678952235506D"
+                  "Value": "165D"
                 }
               }
             }
@@ -280,7 +287,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "172.81281554074485D"
+                  "Value": "165D"
                 }
               }
             }
@@ -374,9 +381,8 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "ThemeDataColor": {
-                      "ColorId": 0,
-                      "Percent": -0.2
+                    "Literal": {
+                      "Value": "'#111827'"
                     }
                   }
                 }
@@ -385,7 +391,18 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "8D"
+                  "Value": "9D"
+                }
+              }
+            },
+            "fontColorPrimary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#111827'"
+                    }
+                  }
                 }
               }
             }
@@ -851,7 +868,7 @@
                   "color": {
                     "expr": {
                       "Literal": {
-                        "Value": "'#194B17'"
+                        "Value": "'#A9CBF5'"
                       }
                     }
                   }
@@ -862,7 +879,7 @@
                   "color": {
                     "expr": {
                       "Literal": {
-                        "Value": "'minColor'"
+                        "Value": "'#F4B4B8'"
                       }
                     }
                   }
@@ -873,7 +890,7 @@
                   "color": {
                     "expr": {
                       "Literal": {
-                        "Value": "'#101B28'"
+                        "Value": "'#C9D0DA'"
                       }
                     }
                   }
@@ -928,7 +945,7 @@
                   "color": {
                     "expr": {
                       "Literal": {
-                        "Value": "'#EC9010'"
+                        "Value": "'#F2D59B'"
                       }
                     }
                   }
@@ -939,7 +956,7 @@
                   "color": {
                     "expr": {
                       "Literal": {
-                        "Value": "'minColor'"
+                        "Value": "'#F4B4B8'"
                       }
                     }
                   }
@@ -950,7 +967,7 @@
                   "color": {
                     "expr": {
                       "Literal": {
-                        "Value": "'#EC9010'"
+                        "Value": "'#C9D0DA'"
                       }
                     }
                   }
@@ -1012,7 +1029,7 @@
                   "color": {
                     "expr": {
                       "Literal": {
-                        "Value": "'maxColor'"
+                        "Value": "'#A9DDBB'"
                       }
                     }
                   }
@@ -1023,7 +1040,7 @@
                   "color": {
                     "expr": {
                       "Literal": {
-                        "Value": "'minColor'"
+                        "Value": "'#F4B4B8'"
                       }
                     }
                   }
@@ -1034,7 +1051,7 @@
                   "color": {
                     "expr": {
                       "Literal": {
-                        "Value": "'foreground'"
+                        "Value": "'#C9D0DA'"
                       }
                     }
                   }
@@ -1205,6 +1222,19 @@
         {
           "properties": {}
         }
+      ],
+      "rowHeaders": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "visualContainerObjects": {
@@ -1246,6 +1276,44 @@
                       "Value": "'#101B28'"
                     }
                   }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Detalhamento por estado, cidade, unidade e subcategoria'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#111827'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
                 }
               }
             }

@@ -7,39 +7,34 @@ Desempenho de um vendedor (escolhido no filtro): valores, meta e evolução diá
 ## Como ler
 
 - **Foto do vendedor:** um cartão exibe a imagem do endereço guardado em `dVendedores[URL Foto]`.
-- **Cartões de resumo:** comissão, faturamento, margem e resultado.
-- **Meta:** um cartão com a meta e a diferença para a meta, e um visual personalizado (infográfico) com faturamento, porcentagem da meta e a cor da meta (verde, vermelho ou cinza, conforme [as regras de metas](../regras-de-negocio.md#metas)).
+- **Indicadores:** faturamento, margem, resultado e comissão, com a variação contra o ano anterior, numa medida HTML só (`70 HTML Cartoes Vendedor`). Com mais de um ano no filtro, aparece "Escolha um ano".
+- **Meta:** um cartão com a meta e a diferença para a meta, e um anel com o percentual de atingimento, desenhado em HTML pela medida [`68 HTML Anel Meta`](../medidas-dax/visuais-svg.md#68-html-anel-meta). Abaixo do anel aparecem o faturamento e a meta do filtro. O anel fica verde, vermelho ou cinza, conforme [as regras de metas](../regras-de-negocio.md#metas). Até 08/12/2026 era um velocímetro feito com o visual personalizado PureViz.
 - **Evolução diária:** três gráficos de linha (faturamento, comissão e positivação de clientes por dia) e um de colunas (resultado por dia).
-- **Filtros:** unidade, ano, mês, vendedor e forma de pagamento.
+- **Filtros:** mês, ano e unidade, em menus suspensos no cabeçalho. Os mesmos três, mais vendedor e forma de pagamento, também ficam num painel hoje oculto, sem botão que o abra (ver [Navegação em transição](index.md#navegacao-em-transicao)).
 
 ## Navegação
 
 | Botão | Destino |
 |---|---|
-| Botão de menu | [Capa](capa.md) |
-| Botão de menu | [Comercial](comercial.md) |
-| Botão de menu | [Analítico](analitico.md) |
-| Botão de menu | [Mapa Calor](mapa-calor.md) |
-| Botão de marcador | marcador `VendMenuOculto` |
-| Botão de marcador | marcador `VendMenuVisivel` |
+| Botão de fechar o painel de filtros | sem efeito: o marcador que ele usava não existe mais |
 
-Também existem: 1 botão(ões) sem ação definida, usado(s) apenas como rótulo ou moldura; 1 botão(ões) que apontam para a própria guia (indicam a guia atual no menu).
+O menu lateral tem cinco botões, para [Capa](capa.md), [Comercial](comercial.md), [Vendedores](vendedores.md), [Analítico](analitico.md) e [Mapa Calor](mapa-calor.md).
 
 ??? info "Detalhes técnicos"
 
     | Propriedade | Valor |
     |---|---|
     | Nome de exibição | Vendedores |
-    | Ordem no relatório | 5 de 12 |
+    | Ordem no relatório | 3 de 14 |
     | Oculta | sim (`HiddenInViewMode`) |
     | Tipo | página |
     | Tamanho | 1280 × 720 |
     | Identificador | `690519eebc3669f09dfa` |
-    | Visuais | 22 (mais 1 grupos) |
+    | Visuais | 23 (mais 1 grupos) |
 
-    **Tipos de visual:** `actionButton` (8), `slicer` (5), `cardVisual` (3), `lineChart` (3), `clusteredColumnChart` (1), `group` (1), `image` (1), `pureVizInfographicC9801BF222134D2D83FA9C41861F3482` (1).
+    **Tipos de visual:** `slicer` (8), `actionButton` (6), `lineChart` (3), `cardVisual` (2), `htmlContent443BE3AD55E043BF878BED274D3A6865` (2), `clusteredColumnChart` (1), `group` (1), `image` (1).
 
-    **Medidas usadas:** [`01 Faturamento`](../medidas-dax/01-principais.md#01-faturamento), [`07 Comissao`](../medidas-dax/01-principais.md#07-comissao), [`09 Resultado`](../medidas-dax/01-principais.md#09-resultado), [`10 Margem`](../medidas-dax/01-principais.md#10-margem), [`12 Positivação Clientes`](../medidas-dax/01-principais.md#12-positivacao-clientes), [`40 Meta`](../medidas-dax/01-principais.md#40-meta), [`41 Porcentagem Meta`](../medidas-dax/01-principais.md#41-porcentagem-meta), [`42 Diferença Meta`](../medidas-dax/01-principais.md#42-diferenca-meta), [`53 Max Y Visual 01 pg Vendedores`](../medidas-dax/04-auxiliares.md#53-max-y-visual-01-pg-vendedores), [`60 SVG Cartao Faturamento v1`](../medidas-dax/visuais-svg.md#60-svg-cartao-faturamento-v1), [`61 SVG Cartao Margem v1`](../medidas-dax/visuais-svg.md#61-svg-cartao-margem-v1), [`62 SVG Cartao Resultado v1`](../medidas-dax/visuais-svg.md#62-svg-cartao-resultado-v1), [`63 SVG Cartao Comissao v1`](../medidas-dax/visuais-svg.md#63-svg-cartao-comissao-v1), [`66 Meta Cor`](../medidas-dax/visuais-svg.md#66-meta-cor).
+    **Medidas usadas:** [`01 Faturamento`](../medidas-dax/01-principais.md#01-faturamento), [`07 Comissao`](../medidas-dax/01-principais.md#07-comissao), [`09 Resultado`](../medidas-dax/01-principais.md#09-resultado), [`10 Margem`](../medidas-dax/01-principais.md#10-margem), [`12 Positivação Clientes`](../medidas-dax/01-principais.md#12-positivacao-clientes), [`40 Meta`](../medidas-dax/01-principais.md#40-meta), [`42 Diferença Meta`](../medidas-dax/01-principais.md#42-diferenca-meta), [`53 Max Y Visual 01 pg Vendedores`](../medidas-dax/04-auxiliares.md#53-max-y-visual-01-pg-vendedores), [`68 HTML Anel Meta`](../medidas-dax/visuais-svg.md#68-html-anel-meta), [`70 HTML Cartoes Vendedor`](../medidas-dax/visuais-svg.md#70-html-cartoes-vendedor) e, dentro dela, as medidas de variação e de ano anterior.
 
     **Colunas usadas:**
 

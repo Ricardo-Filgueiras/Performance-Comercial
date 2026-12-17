@@ -12,11 +12,22 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). O
 
 ### Adicionado
 
+- [Seis guias novas](guias-do-relatorio/guias-em-construcao.md), ainda sem indicadores (17/12/2026): Equipe, Vendedores da equipe, Explorar, Insights, Meu desempenho e Minha carteira.
+- `71 HTML Mapa Calor`: faturamento por mês e dia da semana, com o valor em cada célula, os totais e o pico destacado.
+- `70 HTML Cartoes Vendedor`: faturamento, margem, resultado e comissão da guia Vendedores, com a variação contra o ano anterior.
+- Rebrand, [fundos de transição](design-system.md#fundos-de-transicao) (17/12/2026): `fundo-transicao-comercial`, `fundo-transicao-vendedores`, `fundo-transicao-analitico` e `fundo-transicao-mapa-calor` (PNG 2560 × 1440, `gerar_fundos.py --transicao`), com o menu das páginas atuais e painéis vazios do tamanho dos visuais que já existem. Substituem nessas páginas os fundos da Equipe, do Meu desempenho e do Explorar, cujos títulos de painel não batiam com os visuais atuais.
+- Rebrand, [fundos do tema claro](design-system.md#fundos-da-linguagem-2026) (08/12/2026): os sete fundos das guias novas (`fundo-capa`, `fundo-equipe`, `fundo-vendedores`, `fundo-explorar`, `fundo-insights`, `fundo-meu-desempenho` e `fundo-minha-carteira`, PNG 2560 × 1440), gerados por `gerar_fundos.py --claro` a partir da `maquete-v2.html`, sobre três bases desenhadas por código (`--bases`). Vendedores, Explorar, Insights e Minha carteira ainda sem painéis. Os prompts para IA ficam como referência, sem uso. Ainda não aplicados ao relatório.
+- `68 HTML Anel Meta`: anel de atingimento da meta da guia Vendedores, em HTML, com as cores do design system.
+- Rebrand, Fase 2: [teste do visual HTML no Power BI Desktop](design-system.md#medidas-html-e-os-tokens) aprovado em 08/12/2026, numa cópia do relatório. Variáveis CSS, animações, realce ao passar o mouse, SVG, dicas, "menos movimento", vidro e sombra suave funcionam. A medida de teste não ficou no modelo.
+- [ADR-016](decisoes-tecnicas.md#adr-016-tema-claro-neutro-como-padrao-com-a-cor-reservada-para-o-que-pede-atencao): tema claro neutro como padrão, com a cor reservada para o que pede atenção.
+- Rebrand, Fase 2: **tema claro neutro** aprovado como padrão, com o escuro mantido para comparar (`tokens.json` com os dois temas, `tema-performance-comercial-escuro.json`). Elevação em três níveis, barras neutras com um destaque e pontos de atenção com fundo na cor do estado na `maquete-v2.html`. Ainda não aplicado ao relatório.
+- Rebrand, Fase 2 ([linguagem visual 2026](design-system.md#linguagem-visual-2026-fase-2), maquete aprovada em 08/12/2026): `design-system/tokens.json` como fonte única dos tokens; `gerar_tokens.py`, que gera `tokens.css` e o tema do Power BI e confere o contraste; `componentes.css` com os componentes HTML e as micro-interações; `maquete-v2.html` com a Capa nova e as guias Equipe e Meu desempenho; `checar_componentes.py`. Ainda não aplicado ao relatório.
 - [ADR-015](decisoes-tecnicas.md#adr-015-produto-organizado-em-duas-perspectivas-supervisor-e-vendedor): produto organizado em duas perspectivas, supervisor e vendedor.
 - [Escopo](escopo.md): seções [Perspectivas de uso](escopo.md#perspectivas-de-uso), [Conceitos](escopo.md#conceitos) (equipe, carteira, região e geografia, conferidos nas planilhas) e [Organização das guias](escopo.md#organizacao-das-guias).
 - [Como usar](como-usar.md): jornada do vendedor nas guias atuais e [jornadas planejadas](como-usar.md#jornadas-planejadas) das duas perspectivas.
 - `36 Margem YoY p.p.`: diferença da margem contra o ano anterior em pontos percentuais. Fica em branco quando não há ano anterior.
 - `43 Meta Comparavel` e `44 Porcentagem Meta Comparavel`: meta só dos meses com vendas (2021 tem vendas só até abril) e só quando a comparação faz sentido. Ficam em branco com filtro de unidade, forma de pagamento, cliente ou cidade, produto ou status, porque a meta existe só por vendedor e mês.
+- `45 Meta Grafico Evolucao` e `56 Rotulo Variacao Mensal` (17/12/2026): apoio ao gráfico de evolução da guia Comercial. A primeira mostra a meta comparável por ano ou mês e fica em branco por dia, porque a meta do mês está lançada no dia 1. A segunda mostra a variação contra o mês anterior só com um ano no filtro.
 - `55 Periodo Analisado`: primeiro e último mês com vendas no filtro, com o aviso de dados fictícios.
 - `67 HTML Cartoes KPI`: HTML da faixa de indicadores da guia Comercial, exibido num visual HTML Content (lite).
 - [Rebrand do dashboard 2026](rebrand-2026.md): página com as fases, as decisões tomadas e em aberto e o registro de cada passo.
@@ -27,16 +38,37 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). O
 
 ### Alterado
 
+- Tema do relatório (17/12/2026): o `tema-performance-comercial.json`, claro, substituiu o "Innovate", que pintava de escuro os itens das segmentações e deixava os títulos brancos. Vale para todas as guias.
+- Vendedores, Analítico e Mapa Calor (17/12/2026): mesmas cores e títulos da Comercial, com nomes de medida sem o número. Em Vendedores, os quatro cartões viraram a medida `70 HTML Cartoes Vendedor`. No Analítico, todas as linhas da matriz ficaram legíveis. No Mapa Calor, a matriz, as barras de mês e de dia e a legenda viraram a medida `71 HTML Mapa Calor`, e os títulos dos gráficos de linha foram corrigidos. Cores do tema claro em `60 SVG Cartao Faturamento v1`, `61 SVG Cartao Margem v1`, `62 SVG Cartao Resultado v1`, `63 SVG Cartao Comissao v1` e `68 HTML Anel Meta`.
+- Dicas de ferramenta (17/12/2026): fundos claros (`gerar_fundos.py --dicas`) e cores do tema claro. A dica da evolução mostra os quatro valores sem rolagem.
+- Capa (17/12/2026): os oito botões de página têm destino.
+- Guias de análise, menu lateral (17/12/2026): Comercial, Vendedores, Analítico e Mapa Calor têm cinco botões sem borda sobre o menu do fundo. O botão que levava à Comercial estava sobre o item Capa.
+- Guias de análise, filtros do topo (17/12/2026): Mês, Ano e Unidade em menus suspensos no cabeçalho, sincronizados com os filtros de mesmo nome do painel oculto.
+- Guia Comercial, barras por produto (17/12/2026): título "Faturamento por produto" em texto escuro, porque o anterior ficava branco sobre branco, valores em milhões sem casa decimal e margem à direita. Dados, drill e filtro por clique não mudaram.
+- Guia Comercial, gráfico de evolução (17/12/2026): faturamento por mês, em ordem de ano e mês, com a meta comparável em linha tracejada, título, legenda e as cores do tema claro. O limite do eixo passou a ser automático, e a `50 Eixo Y max Grafico Comercial` ficou sem uso. Com mais de um ano no filtro, o gráfico tem barra de rolagem.
+- Guia Comercial, faixa de indicadores (17/12/2026): `67 HTML Cartoes KPI` com as cores do tema claro do design system, legíveis sobre fundo claro: valores em `#111827`, textos de apoio em `#4B5563` e `#5F6B7A`, e estados em `#1A7F37`, `#8A5C00` e `#CF222E`. A faixa ganhou o título "Indicadores principais", no estilo dos outros visuais da guia, e perdeu a folga interna no topo para caber sem barra de rolagem. Os cálculos, os textos e os limites da meta não mudaram.
+- Guia Comercial, tabela de cidades (17/12/2026): `64 SVG Tabela HTML Content Lite v1` com as cores do tema claro, legíveis sobre o painel branco: textos em `#111827`, variação da margem em `#1A7F37` ou `#CF222E` e divisória escura suave. A tabela passou a ficar centralizada no painel. O painel ganhou o título "Faturamento e margem por cidade". O conteúdo e a troca de lado dos textos ao passar o mouse não mudaram.
+- Guia Comercial, rosca por gerente (17/12/2026): a rosca nativa foi trocada por uma em HTML, com a medida `69 HTML - Visual 03 - Comerical - Medida`. Mostra o total no centro e, na legenda, o percentual e o valor de cada gerente. É só leitura: clicar numa fatia não filtra mais a guia. O título passou a "Faturamento por gerente", em texto escuro.
+- Guia Comercial, gráfico de faturamento por categoria (17/12/2026): cores do tema claro gravadas no visual. Barras numa cor só, azul `#3987E5`, no lugar das cores fixas por categoria, e rótulos e nomes do eixo em `#4B5563`, legíveis sobre o painel branco. O título do eixo saiu. Os valores passaram a aparecer em milhões com uma casa decimal (`R$ 21,3 mi`), e os rótulos e o eixo em Segoe UI 11.
+- Guia Vendedores: o velocímetro da meta, feito com o visual personalizado PureViz Infographic, foi trocado por um anel em HTML com a medida `68 HTML Anel Meta`, na mesma posição.
+- `tema-performance-comercial.json` passou a ser gerado de `tokens.json` e ganhou estilos de botões (transparentes, com realce ao passar o mouse), painel de filtros, tabelas, matrizes, linhas, área e rosca. `gerar_fundos.py` passou a ler as cores de `tokens.json`; o fundo da guia Comercial gerado continua idêntico.
 - [Escopo](escopo.md): o objetivo passa a citar a reconstrução de 2026; a tabela de quatro perfis não validados (diretoria, gerência, equipe comercial e controladoria) foi trocada pelas duas perspectivas; o mapa por cidade do cliente saiu do *Fora do escopo* e entrou no planejado.
 - [Como usar](como-usar.md): as jornadas atuais foram agrupadas pela perspectiva Supervisor.
 - [Rebrand do dashboard 2026](rebrand-2026.md): fases revistas (nova Fase 2, linguagem visual 2026; guias construídas por perspectiva nas Fases 4 e 5). O menu de seis itens decidido em 06/11/2026 foi substituído pelo menu por perspectiva. Fundo da guia Comercial aprovado.
 - Guia Comercial: o cartão nativo de faturamento, resultado e margem foi trocado por um visual HTML Content (lite) com a medida `67 HTML Cartoes KPI`, em 660 × 122 px. O cartão reservava uma área pequena e fixa para a imagem SVG, e o texto ficava com cerca de 6 px. As referências ao cartão antigo saíram de 4 marcadores, que guardavam só o estado de filtro dele.
-- `60 SVG Cartao Faturamento v1`, `61 SVG Cartao Margem v1` e `62 SVG Cartao Resultado v1` foram redesenhadas (duas linhas, cores em `rgb()`, margem em p.p., meta comparável, pedido de escolha de ano) e ficaram **sem uso** com a troca do cartão. Continuam no modelo.
+- `60 SVG Cartao Faturamento v1`, `61 SVG Cartao Margem v1` e `62 SVG Cartao Resultado v1` foram redesenhadas (duas linhas, cores em `rgb()`, margem em p.p., meta comparável, pedido de escolha de ano) e saíram da guia Comercial com a troca do cartão. Continuam em uso na guia Vendedores.
 
 ### Corrigido
 
+- Documentação (17/12/2026): as páginas das guias, as contagens (14 guias, 129 visuais e 61 medidas) e a lista de [medidas sem uso](arquivo/index.md#medidas-sem-uso-em-visuais) foram conferidas com os arquivos do relatório. As medidas `60`, `61` e `62` constavam como sem uso, mas a guia Vendedores as usa.
 - Documentação: as vendas vão de 01/01/2018 a **30/04/2021**, e não até 31/12/2021. Corrigido no aviso de dados fictícios do portal, em [Como usar](como-usar.md) e em [Sobre esta documentação](readme.md).
 - Documentação: o aviso de "documentação em migração" da página inicial do portal estava desatualizado e foi trocado pelo aviso de dados fictícios.
+
+### Removido
+
+- Guias "Comercial antes", "Analítico antes", "Mapa Calor antes" e "Vendedores antes" (17/12/2026), que guardavam a versão anterior das guias de análise. O relatório passou de 12 para 8 guias. A página *Guias anteriores* saiu da documentação, e a [ADR-009](decisoes-tecnicas.md#adr-009-manter-as-guias-antes-como-historico) foi encerrada. Nenhuma medida foi removida; a `52 Rank Cidade` e a `66 Meta Cor` não aparecem mais em nenhum visual.
+- Todos os marcadores do relatório, o navegador de páginas da Capa e os botões de menu de Vendedores, Analítico e Mapa Calor (17/12/2026). A navegação será refeita na Fase 3 do rebrand (ver [Navegação em transição](guias-do-relatorio/index.md#navegacao-em-transicao)).
+- Visual personalizado Image by CloudScope: estava empacotado no relatório, mas nenhum visual o usava.
 
 ## [2.1.0] - 2026-11-06
 
@@ -49,7 +81,7 @@ Tag `performance-comercial/v2.1.0`. Reúne a migração para o portal (21/10/202
 
 ### Adicionado
 
-- Documentação do projeto no padrão da skill `documentacao-bi` 0.1.0, em `docs/projetos/performance-comercial/`: [escopo](escopo.md), [regras de negócio](regras-de-negocio.md), [guias do relatório](guias-do-relatorio/index.md) (8 páginas), [modelo de dados](modelo-de-dados.md), [medidas DAX](medidas-dax/index.md) (50 medidas, com "depende de" e "é usada por"), [fontes de dados](fontes-de-dados.md), [decisões técnicas](decisoes-tecnicas.md) (13 decisões), [guia do desenvolvedor](guia-do-desenvolvedor.md) e [guias anteriores](arquivo/guias-anteriores.md).
+- Documentação do projeto no padrão da skill `documentacao-bi` 0.1.0, em `docs/projetos/performance-comercial/`: [escopo](escopo.md), [regras de negócio](regras-de-negocio.md), [guias do relatório](guias-do-relatorio/index.md) (8 páginas), [modelo de dados](modelo-de-dados.md), [medidas DAX](medidas-dax/index.md) (50 medidas, com "depende de" e "é usada por"), [fontes de dados](fontes-de-dados.md), [decisões técnicas](decisoes-tecnicas.md) (13 decisões), [guia do desenvolvedor](guia-do-desenvolvedor.md) e guias anteriores.
 - Portal de documentação com menu por pasta, metodologia ([DataOps](../../metodologia/dataops.md) e [versionamento com Git](../../metodologia/versionamento-git.md)) e aviso de pendência. Kit e skill em `.agents/` (`6cf9c4c`).
 - Guia de como atualizar o valor dos três parâmetros de caminho depois de clonar o repositório (em [Fontes de dados](fontes-de-dados.md#como-atualizar-o-valor-dos-parametros)).
 - Arquivo `LICENSE` (MIT), citado pelo `README.md` mas que não existia (`148ba4d`).

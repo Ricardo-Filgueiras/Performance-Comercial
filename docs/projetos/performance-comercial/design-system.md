@@ -12,11 +12,22 @@ Os arquivos ficam em `src/projeto/performance-comercial/design-system/`:
 
 | Arquivo | Para que serve |
 |---|---|
-| `tema-performance-comercial.json` | Tema do Power BI: cores dos gráficos, textos, fundo da página, eixos, dicas e segmentações |
+| `tokens.json` | **Fonte única** das cores, fontes, tamanhos, espaços, cantos e durações. Mude um valor aqui e rode `gerar_tokens.py` |
+| `gerar_tokens.py` | Gera `tokens.css` e o tema do Power BI a partir de `tokens.json`, confere o contraste dos pares de texto e, com `--esquema`, valida o tema contra o esquema oficial da Microsoft |
+| `tokens.css` | Variáveis CSS geradas (não editar à mão), usadas pela maquete e, depois, pelas medidas HTML |
+| `tema-performance-comercial-escuro.json` | Tema do Power BI no tema escuro da Fase 0, gerado, para comparar |
+| `tema-performance-comercial.json` | Tema do Power BI (tema claro, o padrão), gerado (não editar à mão): cores, textos, fundo da página, painel de filtros, botões, segmentações, tabelas, matrizes e gráficos |
+| `componentes.css` | CSS dos componentes HTML da linguagem 2026 (indicador, barra de meta, ranking, minigráfico, insight, chip, estado vazio) com as micro-interações. Só usa variáveis de `tokens.css` |
+| `maquete-v2.html` | Maquete da linguagem 2026: Capa, guia Equipe (supervisor), guia Meu desempenho (vendedor) e catálogo de componentes e estados. Abra no navegador |
+| `checar_componentes.py` | Confere as regras dos componentes: nenhuma cor escrita à mão, nenhuma animação longa ou infinita e respeito à opção "menos movimento" |
 | `grade-1280x720.svg` | Grade da página com o menu, o cabeçalho e os painéis. Importe no Figma como base do fundo |
-| `maquete-comercial.html` | Maquete da guia Comercial montada com os componentes. Abra no navegador |
-| `gerar_fundos.py` | Gera os fundos das guias em SVG e, com `--png`, em PNG 2560 × 1440 (pelo Microsoft Edge). Para uma guia nova, acrescente uma entrada em `GUIAS` |
-| `fundos/fundo-<guia>.svg` e `.png` | Fundos prontos. O PNG é o que entra no Power BI |
+| `maquete-comercial.html` | Maquete da Fase 0 (guia Comercial), substituída pela `maquete-v2.html` |
+| `gerar_fundos.py` | Lê as cores de `tokens.json` e gera os fundos das guias em SVG e, com `--png`, em PNG 2560 × 1440 (pelo Microsoft Edge). Para uma guia nova, acrescente uma entrada em `GUIAS` |
+| `fundos/fundo-<guia>.png` | Fundos prontos, um por guia (o da Comercial, do tema escuro, também em `.svg`). O PNG é o que entra no Power BI |
+| `fundos/fundo-transicao-<pagina>.png` | Fundos de transição das páginas atuais, gerados por `gerar_fundos.py --transicao`. Ver [Fundos de transição](#fundos-de-transicao) |
+| `fundos/fundo-*-base.svg` e `.png` | Bases do tema claro (cinza e brilhos), geradas por `gerar_fundos.py --bases --png`. Ver [Fundos da linguagem 2026](#fundos-da-linguagem-2026) |
+| `prompt-fundo-capa.md` e `prompt-fundo-guias.md` | Prompts para gerar as bases com IA. Não usados: ficam como referência |
+| `fundos/*-guia-ia.png` e `.svg` | Imagens-guia de composição para anexar ao gerador de imagem junto com o prompt |
 
 ## Princípios
 
@@ -121,7 +132,7 @@ O fundo desenhado no Figma traz o menu, os painéis e os ícones dos cabeçalhos
 | Barra de meta | Parte do indicador em HTML: trilho `painel-hover` e preenchimento na cor do estado | Só existe para o faturamento: não há meta de resultado nos dados |
 | Ranking de cidades | Medida HTML com barra e participação no total, como a `64` | Só leitura; a troca entre Faturamento e Margem continua nos marcadores |
 | Evolução no tempo | Gráfico nativo de linhas, com a meta comparável tracejada | Dicas, drill e filtro por clique |
-| Composição (categoria, gerente) | Barras ou rosca nativas | Clicar numa fatia filtra a guia |
+| Composição (categoria, gerente) | Barras nativas para categoria; rosca em HTML para gerente na guia Comercial (medida `69`, desde 17/12/2026) | A barra nativa filtra a guia ao clicar; a rosca em HTML é só leitura, com total e legenda no mesmo visual |
 | Insight | Medida HTML com textos calculados por DAX | Texto fixo fica falso quando o filtro muda |
 | Cabeçalho de painel | Desenhado no fundo (ícone e título) | Não precisa de dado |
 
@@ -190,6 +201,9 @@ Os visuais entram com 16 px de folga das bordas do painel, e o conteúdo começa
 
 ### Gerar com IA
 
+!!! note "Tema escuro da Fase 1"
+    Os prompts desta seção são do fundo escuro da guia Comercial. Os fundos do tema claro seguem [Fundos da linguagem 2026](#fundos-da-linguagem-2026).
+
 Geradores de imagem não acertam posições em pixel nem escrevem texto pequeno com nitidez. Por isso o caminho recomendado é **editar a grade**: exporte `grade-1280x720.svg` como PNG (no Figma ou abrindo no navegador) e anexe ao gerador junto com o prompt A. Se o resultado sair com textos tortos, use o prompt B, que gera só as superfícies, e escreva títulos, nomes do menu e ícones no Figma.
 
 Em qualquer caso, confira o resultado sobre a grade no Figma (camada da grade a 50% por cima) antes de exportar.
@@ -239,15 +253,108 @@ Em **Formatar página › Plano de fundo da tela**: imagem `fundo-<guia>.png`, a
 
 O texto da imagem não é lido por leitores de tela. Por isso cada visual leva, no texto alternativo, o mesmo título que aparece no fundo, e cada botão do menu leva o nome da guia.
 
+## Linguagem visual 2026 (Fase 2)
+
+!!! info "Situação"
+    **Aprovada** pelo desenvolvedor em 08/12/2026 na `maquete-v2.html`, com o tema claro ([ADR-016](decisoes-tecnicas.md#adr-016-tema-claro-neutro-como-padrao-com-a-cor-reservada-para-o-que-pede-atencao)). Ainda não aplicada ao relatório; os componentes já passaram no teste do Power BI Desktop (veja [Medidas HTML e os tokens](#medidas-html-e-os-tokens)).
+
+A Fase 2 do [rebrand](rebrand-2026.md) moderniza os componentes do projeto de 2024:
+
+- **Tema claro neutro como padrão** (aprovado em 08/12/2026, [ADR-016](decisoes-tecnicas.md#adr-016-tema-claro-neutro-como-padrao-com-a-cor-reservada-para-o-que-pede-atencao)). Fundo cinza-claro `#F3F4F6`, painéis brancos e texto quase preto `#111827`. Com o fundo neutro, a cor chama a atenção sozinha: ela fica reservada para os dados em destaque, os estados (melhorou, piorou, atenção) e a perspectiva. Nos gráficos de uma série só, as barras ficam cinza (`dado-neutro`) e só o maior valor ou o item escolhido recebe cor. As cores de estado ficaram mais escuras para manter o contraste sobre o branco (verde `#1A7F37`, vermelho `#CF222E`, âmbar `#8A5C00`), e as cores 7 e 8 da paleta foram trocadas. O tema escuro das tabelas acima continua em `tokens.json` como alternativa, e a maquete tem um botão para comparar.
+- **Elevação em três níveis** (`sombra-1` nos painéis, `sombra-2`, `sombra-3` nas dicas), no lugar do realce de 1 px do tema escuro.
+- **Pontos de atenção com fundo na cor do estado** (verde, âmbar ou vermelho bem claros), para a frase importante não se perder.
+
+- **Fonte única de tokens.** `tokens.json` gera o CSS, o tema do Power BI e as cores dos fundos. Uma cor muda num lugar só.
+- **Cor de destaque por perspectiva**, só no menu, no chip do cabeçalho e na linha sob o cabeçalho: azul `#3987E5` para o supervisor, verde-água `#199E70` para o vendedor. Os gráficos seguem a paleta.
+- **Cabeçalho** com trilha ("Supervisor › Equipe"), título e um chip com o gerente ou vendedor escolhido e o período. Os seletores continuam nativos.
+- **Fundo com profundidade discreta:** dois brilhos radiais suaves na cor da perspectiva fora dos painéis e um realce de 1 px no topo de cada painel.
+- **Capa como porta de entrada:** dois cartões de perspectiva (botões nativos transparentes por cima do desenho), uma faixa com os números do painel calculados por DAX e um rodapé com os links e o aviso de que a perspectiva é escolhida, não autenticada.
+
+### Fundos da linguagem 2026
+
+!!! info "Situação"
+    Lista de fundos aprovada pelo desenvolvedor em 08/12/2026, e os sete fundos **gerados** no mesmo dia. As bases foram desenhadas por código, e não pela IA: as imagens geradas com os prompts ficaram abaixo das imagens-guia, então as imagens-guia, sem as marcações, viraram as bases. Ainda não aplicados ao relatório.
+
+São **sete fundos finais**, um por guia, todos em 2560 × 1440 na pasta `fundos/`:
+
+| Fundo | Perspectiva | O que tem |
+|---|---|---|
+| `fundo-capa.png` | — | Marca, título, subtítulo, selos, os dois cartões de vidro com o texto de cada perspectiva, a base branca da faixa de números e o rodapé com os assentos dos três links |
+| `fundo-equipe.png` | Supervisor | Menu, cabeçalho e os seis painéis da maquete, com título e ícone |
+| `fundo-meu-desempenho.png` | Vendedor | Menu, cabeçalho e os cinco painéis da maquete, com título e ícone |
+| `fundo-vendedores.png`, `fundo-explorar.png`, `fundo-insights.png` | Supervisor | Só menu e cabeçalho: os painéis entram quando a spec de cada guia definir o layout |
+| `fundo-minha-carteira.png` | Vendedor | Só menu e cabeçalho, pelo mesmo motivo |
+
+**Como são feitos:** `python gerar_fundos.py --claro` abre a `maquete-v2.html` aprovada no Microsoft Edge, monta cada guia, esconde o que muda com o filtro (números, gráficos, legendas, o chip do cabeçalho, os valores dos seletores e o ano nos títulos de painel) e fotografa a página com a base por trás. Assim o fundo fica igual à maquete, e uma mudança na maquete ou em `tokens.json` chega aos fundos rodando o comando de novo. O vidro da Capa e do menu desfoca a base de verdade.
+
+| Base | Brilhos | Usada em |
+|---|---|---|
+| `fundo-capa-base.png` | Azul atrás do cartão do supervisor, verde-água atrás do cartão do vendedor, e dois fracos nos cantos | Capa |
+| `fundo-supervisor-base.png` | Azul `#3987E5` atrás do menu e nos cantos | Quatro guias do supervisor |
+| `fundo-vendedor-base.png` | Verde-água `#199E70` atrás do menu e nos cantos | Duas guias do vendedor |
+
+As bases saem de `python gerar_fundos.py --bases --png`; as cores vêm de `tokens.json`. Rode as bases antes dos fundos finais. Os prompts para tentar a IA (`prompt-fundo-capa.md` e `prompt-fundo-guias.md`) e as imagens-guia `*-guia-ia.png` ficam como referência.
+
+**Fica no fundo** o que não muda com o filtro: menu com ícones, nomes e item ativo na cor da perspectiva, trilha, título da guia, linha do cabeçalho, painéis brancos com título e ícone, assentos com sombra suave dos seletores e dos links, e, na Capa, todos os textos dos cartões. **Fica nos visuais**, por cima: números, gráficos, legendas, o chip com gerente ou vendedor e período, os seletores e os botões nativos transparentes (menu, cartões da Capa e links).
+
+**Como entra no relatório:** o PNG da guia entra em **Formatar página › Plano de fundo da tela**, como em [Como entra no Power BI](#como-entra-no-power-bi-fase-2). As bases não entram direto no Power BI. O tema escuro antigo da guia Comercial (`fundo-comercial.png`) continua sendo gerado por `python gerar_fundos.py --png` até a guia ser substituída pela Equipe.
+
+#### Fundos de transição
+
+Os fundos da Equipe e do Meu desempenho trazem desenhados o menu e os títulos de painel das guias novas. Esses títulos não batem com os visuais que as páginas atuais mostram, e o conteúdo das guias novas ainda depende das specs do supervisor e do vendedor. Por isso, desde 17/12/2026, as páginas atuais usam **fundos de transição**, gerados por `python gerar_fundos.py --transicao`:
+
+- O menu tem as páginas que existem hoje: Capa, Comercial, Vendedores, Analítico e Mapa calor.
+- O cabeçalho traz a trilha, o título da página e três assentos vazios: Ano (x 792, largura 160), Mês (x 960, largura 160) e Filtros (x 1128, largura 136), todos em y 24 com altura 40.
+- Os painéis ficam vazios, sem título nem ícone, cada um do tamanho de um visual que já existe. O título fica no próprio visual.
+
+| Página | Fundo | Base | Painéis (x, y, largura × altura) |
+|---|---|---|---|
+| Comercial | `fundo-transicao-comercial.png` | supervisor | Indicadores 128, 88, 752 × 148 · Evolução 128, 252, 752 × 212 · Gerente 128, 480, 368 × 224 · Produtos 512, 480, 368 × 224 · Ranking por cidade 896, 88, 368 × 616 |
+| Vendedores | `fundo-transicao-vendedores.png` | vendedor | Foto 128, 88, 176 × 196 · Indicadores 320, 88, 400 × 196 · Meta 736, 88, 248 × 196 · Anel 1000, 88, 264 × 196 · quatro gráficos 560 × 194 em x 128 e 704, y 300 e 510 |
+| Analítico | `fundo-transicao-analitico.png` | supervisor | Matriz 128, 88, 1136 × 616 |
+| Mapa Calor | `fundo-transicao-mapa-calor.png` | supervisor | Mapa de calor 128, 88, 560 × 616 · comparações 704, 88 e 704, 404, 560 × 300 |
+
+Os botões do menu ficam em x 12, largura 88, altura 64, nos y 96 (Capa), 168, 240, 312 e 384. Quando as guias novas forem especificadas, os fundos de transição saem e entram os fundos finais da tabela acima.
+
+### Componentes HTML
+
+| Componente | O que mostra |
+|---|---|
+| Indicador | Rótulo, valor, comparação com seta e cor, detalhe e minigráfico opcional dos últimos 12 meses |
+| Barra de meta | Trilho, preenchimento na cor do estado (≥ 100% verde, ≥ 90% amarelo, abaixo vermelho) e marca da meta |
+| Ranking | Até 10 linhas com posição, nome cortado com reticências, valor, barra e linha de detalhe; o resto vira "+N outros". Destaca a linha do próprio vendedor |
+| Minigráfico | SVG dentro do HTML, últimos 12 meses, último ponto destacado |
+| Insight | Ícone na cor do estado e frase calculada por DAX |
+| Chip | Pílula com o contexto (gerente ou vendedor e período) e dica opcional |
+| Estado vazio | "Escolha um gerente", "Sem vendas no período", nunca um número vazio |
+
+### Micro-interações
+
+Todas em CSS, porque o visual HTML Content não executa JavaScript. Só animam posição, escala e opacidade, duram no máximo 400 ms (a entrada em cascata do ranking, até 700 ms no total), não se repetem e são desligadas quando o Windows pede menos movimento.
+
+| Onde | O que acontece |
+|---|---|
+| Barras de meta e ranking | Crescem da esquerda até o valor ao aparecer |
+| Valores dos indicadores | Surgem com uma leve subida |
+| Linha do ranking | Ao passar o mouse, ganha fundo e mostra um detalhe (a margem), que também está na dica |
+| Minigráfico | Ao passar o mouse, o último ponto cresce e mostra o valor |
+| Chips e rótulos com ⓘ | Dica explicando a regra |
+| Ranking | Linhas entram em cascata, 30 ms uma depois da outra |
+| Botões nativos | Ao passar o mouse, preenchimento branco a 6% (vem do tema) |
+
+Nenhuma informação existe só no passar do mouse: o mesmo texto vai na dica nativa ou fica visível.
+
 ## Tema do Power BI
 
-O arquivo `tema-performance-comercial.json` leva os tokens para os visuais nativos: cores das séries, cores de estado (`good`, `neutral` e `bad`), a escala sequencial, os textos, o fundo da página, visuais sem fundo e sem borda, eixos, legendas, dicas e segmentações.
+O arquivo `tema-performance-comercial.json` é gerado por `gerar_tokens.py` e leva os tokens para os visuais nativos: cores das séries, cores de estado (`good`, `neutral` e `bad`), a escala sequencial, os textos, o fundo da página, o painel de filtros, visuais sem fundo e sem borda, eixos, legendas, dicas, segmentações, tabelas, matrizes, linhas e rosca. Os botões vêm transparentes, sem texto e sem ícone, com o realce de passar o mouse, porque o menu e os cartões da Capa ficam desenhados no fundo. Em 08/12/2026 o tema passou na validação contra o esquema oficial de temas da Microsoft (versão 2.160). O tema é um só para o relatório; por isso a cor de destaque de cada perspectiva fica nos fundos e nas medidas HTML.
 
-Para aplicar no Power BI Desktop: **Exibir › Temas › Procurar temas** e escolher o arquivo. O tema substitui o "Innovate" atual, cuja primeira cor de série (`#0F1359`) quase some sobre o fundo azul. Aplicar o tema muda a aparência de todas as guias, por isso fica para a Fase 2.
+Para aplicar no Power BI Desktop: **Exibir › Temas › Procurar temas** e escolher o arquivo. O tema foi aplicado ao relatório em 17/12/2026, no lugar do "Innovate", e vale para todas as guias.
 
 ## Medidas HTML e os tokens
 
-As medidas HTML repetem os valores dos tokens dentro do texto (`#3FB950`, `13px` e assim por diante). Ao mudar um token, procure o valor nas medidas da pasta `.Visuais SVG`. Numa etapa seguinte, uma medida com um bloco `<style>` comum pode concentrar esses valores em classes CSS, para que cada medida HTML só use os nomes das classes.
+As medidas HTML atuais repetem os valores dos tokens dentro do texto (`#3FB950`, `13px` e assim por diante): o `checar_componentes.py` encontra 20 cores escritas à mão no arquivo de medidas (13 nas medidas antigas e 7 na `68 HTML Anel Meta`, que copia os tokens do tema escuro até existir um bloco de CSS comum). Na Fase 2, `tokens.css` e `componentes.css` passam a ser a fonte de um bloco `<style>` comum, e cada medida HTML só usa os nomes das classes. A forma de levar esse CSS para o modelo (função DAX do usuário ou uma medida comum) depende de um segundo teste, com as funções DAX do usuário.
+
+Em 08/12/2026 o visual HTML Content (lite) passou no teste do Power BI Desktop, feito numa cópia do relatório: aceitou as variáveis CSS, as animações de entrada, o realce ao passar o mouse, o SVG, as dicas, a opção "menos movimento", o vidro e a sombra suave. O vidro só desfoca o que está dentro do mesmo visual; para desfocar o fundo da página, o vidro continua desenhado na imagem de fundo.
 
 ## Decisões em aberto
 

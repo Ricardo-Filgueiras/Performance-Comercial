@@ -2,8 +2,24 @@
 # 03. Formatações
 
 <!-- gerado:inicio resumo -->
-Medidas da pasta de exibição `03. Formatações`: **2**. Veja o [catálogo](index.md) para as outras pastas.
+Medidas da pasta de exibição `03. Formatações`: **4**. Veja o [catálogo](index.md) para as outras pastas.
 <!-- gerado:fim resumo -->
+
+## 45 Meta Grafico Evolucao
+
+Meta comparável para o gráfico de evolução da guia Comercial. Só aparece por ano ou por mês: no nível de dia fica em branco, porque a meta mensal está lançada no primeiro dia do mês.
+
+<!-- gerado:inicio medida:45 Meta Grafico Evolucao -->
+- **Tabela:** `_Medidas`
+- **Formato:** `"R$"\ #,0;-"R$"\ #,0;"R$"\ #,0`
+- **Usada nas guias:** [Comercial ](../guias-do-relatorio/comercial.md)
+- **Depende de:** [`43 Meta Comparavel`](01-principais.md#43-meta-comparavel)
+- **É usada por:** nenhuma medida
+
+```dax
+IF( NOT ISINSCOPE( dCalendario[Dia] ), [43 Meta Comparavel] )
+```
+<!-- gerado:fim medida:45 Meta Grafico Evolucao -->
 
 ## 50 Eixo Y max Grafico Comercial
 
@@ -12,7 +28,7 @@ Maior faturamento mensal no contexto selecionado, multiplicado por 1,5. Pelo nom
 <!-- gerado:inicio medida:50 Eixo Y max Grafico Comercial -->
 - **Tabela:** `_Medidas`
 - **Formato:** padrão
-- **Usada nas guias:** [Comercial ](../guias-do-relatorio/comercial.md), *Comercial antes*
+- **Usada nas guias:** nenhum visual
 - **Depende de:** [`01 Faturamento`](01-principais.md#01-faturamento)
 - **É usada por:** nenhuma medida
 
@@ -51,3 +67,24 @@ RETURN
             )
 ```
 <!-- gerado:fim medida:51 Faturamento formatação de texto -->
+
+## 56 Rotulo Variacao Mensal
+
+Variação do faturamento contra o mês anterior, para o rótulo do gráfico de evolução da guia Comercial. Só aparece por mês e com um único ano no filtro, para os rótulos não se sobreporem.
+
+<!-- gerado:inicio medida:56 Rotulo Variacao Mensal -->
+- **Tabela:** `_Medidas`
+- **Formato:** `0.0%;-0.0%;0.0%`
+- **Usada nas guias:** [Comercial ](../guias-do-relatorio/comercial.md)
+- **Depende de:** [`24 Faturamento MoM %`](02-temporais.md#24-faturamento-mom)
+- **É usada por:** nenhuma medida
+
+```dax
+VAR _anos = CALCULATE( DISTINCTCOUNT( dCalendario[Ano] ), ALLSELECTED( dCalendario ) )
+RETURN
+    IF(
+        _anos = 1 && ISINSCOPE( dCalendario[Mes Abreviado] ) && NOT ISINSCOPE( dCalendario[Dia] ),
+        [24 Faturamento MoM %]
+    )
+```
+<!-- gerado:fim medida:56 Rotulo Variacao Mensal -->

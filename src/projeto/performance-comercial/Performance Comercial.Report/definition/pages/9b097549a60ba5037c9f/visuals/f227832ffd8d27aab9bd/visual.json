@@ -430,9 +430,8 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "ThemeDataColor": {
-                      "ColorId": 5,
-                      "Percent": -0.5
+                    "Literal": {
+                      "Value": "'#1A7F37'"
                     }
                   }
                 }
@@ -470,9 +469,30 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "ThemeDataColor": {
-                      "ColorId": 5,
-                      "Percent": -0.5
+                    "Literal": {
+                      "Value": "'#1A7F37'"
+                    }
+                  }
+                }
+              }
+            },
+            "labelColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1A7F37'"
+                    }
+                  }
+                }
+              }
+            },
+            "labelBackgroundColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
                     }
                   }
                 }
@@ -551,7 +571,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#62071E'"
+                      "Value": "'#CF222E'"
                     }
                   }
                 }
@@ -562,7 +582,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#62071E'"
+                      "Value": "'#CF222E'"
                     }
                   }
                 }
@@ -587,7 +607,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#62071E'"
+                      "Value": "'#FFFFFF'"
                     }
                   }
                 }
@@ -598,7 +618,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#62071E'"
+                      "Value": "'#CF222E'"
                     }
                   }
                 }
@@ -646,7 +666,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#62071E'"
+                      "Value": "'#3987E5'"
                     }
                   }
                 }
@@ -663,9 +683,8 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "ThemeDataColor": {
-                      "ColorId": 1,
-                      "Percent": 0.2
+                    "Literal": {
+                      "Value": "'#C9D0DA'"
                     }
                   }
                 }
@@ -710,9 +729,8 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "ThemeDataColor": {
-                      "ColorId": 5,
-                      "Percent": -0.25
+                    "Literal": {
+                      "Value": "'#3987E5'"
                     }
                   }
                 }
@@ -791,22 +809,10 @@
       "background": [
         {
           "properties": {
-            "transparency": {
+            "show": {
               "expr": {
                 "Literal": {
-                  "Value": "84D"
-                }
-              }
-            },
-            "color": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "ThemeDataColor": {
-                      "ColorId": 2,
-                      "Percent": 0
-                    }
-                  }
+                  "Value": "false"
                 }
               }
             }

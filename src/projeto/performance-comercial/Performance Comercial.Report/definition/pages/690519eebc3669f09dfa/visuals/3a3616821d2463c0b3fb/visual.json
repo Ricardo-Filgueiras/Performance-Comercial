@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.3.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "3a3616821d2463c0b3fb",
   "position": {
-    "x": 733,
-    "y": 92,
+    "x": 732.56857855361591,
+    "y": 91.571072319201988,
     "z": 5000,
-    "height": 187,
-    "width": 221,
+    "height": 187.63092269326683,
+    "width": 245.08728179551122,
     "tabOrder": 6000
   },
   "visual": {
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "_Medidas.40 Meta",
-              "nativeQueryRef": "40 Meta"
+              "nativeQueryRef": "Meta",
+              "displayName": "Meta"
             },
             {
               "field": {
@@ -41,7 +42,8 @@
                 }
               },
               "queryRef": "_Medidas.Diferenca",
-              "nativeQueryRef": "42 Diferença Meta"
+              "nativeQueryRef": "Diferença para a meta",
+              "displayName": "Diferença para a meta"
             }
           ]
         }
@@ -166,7 +168,7 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "1000D"
+                  "Value": "1000000D"
                 }
               }
             },
@@ -211,7 +213,7 @@
                           "min": {
                             "color": {
                               "Literal": {
-                                "Value": "'#D21F3D'"
+                                "Value": "'#CF222E'"
                               }
                             },
                             "value": {
@@ -223,7 +225,7 @@
                           "max": {
                             "color": {
                               "Literal": {
-                                "Value": "'#0880DD'"
+                                "Value": "'#3987E5'"
                               }
                             },
                             "value": {
@@ -266,6 +268,24 @@
               "expr": {
                 "Literal": {
                   "Value": "'belowValue'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#4B5563'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
                 }
               }
             }

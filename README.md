@@ -68,7 +68,7 @@ Ela foi escrita a partir dos arquivos do modelo e do relatório, conferida com u
 |---|---|
 | O que o painel resolve e para quem | [Escopo](https://ricardo-filgueiras.github.io/Performance-Comercial/projetos/performance-comercial/escopo/) |
 | Cada guia do relatório | [Guias do relatório](https://ricardo-filgueiras.github.io/Performance-Comercial/projetos/performance-comercial/guias-do-relatorio/) |
-| O código e as dependências das 50 medidas | [Medidas DAX](https://ricardo-filgueiras.github.io/Performance-Comercial/projetos/performance-comercial/medidas-dax/) |
+| O código e as dependências das 61 medidas | [Medidas DAX](https://ricardo-filgueiras.github.io/Performance-Comercial/projetos/performance-comercial/medidas-dax/) |
 | Por que o projeto é como é | [Decisões técnicas](https://ricardo-filgueiras.github.io/Performance-Comercial/projetos/performance-comercial/decisoes-tecnicas/) |
 | Como trabalhar no projeto e na documentação | [Guia do desenvolvedor](https://ricardo-filgueiras.github.io/Performance-Comercial/projetos/performance-comercial/guia-do-desenvolvedor/) |
 | A visão geral da documentação | [Sobre esta documentação](https://ricardo-filgueiras.github.io/Performance-Comercial/projetos/performance-comercial/readme/) |

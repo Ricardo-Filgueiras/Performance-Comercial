@@ -11,8 +11,8 @@ Ao responder uma pendência: atualize a página de origem, tire o aviso e mova a
 | # | Pendência | Página | Afeta números? | Dono | Prioridade |
 |---:|---|---|---|---|---|
 | 13 | `41 Porcentagem Meta` compara 2021 (vendas só até abril) com a meta do ano inteiro e mostra 32% em vez de 83%. Ela é usada na guia Vendedores e nas dicas. Decidir se passa a usar a meta comparável (`43`), o que muda números dessas guias. A decisão fica para a perspectiva Vendedor (Fase 5 do [rebrand](rebrand-2026.md)) | [Medidas DAX](medidas-dax/01-principais.md#41-porcentagem-meta) | sim | Desenvolvedor | média |
-| 5 | Revisar a descrição das 42 medidas escritas a partir do código (as 8 medidas com `///` usam o texto do modelo), em especial `50 Eixo Y max Grafico Comercial`, `53 Max Y Visual 01 pg Vendedores` e `65 SVG Percentual Meta Velocimetro` | [Medidas DAX](medidas-dax/index.md) | não | Desenvolvedor | média |
-| 6 | Revisar os textos "Para que serve" e "Como ler" das 8 páginas de guia, deduzidos dos visuais | [Guias do relatório](guias-do-relatorio/index.md) | não | Desenvolvedor | baixa |
+| 5 | Revisar a descrição das 38 medidas escritas a partir do código (as 23 medidas com `///` usam o texto do modelo), em especial `50 Eixo Y max Grafico Comercial`, `53 Max Y Visual 01 pg Vendedores` e `65 SVG Percentual Meta Velocimetro` | [Medidas DAX](medidas-dax/index.md) | não | Desenvolvedor | média |
+| 6 | Revisar os textos "Para que serve" e "Como ler" das páginas de guia, deduzidos dos visuais | [Guias do relatório](guias-do-relatorio/index.md) | não | Desenvolvedor | baixa |
 | 7 | Revisar as jornadas de uso, deduzidas dos visuais e não testadas com usuários. Desde 08/12/2026 estão agrupadas pelas perspectivas supervisor e vendedor, com as jornadas planejadas da reconstrução | [Como usar](como-usar.md) | não | Desenvolvedor | baixa |
 | 8 | Conferir os nomes dos botões do Power BI Desktop no guia de atualizar os parâmetros, que não foi executado na escrita | [Fontes de dados](fontes-de-dados.md#como-atualizar-o-valor-dos-parametros) | não | Desenvolvedor | baixa |
 | 9 | Definir uma meta de tempo de resposta do relatório. O texto anterior falava em menos de 5 segundos, mas isso nunca foi medido | [Escopo](escopo.md) | não | Desenvolvedor | baixa |
@@ -25,7 +25,7 @@ Problemas notados no modelo ou no relatório que a documentação não corrige (
 
 | # | Observação | Onde |
 |---:|---|---|
-| 2 | 11 medidas não têm nenhum uso, nem em visuais nem em outras medidas: `03 Lucro Bruto`, `04 Margem Bruta`, `25 Margem LM`, `28 Margem MoM %`, `29 Resultado LM`, `32 Resultado MoM %`, `35 Comissao MoM %` `65 SVG Percentual Meta Velocimetro` e, desde 06/11/2026, `60`, `61` e `62 SVG Cartao ... v1`, trocadas pela faixa em HTML. Manter ou remover é decisão do desenvolvedor | [Arquivo](arquivo/index.md#medidas-sem-uso-em-visuais) |
+| 2 | 15 medidas não chegam a nenhum visual: `03 Lucro Bruto`, `04 Margem Bruta`, `25 Margem LM`, `28 Margem MoM %`, `29 Resultado LM`, `32 Resultado MoM %`, `35 Comissao MoM %`, `50 Eixo Y max Grafico Comercial`, `52 Rank Cidade`, `60 SVG Cartao Faturamento v1`, `61 SVG Cartao Margem v1`, `62 SVG Cartao Resultado v1`, `63 SVG Cartao Comissao v1`, `65 SVG Percentual Meta Velocimetro`, `66 Meta Cor`. Manter ou remover é decisão do desenvolvedor | [Arquivo](arquivo/index.md#medidas-sem-uso-em-visuais) |
 | 3 | A medida `65 SVG Percentual Meta Velocimetro` tem como expressão apenas o valor `1` | [Visuais SVG](medidas-dax/visuais-svg.md#65-svg-percentual-meta-velocimetro) |
 | 4 | A consulta `fMetas` depende do nome do arquivo `Meta 2018.xlsx` e só entende arquivos nomeados `Meta AAAA.xlsx` | [Fontes de dados](fontes-de-dados.md#transformacoes-no-power-query) |
 | 5 | O calendário tem data final fixa (31/12/2021). Vendas posteriores ficariam sem data. Hoje não existem, e isso é intencional | [Modelo de dados](modelo-de-dados.md#dcalendario) |
@@ -33,8 +33,10 @@ Problemas notados no modelo ou no relatório que a documentação não corrige (
 | 7 | O arquivo `.github/workflows/docs.yml` está vazio. A documentação é publicada manualmente, com `mkdocs gh-deploy` | [Decisões técnicas](decisoes-tecnicas.md#adr-012-documentacao-com-mkdocs-material-em-um-portal-por-projeto) |
 | 8 | A pasta local e os valores dos três parâmetros de caminho usam a grafia antiga "Performace-Comercial". Funciona, mas quem renomear a pasta precisa atualizar os parâmetros | [Fontes de dados](fontes-de-dados.md#parametros) |
 | 9 | `Catalogo.pdf` e a pasta `data/imagens/` estão no repositório, mas nenhuma consulta os usa | [Fontes de dados](fontes-de-dados.md#consultas-sem-uso-aparente) |
-| 10 | A documentação anterior, em `arquivo/`, usa os nomes antigos de medidas. É um histórico mantido de propósito. O relatório, inclusive as guias "antes", já usa os nomes atuais | [Guias anteriores](arquivo/guias-anteriores.md) |
-| 11 | Os marcadores `Desempenho Por Cidade v1` e `Rank Todas cidades v1`, da Comercial antes, valem só para um visual cada, e a troca de visão nessa guia pode não funcionar por completo. Mantido como histórico | [Guias do relatório](guias-do-relatorio/index.md#problemas-encontrados-nos-botoes) |
+| 10 | A documentação anterior, em `arquivo/`, usa os nomes antigos de medidas. É um histórico mantido de propósito. O relatório já usa os nomes atuais | [Arquivo](arquivo/index.md) |
+| 12 | As seis guias novas abertas pela Capa ainda não têm indicadores nem filtros. O conteúdo fica para as próximas fases do [rebrand](rebrand-2026.md) | [Guias do relatório](guias-do-relatorio/index.md#navegacao-em-transicao) |
+| 13 | O relatório não tem mais marcadores, mas oito botões ainda dependem deles. O painel de filtros das quatro guias de análise está oculto e nenhum botão o abre | [Guias do relatório](guias-do-relatorio/index.md#navegacao-em-transicao) |
+| 14 | O visual personalizado PureViz Infographic continua registrado em `report.json`, mas nenhum visual o usa | [Rebrand do dashboard 2026](rebrand-2026.md#registro) |
 
 ## Resolvidas
 
@@ -45,7 +47,7 @@ Respostas do desenvolvedor durante a reescrita da documentação.
 | 1 | O projeto é de uso real, estudo ou portfólio? | Portfólio, com dados fictícios | 2026-10-21 |
 | 2 | Quem usa o painel? | O gerente de equipe é o usuário de referência. Não há como simular vários usuários | 2026-10-21 |
 | 3 | De onde vêm os dados? Excel ou CSV? | Planilhas Excel na pasta `data/`, junto com o projeto. O projeto não usa CSV | 2026-10-21 |
-| 4 | As guias "antes" podem sair do relatório? | Não, ficam para mostrar a evolução do projeto | 2026-10-21 |
+| 4 | As guias "antes" podem sair do relatório? | Não, ficam para mostrar a evolução do projeto. **Mudou em 17/12/2026:** as quatro guias saíram do relatório | 2026-10-21 |
 | 5 | É preciso RLS? | Não | 2026-10-21 |
 | 6 | Ticket médio e as análises avançadas continuam no plano? | Sim, como planejado, sem data | 2026-10-21 |
 | 7 | Os valores unitários são multiplicados por `Qtde`? | Sim. Conferido no código das medidas | 2026-10-21 |
@@ -71,3 +73,4 @@ Respostas do desenvolvedor durante a reescrita da documentação.
 | 27 | Botões com marcador inexistente ou sem destino (pendência 3) | Corrigidos os 5: "Botão desempenho on" da Comercial → `RankCidVisivel`; "Botão desempenho on" e "botão rank on" da Comercial antes → `Desempenho Por Cidade v1` e `Rank Todas cidades v1`; o botão de menu "geral" das duas guias → a própria guia | 2026-11-05 |
 | 28 | Criar a tag de linha de base (pendência 4) | `performance-comercial/baseline-pre-documentacao` criada no commit `6cf9c4c` e enviada ao GitHub. A tag `performance-comercial/v2.0.0` continua pendente | 2026-11-05 |
 | 29 | Criar a tag `performance-comercial/v2.0.0` (pendência 4) | Criada no commit `23c7839`, de 02/02/2026, que tem o modelo da versão 2.0.0. A versão atual foi fechada como 2.1.0, com a tag `performance-comercial/v2.1.0` | 2026-11-06 |
+| 30 | Marcadores `Desempenho Por Cidade v1` e `Rank Todas cidades v1`, que valiam só para um visual cada (observação 11) | Sem efeito: a guia que os usava e os próprios marcadores saíram do relatório | 2026-12-17 |

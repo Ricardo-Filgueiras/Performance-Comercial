@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.3.0/schema.json",
   "name": "fdade0f862c5d90d1d95",
   "position": {
-    "x": 706.25,
-    "y": 397.5,
+    "x": 712,
+    "y": 410,
     "z": 1000,
-    "height": 256.25,
-    "width": 510,
+    "height": 288,
+    "width": 544,
     "tabOrder": 3000
   },
   "visual": {
@@ -46,8 +46,8 @@
                 }
               },
               "queryRef": "_Medidas.20 Faturamento Acumulado",
-              "nativeQueryRef": "  Atual  ",
-              "displayName": "  Atual  "
+              "nativeQueryRef": "Atual",
+              "displayName": "Atual"
             },
             {
               "field": {
@@ -138,6 +138,17 @@
                   "Value": "false"
                 }
               }
+            },
+            "labelColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#4B5563'"
+                    }
+                  }
+                }
+              }
             }
           }
         }
@@ -155,29 +166,48 @@
             "enableBackground": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
-            },
-            "backgroundColor": {
+            }
+          }
+        }
+      ],
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
               "solid": {
                 "color": {
                   "expr": {
-                    "ThemeDataColor": {
-                      "ColorId": 2,
-                      "Percent": 0
+                    "Literal": {
+                      "Value": "'#3987E5'"
                     }
                   }
                 }
               }
-            },
-            "backgroundTransparency": {
-              "expr": {
-                "Literal": {
-                  "Value": "42L"
+            }
+          },
+          "selector": {
+            "metadata": "_Medidas.20 Faturamento Acumulado"
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#5F6B7A'"
+                    }
+                  }
                 }
               }
             }
+          },
+          "selector": {
+            "metadata": "_Medidas.21 Faturamento Acumulado LY"
           }
         }
       ]
@@ -186,17 +216,35 @@
       "title": [
         {
           "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Comparação Acomulado com Ano atual vs Anterior'"
+                  "Value": "'Faturamento acumulado: ano atual e anterior'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#111827'"
+                    }
+                  }
                 }
               }
             },
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "11D"
                 }
               }
             }

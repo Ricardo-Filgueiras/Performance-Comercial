@@ -17,7 +17,7 @@ Dica de ferramenta: não tem navegação. Aparece quando o mouse passa sobre um 
     | Propriedade | Valor |
     |---|---|
     | Nome de exibição | TooltipRosca |
-    | Ordem no relatório | 11 de 12 |
+    | Ordem no relatório | 13 de 14 |
     | Oculta | sim (`HiddenInViewMode`) |
     | Tipo | dica de ferramenta |
     | Tamanho | 320 × 240 |

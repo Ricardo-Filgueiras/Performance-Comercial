@@ -12,12 +12,12 @@ O que não dá para saber pelos arquivos está marcado como pendência e reunido
 |---|---|
 | Tabelas | 11: 2 fatos (`fVendas`, `fMetas`), 7 dimensões e 2 auxiliares (`_Medidas`, `zMetricas`) |
 | Relacionamentos | 10 (9 ativos e 1 inativo) |
-| Medidas DAX | 50 |
-| Guias do relatório | 12: 5 de análise e entrada, 3 dicas de ferramenta e 4 versões anteriores |
+| Medidas DAX | 59 |
+| Guias do relatório | 8: 5 de análise e entrada e 3 dicas de ferramenta |
 | Período dos dados | Vendas de jan/2018 a abr/2021; metas de 2018 a 2021 |
 | Formato dos dados | Planilhas Excel, na pasta `data/` do repositório |
 
-Os números vêm do script de levantamento, rodado sobre o projeto em 21/10/2026.
+Os números vêm do script de levantamento, rodado sobre o projeto em 17/12/2026.
 
 ## Links
 
@@ -46,7 +46,7 @@ Os números vêm do script de levantamento, rodado sobre o projeto em 21/10/2026
 | Como trabalhar no projeto | [Guia do desenvolvedor](guia-do-desenvolvedor.md) |
 | O que ainda está em aberto | [Pendências](pendencias.md) |
 | O que mudou e quando | [Changelog](changelog.md) |
-| Guias e versões que não estão mais em uso | [Arquivo](arquivo/index.md) |
+| Medidas sem uso e versões anteriores da documentação | [Arquivo](arquivo/index.md) |
 
 ## Por que DataOps neste projeto
 

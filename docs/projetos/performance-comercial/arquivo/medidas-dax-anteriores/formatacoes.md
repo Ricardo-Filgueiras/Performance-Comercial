@@ -24,7 +24,7 @@ RETURN
 
 - **Tabela:** `_Medidas`
 - **Formato:** padrão
-- **Usada nas guias:** pelo nome antigo `Eixo Y max Grafico Comercial` em [Comercial](../../guias-do-relatorio/comercial.md), [Comercial antes](../../arquivo/guias-anteriores.md)
+- **Usada nas guias:** pelo nome antigo `Eixo Y max Grafico Comercial` em [Comercial](../../guias-do-relatorio/comercial.md), Comercial antes (removida)
 - **Depende de:** `01 Faturamento`
 - **É usada por:** nenhuma medida
 

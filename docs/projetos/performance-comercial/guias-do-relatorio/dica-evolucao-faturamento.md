@@ -18,10 +18,10 @@ Dica de ferramenta: não tem navegação. Aparece quando o mouse passa sobre um 
     | Propriedade | Valor |
     |---|---|
     | Nome de exibição | TooltiposGrafico01 |
-    | Ordem no relatório | 10 de 12 |
+    | Ordem no relatório | 12 de 14 |
     | Oculta | sim (`HiddenInViewMode`) |
     | Tipo | dica de ferramenta |
-    | Tamanho | 180 × 270 |
+    | Tamanho | 180 × 330 |
     | Identificador | `f8b9922666ba8d85bb97` |
     | Visuais | 1 (mais 0 grupos) |
 

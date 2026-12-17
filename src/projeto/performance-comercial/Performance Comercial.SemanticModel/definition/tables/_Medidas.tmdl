@@ -441,6 +441,89 @@ table _Medidas
 		displayFolder: 01.Principais
 		lineageTag: ed8f85d6-91fa-4f1c-8ca0-8fd0a705870d
 
+	/// Mapa de calor da guia Mapa Calor em HTML (design system 2026, tema claro): faturamento por mês e dia da semana, com o valor em cada célula, os totais de mês e de dia e o pico destacado. Respeita os filtros da página e se ajusta ao tamanho do visual. Só leitura.
+	measure '71 HTML Mapa Calor' =
+			-- Cores de design-system/tokens.json, tema claro; escala sequencial #DCE8F9 > #7EAEEB > #1D4F91
+			VAR _css = "<style>.mc{--texto:#111827;--texto-2:#4B5563;--texto-3:#5F6B7A;--trilho:#EBEEF2;--barra:#3987E5;font-family:'Segoe UI',sans-serif;color:var(--texto);height:calc(100vh - 6px);display:flex;flex-direction:column;gap:8px;padding:2px 8px 0;box-sizing:border-box;font-size:12px;font-variant-numeric:tabular-nums}.mc .cab{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex:none}.mc h3{margin:0;font-size:15px;font-weight:600;line-height:20px}.mc .sub{color:var(--texto-2);margin-top:2px}.mc .leg{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--texto-3);white-space:nowrap}.mc .leg i{width:72px;height:8px;border-radius:4px;background:linear-gradient(90deg,#DCE8F9,#7EAEEB,#1D4F91)}.mc .g{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:30px repeat(7,minmax(0,1fr)) minmax(104px,1.9fr);grid-template-rows:20px repeat(12,minmax(20px,1fr)) 46px;gap:3px}.mc .d{display:grid;place-items:center;color:var(--texto-2);font-weight:600}.mc .m{display:flex;align-items:center;color:var(--texto-2);font-weight:600}.mc .x{display:grid;place-items:center;border-radius:5px;transition:box-shadow 150ms}.mc .x:hover{box-shadow:0 0 0 2px var(--texto)}.mc .x.p{box-shadow:0 0 0 2px #8A5C00;font-weight:700}.mc .x.v{background:var(--trilho);color:var(--texto-3)}.mc .t{display:flex;align-items:center;gap:6px;padding-left:8px}.mc .t i{display:block;height:12px;border-radius:3px;background:var(--barra)}.mc .t .tr{flex:1 1 auto;min-width:0}.mc .t b{flex:none;width:44px;text-align:right}.mc .t b,.mc .s b{font-weight:600;white-space:nowrap}.mc .s{display:flex;flex-direction:column;justify-content:flex-start;align-items:center;gap:4px;padding-top:4px}.mc .s .tr{height:18px;width:100%;display:flex;align-items:flex-start;justify-content:center}.mc .s i{display:block;width:60%;border-radius:3px;background:var(--barra)}.mc .tot{display:flex;flex-direction:column;justify-content:center;padding-left:8px;line-height:16px}.mc .tot span{font-size:11px;color:var(--texto-3)}.mc .tot b{font-size:15px}@media (prefers-reduced-motion:reduce){.mc .x{transition:none}}</style>"
+			
+			-- Dados: um faturamento por mês e dia da semana, calculado uma vez só
+			VAR _meses = ALL( dCalendario[Mês], dCalendario[Mes Abreviado] )
+			VAR _dias = ALL( dCalendario[Semana dia Num], dCalendario[Semana dia Nome] )
+			VAR _celulas = ADDCOLUMNS( CROSSJOIN( _meses, _dias ), "@v", CALCULATE( [01 Faturamento], KEEPFILTERS( TREATAS( { dCalendario[Mês] }, dCalendario[Mês] ) ), KEEPFILTERS( TREATAS( { dCalendario[Semana dia Num] }, dCalendario[Semana dia Num] ) ) ) )
+			VAR _total = SUMX( _celulas, [@v] )
+			VAR _max = MAXX( _celulas, [@v] )
+			VAR _min = MINX( FILTER( _celulas, NOT ISBLANK( [@v] ) ), [@v] )
+			VAR _pico = TOPN( 1, FILTER( _celulas, NOT ISBLANK( [@v] ) ), [@v], DESC, dCalendario[Mês], ASC, dCalendario[Semana dia Num], ASC )
+			VAR _picoMes = MAXX( _pico, dCalendario[Mês] )
+			VAR _picoDia = MAXX( _pico, dCalendario[Semana dia Num] )
+			VAR _totMes = ADDCOLUMNS( _meses, "@t", VAR _m = dCalendario[Mês] RETURN SUMX( FILTER( _celulas, dCalendario[Mês] = _m ), [@v] ) )
+			VAR _totDia = ADDCOLUMNS( _dias, "@t", VAR _d = dCalendario[Semana dia Num] RETURN SUMX( FILTER( _celulas, dCalendario[Semana dia Num] = _d ), [@v] ) )
+			VAR _maxMes = MAXX( _totMes, [@t] )
+			VAR _maxDia = MAXX( _totDia, [@t] )
+			
+			-- Uma unidade só para o visual inteiro, escrita no subtítulo
+			VAR _mi = _max >= 1E6
+			VAR _div = IF( _mi, 1E6, 1E3 )
+			VAR _uni = IF( _mi, " mi", " mil" )
+			VAR _fmt = IF( _mi, "#,0.0", "#,0" )
+			
+			VAR _cab = CONCATENATEX( _dias, "<div class='d'>" & dCalendario[Semana dia Nome] & "</div>", "", dCalendario[Semana dia Num], ASC )
+			VAR _linhas =
+			    CONCATENATEX(
+			        _totMes,
+			        VAR _m = dCalendario[Mês]
+			        VAR _mNome = dCalendario[Mes Abreviado]
+			        VAR _tm = [@t]
+			        RETURN
+			            "<div class='m'>" & _mNome & "</div>"
+			                & CONCATENATEX(
+			                    FILTER( _celulas, dCalendario[Mês] = _m ),
+			                    VAR _v = [@v]
+			                    -- Posição na escala, de 0 a 1, e a cor entre os três tons
+			                    VAR _p = DIVIDE( _v - _min, _max - _min, 1 )
+			                    VAR _q = IF( _p <= 0.5, _p * 2, _p * 2 - 1 )
+			                    VAR _cor =
+			                        IF(
+			                            _p <= 0.5,
+			                            "rgb(" & ROUND( 220 - 94 * _q, 0 ) & "," & ROUND( 232 - 58 * _q, 0 ) & "," & ROUND( 249 - 14 * _q, 0 ) & ")",
+			                            "rgb(" & ROUND( 126 - 97 * _q, 0 ) & "," & ROUND( 174 - 95 * _q, 0 ) & "," & ROUND( 235 - 90 * _q, 0 ) & ")"
+			                        )
+			                    RETURN
+			                        IF(
+			                            ISBLANK( _v ),
+			                            "<div class='x v' title='" & _mNome & ", " & dCalendario[Semana dia Nome] & ": sem vendas'>&ndash;</div>",
+			                            "<div class='x" & IF( _m = _picoMes && dCalendario[Semana dia Num] = _picoDia, " p" ) & "' style='background:" & _cor & IF( _p > 0.75, ";color:#FFFFFF" )
+			                                & "' title='" & _mNome & ", " & dCalendario[Semana dia Nome] & ": R$ " & FORMAT( _v / _div, _fmt, "pt-BR" ) & _uni & " (" & FORMAT( DIVIDE( _v, _total ), "0.0 %", "pt-BR" ) & " do total)'>"
+			                                & FORMAT( _v / _div, _fmt, "pt-BR" ) & "</div>"
+			                        ),
+			                    "",
+			                    dCalendario[Semana dia Num], ASC
+			                )
+			                & "<div class='t'><div class='tr'><i style='width:" & FORMAT( MAX( DIVIDE( _tm, _maxMes, 0 ), 0 ) * 100, "0.0", "en-US" ) & "%'></i></div><b>" & IF( ISBLANK( _tm ), "&ndash;", FORMAT( _tm / _div, _fmt, "pt-BR" ) ) & "</b></div>",
+			        "",
+			        dCalendario[Mês], ASC
+			    )
+			VAR _rodape =
+			    CONCATENATEX(
+			        _totDia,
+			        "<div class='s'><div class='tr'><i style='height:" & FORMAT( MAX( DIVIDE( [@t], _maxDia, 0 ), 0 ) * 100, "0.0", "en-US" ) & "%'></i></div><b>" & IF( ISBLANK( [@t] ), "&ndash;", FORMAT( [@t] / _div, _fmt, "pt-BR" ) ) & "</b></div>",
+			        "",
+			        dCalendario[Semana dia Num], ASC
+			    )
+			VAR _titulo = "<h3>Faturamento por mês e dia da semana</h3>"
+			RETURN
+			    _css
+			        & IF(
+			            ISBLANK( _total ),
+			            "<div class='mc'>" & _titulo & "<div class='sub'>Sem vendas neste filtro</div></div>",
+			            "<div class='mc'><div class='cab'><div>" & _titulo & "<div class='sub'>Em R$" & _uni & ". Pico: " & MAXX( _pico, dCalendario[Semana dia Nome] ) & " de " & MAXX( _pico, dCalendario[Mes Abreviado] ) & ", " & FORMAT( _max / _div, _fmt, "pt-BR" ) & "</div></div>"
+			                & "<div class='leg'>menor<i></i>maior</div></div>"
+			                & "<div class='g'><div></div>" & _cab & "<div class='m' style='padding-left:8px'>Total do mês</div>" & _linhas
+			                & "<div class='m'></div>" & _rodape & "<div class='tot'><span>Total</span><b>R$ " & FORMAT( _total / _div, _fmt, "pt-BR" ) & _uni & "</b></div></div></div>"
+			        )
+		displayFolder: .Visuais SVG
+		lineageTag: 8b1e4d72-3c5f-4e0a-b6d9-1f7a52c903e4
+
 	measure '50 Eixo Y max Grafico Comercial' = ```
 			
 			VAR _tab = 
@@ -482,7 +565,7 @@ table _Medidas
 			VAR _pctMeta = [44 Porcentagem Meta Comparavel]
 			-- Cores em rgb(): o caractere # quebraria a imagem data:image/svg+xml
 			VAR _cor =
-			    SWITCH( TRUE(), _percent > 0, "rgb(63,185,80)", _percent < 0, "rgb(248,81,73)", "rgb(214,215,227)" )
+			    SWITCH( TRUE(), _percent > 0, "rgb(26,127,55)", _percent < 0, "rgb(207,34,46)", "rgb(75,85,99)" )
 			VAR _seta = SWITCH( TRUE(), _percent > 0, "▲ ", _percent < 0, "▼ ", "" )
 			VAR _linha1 =
 			    SWITCH(
@@ -494,10 +577,10 @@ table _Medidas
 			VAR _corMeta =
 			    SWITCH(
 			        TRUE(),
-			        ISBLANK( _pctMeta ), "rgb(139,148,158)",
-			        _pctMeta >= 1, "rgb(63,185,80)",
-			        _pctMeta >= 0.9, "rgb(227,179,65)",
-			        "rgb(248,81,73)"
+			        ISBLANK( _pctMeta ), "rgb(95,107,122)",
+			        _pctMeta >= 1, "rgb(26,127,55)",
+			        _pctMeta >= 0.9, "rgb(138,92,0)",
+			        "rgb(207,34,46)"
 			    )
 			VAR _linha2 =
 			    IF( ISBLANK( _pctMeta ), "Meta: não se aplica a este filtro", "Meta: " & FORMAT( _pctMeta, "0.0 %" ) & " atingida" )
@@ -519,7 +602,7 @@ table _Medidas
 			VAR _ly = IF( _umAno, [26 Margem LY] )
 			-- Cores em rgb(): o caractere # quebraria a imagem data:image/svg+xml
 			VAR _cor =
-			    SWITCH( TRUE(), _pp > 0, "rgb(63,185,80)", _pp < 0, "rgb(248,81,73)", "rgb(214,215,227)" )
+			    SWITCH( TRUE(), _pp > 0, "rgb(26,127,55)", _pp < 0, "rgb(207,34,46)", "rgb(75,85,99)" )
 			VAR _seta = SWITCH( TRUE(), _pp > 0, "▲ ", _pp < 0, "▼ ", "" )
 			VAR _linha1 =
 			    SWITCH(
@@ -533,7 +616,7 @@ table _Medidas
 			    "data:image/svg+xml,<svg viewBox='0 0 219 38' fill='none' xmlns='http://www.w3.org/2000/svg'>"
 			        & "<g font-family='Segoe UI' text-anchor='start'>"
 			        & "<text x='1' y='14' fill='" & _cor & "' font-size='13' font-weight='600'>" & _linha1 & "</text>"
-			        & "<text x='1' y='32' fill='rgb(214,215,227)' font-size='11'>" & _linha2 & "</text>"
+			        & "<text x='1' y='32' fill='rgb(75,85,99)' font-size='11'>" & _linha2 & "</text>"
 			        & "</g></svg>"
 		displayFolder: .Visuais SVG
 		lineageTag: 9955de9e-c009-404d-ba34-660f9cf53aa7
@@ -546,7 +629,7 @@ table _Medidas
 			VAR _ly = IF( _umAno, [30 Resultado LY] )
 			-- Cores em rgb(): o caractere # quebraria a imagem data:image/svg+xml
 			VAR _cor =
-			    SWITCH( TRUE(), _percent > 0, "rgb(63,185,80)", _percent < 0, "rgb(248,81,73)", "rgb(214,215,227)" )
+			    SWITCH( TRUE(), _percent > 0, "rgb(26,127,55)", _percent < 0, "rgb(207,34,46)", "rgb(75,85,99)" )
 			VAR _seta = SWITCH( TRUE(), _percent > 0, "▲ ", _percent < 0, "▼ ", "" )
 			VAR _linha1 =
 			    SWITCH(
@@ -567,14 +650,13 @@ table _Medidas
 			    "data:image/svg+xml,<svg viewBox='0 0 219 38' fill='none' xmlns='http://www.w3.org/2000/svg'>"
 			        & "<g font-family='Segoe UI' text-anchor='start'>"
 			        & "<text x='1' y='14' fill='" & _cor & "' font-size='13' font-weight='600'>" & _linha1 & "</text>"
-			        & "<text x='1' y='32' fill='rgb(214,215,227)' font-size='11'>" & _linha2 & "</text>"
+			        & "<text x='1' y='32' fill='rgb(75,85,99)' font-size='11'>" & _linha2 & "</text>"
 			        & "</g></svg>"
 		displayFolder: .Visuais SVG
 		lineageTag: 45c9005f-7071-4239-836c-682b4f92335d
 
+	/// Uma linha da tabela de cidades da guia Comercial, em SVG: cidade, faturamento abreviado e variação da margem contra o ano anterior. Os textos trocam de lado ao passar o mouse. Cores do tema claro (design system 2026).
 	measure '64 SVG Tabela HTML Content Lite v1' = ```
-			
-			
 			VAR _cidade = SELECTEDVALUE( dClientes[Cidade] )
 			
 			VAR _valor = [51 Faturamento formatação de texto]
@@ -583,19 +665,19 @@ table _Medidas
 			-----------------------------------
 			--- Formatação                 ----
 			-----------------------------------
-			var __cor_fonte =  "#D6D7E3"
+			var __cor_fonte =  "#111827"
 			
 			VAR _cores = 
 			SWITCH(
 			    TRUE(),
-			    [27 Margem YoY %] > 0 , "green",
-			    [27 Margem YoY %] < 0 , "red",
-			    "#ffffff"
+			    [27 Margem YoY %] > 0 , "#1A7F37",
+			    [27 Margem YoY %] < 0 , "#CF222E",
+			    "#4B5563"
 			)
 			
 			RETURN
 			    "
-			    <svg width='255' height='79' viewBox='0 0 255 65' fill='none' xmlns='http://www.w3.org/2000/svg'>
+			    <svg style='display:block;margin:0 auto' width='255' height='79' viewBox='0 0 255 65' fill='none' xmlns='http://www.w3.org/2000/svg'>
 			
 			        <defs>
 			            <style>
@@ -618,7 +700,7 @@ table _Medidas
 			        </defs>
 			
 			        <g id='tabela_cidades'>
-			            <line id='divisor' x1='127.5' y1='14' x2='127.5' y2='50' stroke='white' stroke-opacity='0.1'/>
+			            <line id='divisor' x1='127.5' y1='14' x2='127.5' y2='50' stroke='#101828' stroke-opacity='0.15'/>
 			            <text id='txt_cidade' fill='"& __cor_fonte &"' font-family='Segoe UI' font-size='11' font-weight='600'>
 			                <tspan x='28' y='34.0547'> " & _cidade & " </tspan>
 			            </text>
@@ -675,16 +757,16 @@ table _Medidas
 			VAR _cor_seta = 
 			SWITCH(
 			    TRUE(),
-			    _percent > 0 , "Green",
-			    _percent < 0 , "red",
-			    "#ffffff"
+			    _percent > 0 , "rgb(26,127,55)",
+			    _percent < 0 , "rgb(207,34,46)",
+			    "rgb(75,85,99)"
 			)
 			
 			VAR _text =
 			    "data:image/svg+xml,
 			    <svg  viewBox='0 0 190 50' fill='none' xmlns='http://www.w3.org/2000/svg'>
 			        <g id='varia&#195;&#167;&#195;&#163;o'>
-			            <text id='rot_cat' fill='white' xml:space='preserve' style='white-space: pre' font-family='Segoe UI' font-size='12' font-weight='400' letter-spacing='0em'>
+			            <text id='rot_cat' fill='rgb(75,85,99)' xml:space='preserve' style='white-space: pre' font-family='Segoe UI' font-size='12' font-weight='400' letter-spacing='0em'>
 			                <tspan x='88' y='40.9688'>Vs. Ano Anterior</tspan>
 			            </text>
 			            <text id='rot_dados' fill='"& _cor_seta &"' xml:space='preserve' style='white-space: pre' font-family='Segoe UI' font-size='14' font-weight='600' letter-spacing='0em'>
@@ -831,11 +913,11 @@ table _Medidas
 			VAR _meta = [44 Porcentagem Meta Comparavel]
 			VAR _periodo = [55 Periodo Analisado]
 			-- Cores
-			VAR _verde = "#3FB950"
-			VAR _vermelho = "#F85149"
-			VAR _amarelo = "#E3B341"
-			VAR _neutro = "#D6D7E3"
-			VAR _apagado = "#8B949E"
+			VAR _verde = "#1A7F37"
+			VAR _vermelho = "#CF222E"
+			VAR _amarelo = "#8A5C00"
+			VAR _neutro = "#4B5563"
+			VAR _apagado = "#5F6B7A"
 			-- Textos de valor
 			VAR _fatTxt =
 			    SWITCH( TRUE(), ABS( _fat ) >= 1E9, FORMAT( _fat / 1E9, "0.00" ) & " bi", ABS( _fat ) >= 1E6, FORMAT( _fat / 1E6, "0.0" ) & " mi", FORMAT( _fat / 1E3, "0" ) & " mil" )
@@ -875,14 +957,14 @@ table _Medidas
 			VAR _detRes = IF( ISBLANK( _resLY ), "&nbsp;", "Ano anterior: R$ " & _resLYTxt )
 			VAR _detMg = IF( ISBLANK( _mgLY ), "&nbsp;", "Ano anterior: " & FORMAT( _mgLY, "0.00 %" ) )
 			-- Blocos
-			VAR _bloco = "<div style='flex:1;padding:0 14px;border-left:1px solid rgba(255,255,255,.12)'>"
-			VAR _rot = "<div style='font-size:13px;font-weight:300;color:#C9CCE0'>"
-			VAR _val = "<div style='font-size:26px;font-weight:600;line-height:32px;color:#FFFFFF'>"
+			VAR _bloco = "<div style='flex:1;padding:0 14px;border-left:1px solid rgba(16,24,40,.08)'>"
+			VAR _rot = "<div style='font-size:13px;font-weight:300;color:#4B5563'>"
+			VAR _val = "<div style='font-size:26px;font-weight:600;line-height:32px;color:#111827'>"
 			VAR _cmp = "<div style='font-size:13px;font-weight:600;margin-top:2px'>"
-			VAR _det = "<div style='font-size:12px;color:#C9CCE0;margin-top:2px'>"
+			VAR _det = "<div style='font-size:12px;color:#4B5563;margin-top:2px'>"
 			RETURN
-			    "<div style='font-family:Segoe UI,sans-serif;color:#FFFFFF;height:100%;box-sizing:border-box;padding:6px 4px'>"
-			        & "<div style='font-size:11px;color:" & _apagado & ";text-align:right;padding:0 14px 4px'>" & _periodo & "</div>"
+			    "<div style='font-family:Segoe UI,sans-serif;color:#111827;height:100%;box-sizing:border-box;padding:0 4px'>"
+			        & "<div style='font-size:11px;color:" & _apagado & ";text-align:right;padding:0 14px'>" & _periodo & "</div>"
 			        & "<div style='display:flex'>"
 			        & "<div style='flex:1;padding:0 14px'>" & _rot & "Faturamento</div>" & _val & "R$ " & _fatTxt & "</div>" & _cmp & _cmpFat & "</div>" & _det & _detFat & "</div></div>"
 			        & _bloco & _rot & "Resultado</div>" & _val & "R$ " & _resTxt & "</div>" & _cmp & _cmpRes & "</div>" & _det & _detRes & "</div></div>"
@@ -890,6 +972,228 @@ table _Medidas
 			        & "</div></div>"
 		displayFolder: .Visuais SVG
 		lineageTag: 8e0e6bfa-5b86-4e5e-ba41-ada87c02f40d
+
+	/// Anel do atingimento da meta em HTML (design system 2026). Substitui o velocímetro PureViz da guia Vendedores.
+	measure '68 HTML Anel Meta' =
+			VAR _p = [41 Porcentagem Meta]
+			VAR _fat = [01 Faturamento]
+			VAR _meta = [40 Meta]
+			-- Mesmos limites da medida 66 Meta Cor
+			VAR _estado = SWITCH( TRUE(), ISBLANK( _p ), "", _p >= 0.6, "pos", _p < 0.1, "neg", "" )
+			VAR _circ = 364.42
+			VAR _arco = FORMAT( MIN( MAX( _p, 0 ), 1 ) * _circ, "0.00", "en-US" )
+			-- CSS gerado de tokens.json (tema claro)
+			VAR _css = "<style>.am{--trilho:#EBEEF2;--texto:#111827;--texto-2:#4B5563;--texto-3:#5F6B7A;--positivo:#1A7F37;--negativo:#CF222E;--neutro:#3987E5;font-family:'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif;color:var(--texto);height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;box-sizing:border-box;text-align:center}.am-rot{font-size:13px;color:var(--texto-2)}.am-centro{position:relative;display:grid;place-items:center;animation:am-sobe 400ms cubic-bezier(.2,.8,.2,1) both}.am svg{display:block;transform:rotate(-90deg)}.am-trilho{fill:none;stroke:var(--trilho)}.am-valor{fill:none;stroke:var(--neutro);stroke-linecap:round}.am.pos .am-valor{stroke:var(--positivo)}.am.neg .am-valor{stroke:var(--negativo)}.am-centro b{position:absolute;font-size:26px;font-weight:600;line-height:1}.am-det{font-size:12px;color:var(--texto-3)}@keyframes am-sobe{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}@media (prefers-reduced-motion:reduce){.am-centro{animation:none}}</style>"
+			RETURN
+			    IF(
+			        ISBLANK( _meta ),
+			        _css & "<div class='am'><span class='am-rot'>Sem meta no filtro</span></div>",
+			        _css
+			            & "<div class='am " & _estado & "'><span class='am-rot'>Atingimento da meta</span>"
+			            & "<div class='am-centro'><svg width='132' height='132'>"
+			            & "<circle class='am-trilho' cx='66' cy='66' r='58' stroke-width='12'/>"
+			            & "<circle class='am-valor' cx='66' cy='66' r='58' stroke-width='12' stroke-dasharray='" & _arco & " 364.42'/>"
+			            & "</svg><b>" & FORMAT( _p, "0%" ) & "</b></div>"
+			            & "<span class='am-det'>R$ " & FORMAT( _fat / 1E6, "#,0.0" ) & " mi de R$ " & FORMAT( _meta / 1E6, "#,0.0" ) & " mi</span></div>"
+			    )
+		displayFolder: .Visuais SVG
+		lineageTag: 8dd141f4-7602-47f2-ad48-7a8cd1e4a09e
+
+	/// Rosca do faturamento por gerente da guia Comercial, em HTML (design system 2026, tema claro): total no centro e legenda com percentual e valor. Respeita os filtros da página e se ajusta ao tamanho do visual. Só leitura: clicar numa fatia não filtra a guia.
+	measure '69 HTML - Visual 03 - Comerical - Medida' =
+			-- Rosca de faturamento por gerente (só leitura: não filtra a guia ao clicar)
+			-- Cores de design-system/tokens.json, tema claro (cat-1 a cat-8)
+			VAR _cores = "--texto:#111827;--texto-2:#4B5563;--borda:rgba(16,24,40,.08);--trilho:#EBEEF2;--cat-1:#3987E5;--cat-2:#D95926;--cat-3:#199E70;--cat-4:#9085E9;--cat-5:#D55181;--cat-6:#C98500;--cat-7:#64748B;--cat-8:#0E7490;"
+			
+			-- Dados: só gerentes com faturamento no filtro atual
+			VAR _dados =
+			    FILTER(
+			        ADDCOLUMNS(
+			            VALUES( dVendedores[Gerente] ),
+			            "@nome", SUBSTITUTE( SUBSTITUTE( SUBSTITUTE( COALESCE( dVendedores[Gerente], "Sem gerente" ), "&", "&amp;" ), "<", "&lt;" ), "'", "&#39;" ),
+			            "@fat", [01 Faturamento]
+			        ),
+			        [@fat] > 0
+			    )
+			VAR _total = SUMX( _dados, [@fat] )
+			VAR _qtd = COUNTROWS( _dados )
+			-- Espaço entre as fatias, em % da volta; com uma fatia só, o anel fecha
+			VAR _vao = IF( _qtd > 1, 0.8, 0 )
+			
+			VAR _fatias =
+			    ADDCOLUMNS(
+			        _dados,
+			        "@pct", DIVIDE( [@fat], _total ),
+			        -- Soma das fatias anteriores: define onde esta começa
+			        "@inicio",
+			            VAR _f = [@fat]
+			            VAR _g = dVendedores[Gerente]
+			            RETURN DIVIDE( SUMX( FILTER( _dados, [@fat] > _f || ( [@fat] = _f && dVendedores[Gerente] < _g ) ), [@fat] ), _total ),
+			        -- Cor pela ordem alfabética de todos os gerentes: não muda quando o filtro muda
+			        "@cor",
+			            VAR _g = dVendedores[Gerente]
+			            VAR _n = COUNTROWS( FILTER( ALL( dVendedores[Gerente] ), dVendedores[Gerente] < _g ) ) + 0
+			            RETURN "var(--cat-" & MOD( _n, 8 ) + 1 & ")",
+			        "@valTxt",
+			            "R$ " &
+			                SWITCH(
+			                    TRUE(),
+			                    [@fat] >= 1E9, FORMAT( [@fat] / 1E9, "0.00", "pt-BR" ) & " bi",
+			                    [@fat] >= 1E6, FORMAT( [@fat] / 1E6, "0.0", "pt-BR" ) & " mi",
+			                    [@fat] >= 1E3, FORMAT( [@fat] / 1E3, "0", "pt-BR" ) & " mil",
+			                    FORMAT( [@fat], "0", "pt-BR" )
+			                )
+			    )
+			
+			-- O raio 15,9155 dá uma volta de 100: o tamanho do arco é o próprio percentual
+			VAR _arcos =
+			    CONCATENATEX(
+			        _fatias,
+			        "<circle class='f' cx='21' cy='21' r='15.9155' style='stroke:" & [@cor] & "'" &
+			            " stroke-dasharray='" & FORMAT( MAX( [@pct] * 100 - _vao, 0.3 ), "0.000", "en-US" ) & " 100'" &
+			            " stroke-dashoffset='" & FORMAT( - [@inicio] * 100, "0.000", "en-US" ) & "'>" &
+			            "<title>" & [@nome] & ": " & [@valTxt] & " (" & FORMAT( [@pct], "0.0%", "pt-BR" ) & ")</title></circle>",
+			        "",
+			        [@fat], DESC
+			    )
+			VAR _legenda =
+			    CONCATENATEX(
+			        _fatias,
+			        "<div class='i'><span class='m' style='background:" & [@cor] & "'></span>" &
+			            "<span class='n' title='" & [@nome] & "'>" & [@nome] & "</span>" &
+			            "<b>" & FORMAT( [@pct], "0.0%", "pt-BR" ) & "</b>" &
+			            "<span class='v'>" & [@valTxt] & "</span></div>",
+			        "",
+			        [@fat], DESC,
+			        dVendedores[Gerente], ASC
+			    )
+			VAR _totalTxt =
+			    SWITCH(
+			        TRUE(),
+			        _total >= 1E9, FORMAT( _total / 1E9, "0.00", "pt-BR" ) & " bi",
+			        _total >= 1E6, FORMAT( _total / 1E6, "0.0", "pt-BR" ) & " mi",
+			        _total >= 1E3, FORMAT( _total / 1E3, "0", "pt-BR" ) & " mil",
+			        FORMAT( _total, "0", "pt-BR" )
+			    )
+			
+			VAR _estilo =
+			    "<style>" &
+			        "html,body{margin:0;padding:0;}" &
+			        ".rg{" & _cores & "font-family:'Segoe UI',wf_segoe-ui_normal,helvetica,arial,sans-serif;color:var(--texto);width:100%;height:calc(100vh - 6px);box-sizing:border-box;padding:4px 10px;display:flex;align-items:center;justify-content:center;gap:18px;overflow:hidden;font-variant-numeric:tabular-nums;}" &
+			        ".rg .a{position:relative;flex:0 0 auto;width:min(calc(100vh - 16px),44vw);max-width:260px;aspect-ratio:1;}" &
+			        ".rg svg{display:block;width:100%;height:100%;transform:rotate(-90deg);}" &
+			        ".rg circle{fill:none;stroke-width:6;}" &
+			        ".rg .t{stroke:var(--trilho);stroke-width:5;}" &
+			        ".rg .f{transition:opacity 150ms;}" &
+			        ".rg svg:hover .f{opacity:.45;}" &
+			        ".rg svg .f:hover{opacity:1;}" &
+			        ".rg .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;}" &
+			        ".rg .c small{font-size:11px;line-height:14px;color:var(--texto-2);}" &
+			        ".rg .c b{font-size:16px;font-weight:600;line-height:22px;white-space:nowrap;}" &
+			        ".rg .l{flex:1 1 0;min-width:0;max-width:260px;max-height:100%;overflow-y:auto;}" &
+			        ".rg .i{display:grid;grid-template-columns:10px minmax(0,1fr) auto;column-gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--borda);font-size:13px;line-height:17px;}" &
+			        ".rg .i:last-child{border-bottom:0;}" &
+			        ".rg .m{width:10px;height:10px;border-radius:3px;}" &
+			        ".rg .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}" &
+			        ".rg .i b{font-weight:600;}" &
+			        ".rg .v{grid-column:2 / 4;font-size:12px;line-height:15px;color:var(--texto-2);}" &
+			        ".rg .z{font-size:13px;line-height:18px;color:var(--texto-2);text-align:center;}" &
+			        ".rg .a,.rg .l{animation:rg-entra 300ms ease-out both;}" &
+			        "@keyframes rg-entra{from{opacity:0;}to{opacity:1;}}" &
+			        "@media (prefers-reduced-motion:reduce){.rg .a,.rg .l{animation:none;}.rg .f{transition:none;}}" &
+			    "</style>"
+			
+			RETURN
+			    "<div class='rg'>" &
+			        IF(
+			            ISEMPTY( _dados ),
+			            "<div class='z'>Sem vendas no filtro escolhido.</div>",
+			            "<div class='a'><svg viewBox='0 0 42 42' role='img' aria-label='Faturamento por gerente'><circle class='t' cx='21' cy='21' r='15.9155'/>" & _arcos & "</svg>" &
+			                "<div class='c'><small>Total</small><b>R$ " & _totalTxt & "</b></div></div>" &
+			            "<div class='l'>" & _legenda & "</div>"
+			        ) &
+			    "</div>" & _estilo
+		displayFolder: .Visuais SVG
+		lineageTag: 5ec820c2-2b84-40c5-8092-17015d50dd45
+
+	/// Meta comparável para o gráfico de evolução da guia Comercial. Só aparece por ano ou por mês: no nível de dia fica em branco, porque a meta mensal está lançada no primeiro dia do mês.
+	measure '45 Meta Grafico Evolucao' = IF( NOT ISINSCOPE( dCalendario[Dia] ), [43 Meta Comparavel] )
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		displayFolder: 03. Formatações
+		lineageTag: 48d308b7-78a8-4afe-b78b-0dfd726089bf
+
+	/// Variação do faturamento contra o mês anterior, para o rótulo do gráfico de evolução da guia Comercial. Só aparece por mês e com um único ano no filtro, para os rótulos não se sobreporem.
+	measure '56 Rotulo Variacao Mensal' =
+			VAR _anos = CALCULATE( DISTINCTCOUNT( dCalendario[Ano] ), ALLSELECTED( dCalendario ) )
+			RETURN
+			    IF(
+			        _anos = 1 && ISINSCOPE( dCalendario[Mes Abreviado] ) && NOT ISINSCOPE( dCalendario[Dia] ),
+			        [24 Faturamento MoM %]
+			    )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 03. Formatações
+		lineageTag: 44164e9f-fedc-4de3-b5b0-76169e548694
+
+	/// Quatro indicadores da guia Vendedores em HTML (design system 2026, tema claro): faturamento, margem, resultado e comissão, com a variação contra o ano anterior. Ajusta-se ao tamanho do visual. Só leitura.
+	measure '70 HTML Cartoes Vendedor' =
+			VAR _umAno = HASONEVALUE( dCalendario[Ano] )
+			VAR _meta = [44 Porcentagem Meta Comparavel]
+			-- Cores de design-system/tokens.json, tema claro
+			VAR _css = "<style>.cv{--texto:#111827;--texto-2:#4B5563;--texto-3:#5F6B7A;--ok:#1A7F37;--ruim:#CF222E;--atencao:#8A5C00;font-family:'Segoe UI',sans-serif;color:var(--texto);height:calc(100vh - 6px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:1fr 1fr;gap:4px 12px;align-items:center;padding:0 4px 0 10px;box-sizing:border-box;font-variant-numeric:tabular-nums}.cv .b{min-width:0}.cv .r{font-size:12px;color:var(--texto-2)}.cv .v{font-size:20px;font-weight:600;line-height:24px}.cv .c{font-size:12px;font-weight:600;color:var(--texto-2);white-space:nowrap}.cv .d{font-size:11px;color:var(--texto-3);white-space:nowrap}.cv .ok{color:var(--ok)}.cv .ruim{color:var(--ruim)}.cv .atencao{color:var(--atencao)}</style>"
+			-- Um indicador por linha: valor, variação contra o ano anterior e valor do ano anterior
+			VAR _dados =
+			    UNION(
+			        ROW( "@o", 1, "@nome", "Faturamento", "@v", [01 Faturamento], "@var", IF( _umAno, [23 Faturamento YoY %] ), "@ly", BLANK() ),
+			        ROW( "@o", 2, "@nome", "Margem", "@v", [10 Margem], "@var", IF( _umAno, [36 Margem YoY p.p.] ), "@ly", IF( _umAno, [26 Margem LY] ) ),
+			        ROW( "@o", 3, "@nome", "Resultado", "@v", [09 Resultado], "@var", IF( _umAno, [31 Resultado YoY %] ), "@ly", IF( _umAno, [30 Resultado LY] ) ),
+			        ROW( "@o", 4, "@nome", "Comissão", "@v", [07 Comissao], "@var", IF( _umAno, [34 Comissao YoY %] ), "@ly", IF( _umAno, [33 Comissao LY] ) )
+			    )
+			VAR _blocos =
+			    CONCATENATEX(
+			        _dados,
+			        VAR _pct = [@o] = 2
+			        VAR _v = [@v]
+			        VAR _ly = [@ly]
+			        VAR _d = [@var]
+			        VAR _vTxt =
+			            SWITCH(
+			                TRUE(),
+			                ISBLANK( _v ), "&ndash;",
+			                _pct, FORMAT( _v, "0.00 %", "pt-BR" ),
+			                IF( _v < 0, "-", "" ) & "R$ " &
+			                    SWITCH( TRUE(), ABS( _v ) >= 1E9, FORMAT( ABS( _v ) / 1E9, "0.00", "pt-BR" ) & " bi", ABS( _v ) >= 1E6, FORMAT( ABS( _v ) / 1E6, "0.0", "pt-BR" ) & " mi", FORMAT( ABS( _v ) / 1E3, "0", "pt-BR" ) & " mil" )
+			            )
+			        VAR _lyTxt =
+			            IF(
+			                _pct,
+			                FORMAT( _ly, "0.00 %", "pt-BR" ),
+			                IF( _ly < 0, "-", "" ) & "R$ " &
+			                    SWITCH( TRUE(), ABS( _ly ) >= 1E9, FORMAT( ABS( _ly ) / 1E9, "0.00", "pt-BR" ) & " bi", ABS( _ly ) >= 1E6, FORMAT( ABS( _ly ) / 1E6, "0.0", "pt-BR" ) & " mi", FORMAT( ABS( _ly ) / 1E3, "0", "pt-BR" ) & " mil" )
+			            )
+			        VAR _cmp =
+			            SWITCH(
+			                TRUE(),
+			                NOT _umAno, "<div class='c'>Escolha um ano</div>",
+			                ISBLANK( _d ), "<div class='c'>Sem ano anterior</div>",
+			                "<div class='c " & SWITCH( TRUE(), _d > 0, "ok'>▲ ", _d < 0, "ruim'>▼ ", "'>" )
+			                    & IF( _pct, FORMAT( _d, "+0.00;-0.00;0.00", "pt-BR" ) & " p.p.", FORMAT( _d, "+0.0 %;-0.0 %;0.0 %", "pt-BR" ) ) & " vs. ano anterior</div>"
+			            )
+			        VAR _det =
+			            SWITCH(
+			                TRUE(),
+			                [@o] = 1 && ISBLANK( _meta ), "<div class='d'>Meta: não se aplica</div>",
+			                [@o] = 1, "<div class='d " & SWITCH( TRUE(), _meta >= 1, "ok", _meta >= 0.9, "atencao", "ruim" ) & "'>Meta: " & FORMAT( _meta, "0.0 %", "pt-BR" ) & " atingida</div>",
+			                ISBLANK( _ly ), "<div class='d'>&nbsp;</div>",
+			                "<div class='d'>Ano anterior: " & _lyTxt & "</div>"
+			            )
+			        RETURN "<div class='b'><div class='r'>" & [@nome] & "</div><div class='v'>" & _vTxt & "</div>" & _cmp & _det & "</div>",
+			        "",
+			        [@o], ASC
+			    )
+			RETURN
+			    _css & "<div class='cv'>" & _blocos & "</div>"
+		displayFolder: .Visuais SVG
+		lineageTag: 5d0c8f1e-7a34-4b52-9c61-2f70a4be7013
 
 	partition _Medidas-332540c9-11b5-4161-9242-ae9d094a8fc8 = m
 		mode: import

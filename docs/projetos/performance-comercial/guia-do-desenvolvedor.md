@@ -42,7 +42,7 @@ Prefira editar pelo Power BI Desktop e salvar. Editar o TMDL à mão funciona, m
         displayFolder: 01.Principais
     ```
 
-    Hoje só 8 das 50 medidas têm `///` e 9 têm comentário `//`.
+    Hoje 23 das 61 medidas têm `///` e 8 começam com comentário `//`.
 
 ## Nomes
 
@@ -63,9 +63,9 @@ Prefira editar pelo Power BI Desktop e salvar. Editar o TMDL à mão funciona, m
 |---|---|---|
 | 01 a 13 | Principais | `01 Faturamento`, `10 Margem`, `12 Positivação Clientes` |
 | 20 a 36 | Comparações no tempo | `22 Faturamento LY`, `23 Faturamento YoY %` |
-| 40 a 44 | Metas | `40 Meta`, `41 Porcentagem Meta` |
-| 50 a 55 | Auxiliares e formatação | `50 Eixo Y max Grafico Comercial`, `52 Rank Cidade` |
-| 60 a 67 | Visuais SVG, HTML e cores | `60 SVG Cartao Faturamento v1`, `66 Meta Cor` |
+| 40 a 45 | Metas | `40 Meta`, `41 Porcentagem Meta` |
+| 50 a 56 | Auxiliares e formatação | `50 Eixo Y max Grafico Comercial`, `52 Rank Cidade` |
+| 60 a 69 | Visuais SVG, HTML e cores | `60 SVG Cartao Faturamento v1`, `66 Meta Cor` |
 | sem número | Tabela `zMetricas` | `Linha Atual`, `Seta para Cima` |
 
 Sufixos de tempo: `LY` (mesmo período do ano anterior), `LM` (mês anterior), `YoY` (variação contra o ano anterior) e `MoM` (variação contra o mês anterior). O acumulado no ano (YTD) é `Acumulado`, sem sufixo.
@@ -76,13 +76,13 @@ As faixas **80 a 89** (rankings) e **90 a 99** (testes e desenvolvimento) contin
 
 ## Padrões de DAX usados no projeto
 
-O que o código do modelo faz hoje (conferido nas 50 medidas):
+O que o código do modelo faz hoje (conferido nas 61 medidas):
 
-- **Divisão com `DIVIDE`:** as 11 medidas que dividem usam `DIVIDE(..., ..., BLANK())`, e nenhuma usa o operador `/`. Com denominador zero, o resultado fica em branco.
-- **Variáveis (`VAR`):** 22 medidas usam variáveis, entre elas todas as de variação (`YoY` e `MoM`), a `04 Margem Bruta` e as de SVG. As medidas curtas (soma, subtração) não usam.
+- **Divisão com `DIVIDE`:** 13 medidas usam `DIVIDE`, 12 delas no formato `DIVIDE(..., ..., BLANK())`. A `69 HTML - Visual 03 - Comerical - Medida` usa `DIVIDE` sem o terceiro argumento, que também devolve branco. O operador `/` só aparece nas medidas de visual, para abreviar valores com divisor fixo (mil, milhão, bilhão). Com denominador zero, o resultado fica em branco.
+- **Variáveis (`VAR`):** 31 medidas usam variáveis, entre elas todas as de variação (`YoY` e `MoM`), a `04 Margem Bruta` e as de SVG. As medidas curtas (soma, subtração) não usam.
 - **Filtro de status explícito:** as medidas de valor filtram `dStatus[Id Status] = 1` dentro de `CALCULATE`.
 - **Comparações no tempo:** usam `SAMEPERIODLASTYEAR`, `DATEADD` e `DATESYTD`, com o filtro `dCalendario[Datas com Venda] = TRUE()` (ver [Comparações no tempo](regras-de-negocio.md#comparacoes-no-tempo)).
-- **Sem `FILTER`:** nenhuma medida usa a função `FILTER`.
+- **Quase sem `FILTER`:** só a `69 HTML - Visual 03 - Comerical - Medida` usa a função `FILTER`, sobre uma tabela já resumida por gerente.
 - **Colunas calculadas:** só existem em `dCalendario` (`Datas com Venda`, `Semana dia Num` e `Semana dia Nome`). Valores de linha, como o total de uma venda, são calculados por medida (`SUMX`), não por coluna.
 - **Formatos de exibição:** moeda `"R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00` (algumas medidas sem centavos), percentual `0.00%;-0.00%;0.00%` e inteiros `#,0` ou `0`.
 

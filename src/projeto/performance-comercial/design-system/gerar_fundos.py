@@ -6,12 +6,17 @@ Segue a especificação "Fundo das guias (Fase 1)" do design system
 Uso:
     python gerar_fundos.py            # gera fundos/fundo-<guia>.svg
     python gerar_fundos.py --png      # também exporta PNG 2560 x 1440 pelo Microsoft Edge
+    python gerar_fundos.py --bases --png  # bases do tema claro (Capa, supervisor, vendedor)
+    python gerar_fundos.py --claro        # os 7 fundos finais do tema claro (PNG), a partir da maquete-v2.html
+    python gerar_fundos.py --transicao    # fundos de transição das páginas atuais (Comercial, Vendedores, Analítico, Mapa calor)
+    python gerar_fundos.py --dicas        # fundos claros das três dicas de ferramenta
 
 Para uma guia nova, acrescente uma entrada em GUIAS.
 """
 from __future__ import annotations
 
 import argparse
+import json
 import shutil
 import subprocess
 import sys
@@ -20,15 +25,18 @@ from pathlib import Path
 
 PASTA = Path(__file__).resolve().parent / "fundos"
 
-# Tokens do design system
-FUNDO = "#0A1A4A"
-MENU = "#0D1F55"
-PAINEL = "#0F2557"
-PAINEL_ELEVADO = "#15306A"
-PAINEL_HOVER = "#1C3A7A"
-TEXTO = "#FFFFFF"
-TEXTO_2 = "#C9CCE0"
-ACENTO = "#3987E5"
+# Tokens do design system: fonte única em tokens.json (ver gerar_tokens.py)
+# O fundo aprovado da guia Comercial é do tema escuro; os fundos do tema claro entram na Etapa 2 do rebrand.
+TEMA_FUNDO = "escuro"
+_COR = json.loads((Path(__file__).resolve().parent / "tokens.json").read_text(encoding="utf-8"))["temas"][TEMA_FUNDO]["cor"]
+FUNDO = _COR["fundo"]
+MENU = _COR["menu"]
+PAINEL = _COR["painel"]
+PAINEL_ELEVADO = _COR["painel-elevado"]
+PAINEL_HOVER = _COR["painel-hover"]
+TEXTO = _COR["texto"]
+TEXTO_2 = _COR["texto-2"]
+ACENTO = _COR["acento"]
 FONTE = "'Segoe UI', 'Segoe UI Variable', sans-serif"
 
 # Ícones de contorno, grade 24 x 24, traço 1,75
@@ -72,6 +80,36 @@ GUIAS = {
         ],
     },
 }
+
+
+# Bases do tema claro (Fase 2): cinza neutro e brilhos na cor da perspectiva, sem texto nem formas.
+# Substituem as imagens que seriam geradas com IA (decisão de 08/12/2026).
+_TOKENS = json.loads((Path(__file__).resolve().parent / "tokens.json").read_text(encoding="utf-8"))
+FUNDO_CLARO = _TOKENS["temas"]["claro"]["cor"]["fundo"]
+AZUL = _TOKENS["perspectiva"]["supervisor"]
+VERDE = _TOKENS["perspectiva"]["vendedor"]
+
+# Brilhos: (cor, cx, cy, rx, ry, opacidade), em coordenadas 1280 x 720
+BASES = {
+    "capa": [(AZUL, 330, 400, 330, 220, 1), (VERDE, 950, 410, 330, 220, 1),
+             (AZUL, 1200, 40, 260, 200, .5), (VERDE, 60, 700, 260, 180, .5)],
+    "supervisor": [(AZUL, 40, 230, 200, 200, 1), (AZUL, 1200, 0, 300, 260, .55), (AZUL, 40, 740, 300, 240, .4)],
+    "vendedor": [(VERDE, 40, 230, 200, 200, 1), (VERDE, 1200, 0, 300, 260, .55), (VERDE, 40, 740, 300, 240, .4)],
+}
+
+
+def svg_base(chave: str) -> str:
+    p = ['<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">',
+         f'<title>Base do fundo: {chave}</title>', '<defs>']
+    for cor in {b[0] for b in BASES[chave]}:
+        p.append(f'<radialGradient id="g{cor[1:]}"><stop offset="0" stop-color="{cor}" stop-opacity=".45"/>'
+                 f'<stop offset="1" stop-color="{cor}" stop-opacity="0"/></radialGradient>')
+    p.append('</defs>')
+    p.append(f'<rect width="1280" height="720" fill="{FUNDO_CLARO}"/>')
+    for cor, cx, cy, rx, ry, op in BASES[chave]:
+        p.append(f'<ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}" fill="url(#g{cor[1:]})" opacity="{op:g}"/>')
+    p.append('</svg>')
+    return "\n".join(p) + "\n"
 
 
 def icone(nome: str, x: float, y: float, tamanho: int, cor: str) -> str:
@@ -160,11 +198,155 @@ def exportar_png(svg: Path, png: Path) -> None:
                        check=True, capture_output=True, timeout=120)
 
 
+# ---------------------------------------------------------------------------
+# Fundos finais do tema claro (Fase 2): fotografados da maquete-v2.html aprovada.
+# O Edge abre a maquete, monta a guia, esconde o que é dinâmico (números, gráficos, valores
+# dos seletores, chip do cabeçalho) e põe a base fundo-<x>-base.png atrás. O vidro líquido
+# da Capa e do menu desfoca essa base de verdade (backdrop-filter).
+# ---------------------------------------------------------------------------
+MENU_SUPERVISOR = [["Capa", "casa"], ["Equipe", "tendencia"], ["Vendedores", "pessoas"],
+                   ["Explorar", "bussola"], ["Insights", "lampada"]]
+MENU_VENDEDOR = [["Capa", "casa"], ["Meu desempenho", "tendencia"], ["Minha carteira", "carteira"]]
+SEL_SUPERVISOR = [[856, 200, "Gerente", "", "pessoas"], [1064, 200, "Ano", "", "calendario"]]
+SEL_VENDEDOR = [[856, 200, "Vendedor", "", "pessoa"], [1064, 200, "Ano", "", "calendario"]]
+
+# tela: função da maquete que já tem a guia com painéis; sem tela, só menu e cabeçalho
+# (painéis entram quando a spec da guia definir o layout)
+GUIAS_CLARO = {
+    "capa": {"base": "capa", "tela": "telaCapa"},
+    "equipe": {"base": "supervisor", "tela": "telaEquipe"},
+    "vendedores": {"base": "supervisor", "trilha": "Supervisor", "guia": "Vendedores", "menu": MENU_SUPERVISOR, "sel": SEL_SUPERVISOR},
+    "explorar": {"base": "supervisor", "trilha": "Supervisor", "guia": "Explorar", "menu": MENU_SUPERVISOR, "sel": SEL_SUPERVISOR},
+    "insights": {"base": "supervisor", "trilha": "Supervisor", "guia": "Insights", "menu": MENU_SUPERVISOR, "sel": SEL_SUPERVISOR},
+    "meu-desempenho": {"base": "vendedor", "tela": "telaDesempenho"},
+    "minha-carteira": {"base": "vendedor", "trilha": "Vendedor", "guia": "Minha carteira", "menu": MENU_VENDEDOR, "sel": SEL_VENDEDOR},
+}
+
+# Fundos de transição: as páginas que o relatório tem hoje, no visual novo, até as specs das
+# guias novas (Supervisor e Vendedor) saírem. Menu com as páginas atuais, cabeçalho com assentos
+# vazios (Ano, Mês, Filtros) e painéis vazios do tamanho dos visuais que já existem; o título
+# de cada painel fica no próprio visual, para não prometer um conteúdo que o gráfico não mostra.
+MENU_ATUAL = [["Capa", "casa"], ["Comercial", "tendencia"], ["Vendedores", "pessoas"],
+              ["Analítico", "grafico"], ["Mapa calor", "calendario"]]
+SEL_ATUAL = [[792, 160, "", "", "calendario"], [960, 160, "", "", "calendario"], [1128, 136, "", "", "filtro"]]
+GUIAS_TRANSICAO = {
+    "comercial": {"base": "supervisor", "guia": "Comercial", "paineis": [
+        [128, 88, 752, 148], [128, 252, 752, 212], [128, 480, 368, 224], [512, 480, 368, 224], [896, 88, 368, 616]]},
+    "vendedores": {"base": "vendedor", "guia": "Vendedores", "paineis": [
+        [128, 88, 176, 196], [320, 88, 400, 196], [736, 88, 248, 196], [1000, 88, 264, 196],
+        [128, 300, 560, 194], [704, 300, 560, 194], [128, 510, 560, 194], [704, 510, 560, 194]]},
+    "analitico": {"base": "supervisor", "guia": "Analítico", "paineis": [[128, 88, 1136, 616]]},
+    "mapa-calor": {"base": "supervisor", "guia": "Mapa calor", "titulo": "Mapa de calor", "paineis": [
+        [128, 88, 560, 616], [704, 88, 560, 300], [704, 404, 560, 300]]},
+}
+for _g in GUIAS_TRANSICAO.values():
+    _g.update(trilha="Performance Comercial", menu=MENU_ATUAL, sel=SEL_ATUAL)
+    _g.setdefault("titulo", _g["guia"])
+
+CSS_MODO_FUNDO = """
+*,*::before,*::after{animation:none!important;transition:none!important}
+body{margin:0;background:var(--fundo)}
+.pagina{margin:0!important}
+.modo-fundo .brilho,.modo-fundo .mancha,.modo-fundo .menu-brilho,.modo-fundo .botao-nativo{display:none}
+.modo-fundo .painel:not(.cartao) > :not(.cab),.modo-fundo .cab .dir,
+.modo-fundo .titulo-pag .html,.modo-fundo .seletor > *{visibility:hidden}
+"""
+
+JS_MODO_FUNDO = r"""
+(() => {
+  const P = window.__FUNDO__;
+  const html = P.tela ? window[P.tela]() :
+    `<div class="pagina" data-perspectiva="${P.persp}">${menu(P.menu, P.guia)}${cabecalho(P.trilha, P.guia, P.titulo || P.guia, '', P.sel)}` +
+    (P.paineis || []).map(([x, y, w, h]) => painel(x, y, w, h, '')).join('') + `</div>`;
+  document.body.innerHTML = html;
+  const pg = document.querySelector('.pagina');
+  pg.classList.add('ativa', 'modo-fundo');
+  // o ano muda com o filtro: não pode ficar fixo no fundo (o período aparece no chip do cabeçalho)
+  pg.querySelectorAll('.cab').forEach(c => c.innerHTML = c.innerHTML.replace(/ em \d{4}/, ''));
+  pg.style.background = `var(--fundo) url('fundos/fundo-${P.base}-base.png') 0 0 / 1280px 720px no-repeat`;
+})();
+"""
+
+
+def html_guia_claro(chave: str, guias: dict = GUIAS_CLARO) -> str:
+    g = dict(guias[chave])
+    g["persp"] = "vendedor" if g["base"] == "vendedor" else "supervisor"
+    pasta = Path(__file__).resolve().parent
+    fonte = (pasta / "maquete-v2.html").read_text(encoding="utf-8")
+    fonte = fonte.replace("<head>", f'<head>\n<base href="{pasta.as_uri()}/">', 1)
+    fonte = fonte.replace("</head>", f"<style>{CSS_MODO_FUNDO}</style>\n</head>", 1)
+    extra = f"<script>window.__FUNDO__ = {json.dumps(g, ensure_ascii=False)};{JS_MODO_FUNDO}</script>\n</body>"
+    return fonte.replace("</body>", extra, 1)
+
+
+# Dicas de ferramenta: largura e altura da página no Power BI
+DICAS = {
+    "dica-evolucao": (180, 330),
+    "dica-gerente": (320, 240),
+    "dica-tabela": (430, 450),
+}
+
+
+def html_dica(largura: int, altura: int) -> str:
+    cor = json.loads((Path(__file__).resolve().parent / "tokens.json").read_text(encoding="utf-8"))["temas"]["claro"]["cor"]
+    return f"""<!doctype html><meta charset="utf-8"><style>
+html,body{{margin:0;background:{cor["painel"]}}}
+.dica{{box-sizing:border-box;width:{largura}px;height:{altura}px;border:1px solid {cor["dado-neutro"]};
+border-top:3px solid {cor["acento"]};
+background:radial-gradient(90% 45% at 100% 0%,rgba(57,135,229,.12),transparent 70%),{cor["painel"]}}}
+</style><div class="dica"></div>"""
+
+
+def exportar_html(html_txt: str, png: Path, largura: int = 1280, altura: int = 720) -> None:
+    edge = achar_edge()
+    if not edge:
+        sys.exit("Microsoft Edge não encontrado.")
+    with tempfile.TemporaryDirectory() as tmp:
+        html = Path(tmp) / "fundo.html"
+        html.write_text(html_txt, encoding="utf-8")
+        subprocess.run([edge, "--headless", "--hide-scrollbars", "--allow-file-access-from-files",
+                        "--force-device-scale-factor=2", f"--window-size={largura},{altura}", "--virtual-time-budget=2000",
+                        f"--user-data-dir={Path(tmp) / 'perfil'}",
+                        f"--screenshot={png}", html.as_uri()],
+                       check=True, capture_output=True, timeout=180)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--png", action="store_true", help="exporta PNG 2560 x 1440 pelo Edge")
+    ap.add_argument("--claro", action="store_true", help="gera os 7 fundos finais do tema claro (PNG)")
+    ap.add_argument("--transicao", action="store_true", help="gera os fundos de transição das páginas atuais (PNG)")
+    ap.add_argument("--dicas", action="store_true", help="gera os fundos claros das dicas de ferramenta (PNG)")
+    ap.add_argument("--bases", action="store_true", help="gera só as bases do tema claro (fundo-<base>-base)")
     args = ap.parse_args()
     PASTA.mkdir(exist_ok=True)
+    if args.dicas:
+        for chave, (largura, altura) in DICAS.items():
+            png = PASTA / f"fundo-{chave}.png"
+            exportar_html(html_dica(largura, altura), png, largura, altura)
+            print(f"gerado {png.name} ({png.stat().st_size // 1024} KB)")
+        return
+    if args.transicao:
+        for chave in GUIAS_TRANSICAO:
+            png = PASTA / f"fundo-transicao-{chave}.png"
+            exportar_html(html_guia_claro(chave, GUIAS_TRANSICAO), png)
+            print(f"gerado {png.name} ({png.stat().st_size // 1024} KB)")
+        return
+    if args.claro:
+        for chave in GUIAS_CLARO:
+            png = PASTA / f"fundo-{chave}.png"
+            exportar_html(html_guia_claro(chave), png)
+            print(f"gerado {png.name} ({png.stat().st_size // 1024} KB)")
+        return
+    if args.bases:
+        for chave in BASES:
+            svg = PASTA / f"fundo-{chave}-base.svg"
+            svg.write_text(svg_base(chave), encoding="utf-8", newline="\n")
+            print(f"gerado {svg.name}")
+            if args.png:
+                exportar_png(svg, svg.with_suffix(".png"))
+                print(f"gerado {svg.with_suffix('.png').name}")
+        return
     for chave, guia in GUIAS.items():
         svg = PASTA / f"fundo-{chave}.svg"
         svg.write_text(svg_guia(guia), encoding="utf-8", newline="\n")

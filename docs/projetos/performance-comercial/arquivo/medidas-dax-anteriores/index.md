@@ -79,31 +79,31 @@ O modelo renomeou as medidas com prefixo numérico (por exemplo, `Faturamento` v
 
 | Nome no relatório | Medida atual (inferida) | Guias |
 |---|---|---|
-| `Abatimento` | `08 Abatimento` | [Analítico](../../guias-do-relatorio/analitico.md), [Analítico antes](../../arquivo/guias-anteriores.md) |
-| `cartao  faturamento svg v1` | `60 SVG Cartao Faturamento v1` | [Vendedores](../../guias-do-relatorio/vendedores.md), [Comercial antes](../../arquivo/guias-anteriores.md), [Vendedores antes](../../arquivo/guias-anteriores.md) |
-| `cartao  margem svg v1` | `61 SVG Cartao Margem v1` | [Comercial](../../guias-do-relatorio/comercial.md), [Vendedores](../../guias-do-relatorio/vendedores.md), [Comercial antes](../../arquivo/guias-anteriores.md), [Vendedores antes](../../arquivo/guias-anteriores.md) |
-| `cartao  resultado svg v1` | `62 SVG Cartao Resultado v1` | [Comercial](../../guias-do-relatorio/comercial.md), [Vendedores](../../guias-do-relatorio/vendedores.md), [Comercial antes](../../arquivo/guias-anteriores.md), [Vendedores antes](../../arquivo/guias-anteriores.md) |
-| `cartao comissao svg v1` | `63 SVG Cartao Comissao v1` | [Vendedores](../../guias-do-relatorio/vendedores.md), [Vendedores antes](../../arquivo/guias-anteriores.md) |
-| `Comissao` | `07 Comissao` | [Vendedores](../../guias-do-relatorio/vendedores.md), [Vendedores antes](../../arquivo/guias-anteriores.md) |
-| `Diferença Meta` | `42 Diferença Meta` | [Vendedores](../../guias-do-relatorio/vendedores.md), [Vendedores antes](../../arquivo/guias-anteriores.md) |
-| `Eixo Y max Grafico Comercial` | `50 Eixo Y max Grafico Comercial` | [Comercial](../../guias-do-relatorio/comercial.md), [Comercial antes](../../arquivo/guias-anteriores.md) |
-| `Faturamento` | `01 Faturamento` | [Comercial](../../guias-do-relatorio/comercial.md), [Analítico](../../guias-do-relatorio/analitico.md), [Mapa Calor](../../guias-do-relatorio/mapa-calor.md), [Vendedores](../../guias-do-relatorio/vendedores.md), [Comercial antes](../../arquivo/guias-anteriores.md), [Analítico antes](../../arquivo/guias-anteriores.md), [Mapa Calor antes](../../arquivo/guias-anteriores.md), [Vendedores antes](../../arquivo/guias-anteriores.md), [TooltiposGrafico01](../../guias-do-relatorio/dica-evolucao-faturamento.md), [TooltiposTabela](../../guias-do-relatorio/dica-tabela-vendedores.md) |
-| `Faturamento Acumulado` | `20 Faturamento Acumulado` | [Mapa Calor](../../guias-do-relatorio/mapa-calor.md), [Mapa Calor antes](../../arquivo/guias-anteriores.md) |
-| `Faturamento Acumulado LY` | `21 Faturamento Acumulado LY` | [Mapa Calor](../../guias-do-relatorio/mapa-calor.md), [Mapa Calor antes](../../arquivo/guias-anteriores.md) |
-| `Faturamento LY` | `22 Faturamento LY` | [Mapa Calor](../../guias-do-relatorio/mapa-calor.md), [Mapa Calor antes](../../arquivo/guias-anteriores.md) |
-| `Faturamento MoM %` | `24 Faturamento MoM %` | [Comercial](../../guias-do-relatorio/comercial.md), [Comercial antes](../../arquivo/guias-anteriores.md) |
-| `Margem` | `10 Margem` | [Comercial](../../guias-do-relatorio/comercial.md), [Analítico](../../guias-do-relatorio/analitico.md), [Vendedores](../../guias-do-relatorio/vendedores.md), [Comercial antes](../../arquivo/guias-anteriores.md), [Analítico antes](../../arquivo/guias-anteriores.md), [Vendedores antes](../../arquivo/guias-anteriores.md) |
-| `max Y visual 01 pg Vendedores` | `53 Max Y Visual 01 pg Vendedores` | [Vendedores](../../guias-do-relatorio/vendedores.md), [Vendedores antes](../../arquivo/guias-anteriores.md) |
-| `Meta` | `40 Meta` | [Vendedores](../../guias-do-relatorio/vendedores.md), [Vendedores antes](../../arquivo/guias-anteriores.md), [TooltiposGrafico01](../../guias-do-relatorio/dica-evolucao-faturamento.md) |
-| `Meta Cor` | `66 Meta Cor` | [Vendedores](../../guias-do-relatorio/vendedores.md), [Vendedores antes](../../arquivo/guias-anteriores.md) |
+| `Abatimento` | `08 Abatimento` | [Analítico](../../guias-do-relatorio/analitico.md), Analítico antes (removida) |
+| `cartao  faturamento svg v1` | `60 SVG Cartao Faturamento v1` | [Vendedores](../../guias-do-relatorio/vendedores.md), Comercial antes (removida), Vendedores antes (removida) |
+| `cartao  margem svg v1` | `61 SVG Cartao Margem v1` | [Comercial](../../guias-do-relatorio/comercial.md), [Vendedores](../../guias-do-relatorio/vendedores.md), Comercial antes (removida), Vendedores antes (removida) |
+| `cartao  resultado svg v1` | `62 SVG Cartao Resultado v1` | [Comercial](../../guias-do-relatorio/comercial.md), [Vendedores](../../guias-do-relatorio/vendedores.md), Comercial antes (removida), Vendedores antes (removida) |
+| `cartao comissao svg v1` | `63 SVG Cartao Comissao v1` | [Vendedores](../../guias-do-relatorio/vendedores.md), Vendedores antes (removida) |
+| `Comissao` | `07 Comissao` | [Vendedores](../../guias-do-relatorio/vendedores.md), Vendedores antes (removida) |
+| `Diferença Meta` | `42 Diferença Meta` | [Vendedores](../../guias-do-relatorio/vendedores.md), Vendedores antes (removida) |
+| `Eixo Y max Grafico Comercial` | `50 Eixo Y max Grafico Comercial` | [Comercial](../../guias-do-relatorio/comercial.md), Comercial antes (removida) |
+| `Faturamento` | `01 Faturamento` | [Comercial](../../guias-do-relatorio/comercial.md), [Analítico](../../guias-do-relatorio/analitico.md), [Mapa Calor](../../guias-do-relatorio/mapa-calor.md), [Vendedores](../../guias-do-relatorio/vendedores.md), Comercial antes (removida), Analítico antes (removida), Mapa Calor antes (removida), Vendedores antes (removida), [TooltiposGrafico01](../../guias-do-relatorio/dica-evolucao-faturamento.md), [TooltiposTabela](../../guias-do-relatorio/dica-tabela-vendedores.md) |
+| `Faturamento Acumulado` | `20 Faturamento Acumulado` | [Mapa Calor](../../guias-do-relatorio/mapa-calor.md), Mapa Calor antes (removida) |
+| `Faturamento Acumulado LY` | `21 Faturamento Acumulado LY` | [Mapa Calor](../../guias-do-relatorio/mapa-calor.md), Mapa Calor antes (removida) |
+| `Faturamento LY` | `22 Faturamento LY` | [Mapa Calor](../../guias-do-relatorio/mapa-calor.md), Mapa Calor antes (removida) |
+| `Faturamento MoM %` | `24 Faturamento MoM %` | [Comercial](../../guias-do-relatorio/comercial.md), Comercial antes (removida) |
+| `Margem` | `10 Margem` | [Comercial](../../guias-do-relatorio/comercial.md), [Analítico](../../guias-do-relatorio/analitico.md), [Vendedores](../../guias-do-relatorio/vendedores.md), Comercial antes (removida), Analítico antes (removida), Vendedores antes (removida) |
+| `max Y visual 01 pg Vendedores` | `53 Max Y Visual 01 pg Vendedores` | [Vendedores](../../guias-do-relatorio/vendedores.md), Vendedores antes (removida) |
+| `Meta` | `40 Meta` | [Vendedores](../../guias-do-relatorio/vendedores.md), Vendedores antes (removida), [TooltiposGrafico01](../../guias-do-relatorio/dica-evolucao-faturamento.md) |
+| `Meta Cor` | `66 Meta Cor` | [Vendedores](../../guias-do-relatorio/vendedores.md), Vendedores antes (removida) |
 | `nome vendedor` | `54 Nome Vendedor` | [TooltipRosca](../../guias-do-relatorio/dica-gerente-vendedores.md) |
-| `Porcentagem Meta` | `41 Porcentagem Meta` | [Vendedores](../../guias-do-relatorio/vendedores.md), [Vendedores antes](../../arquivo/guias-anteriores.md), [TooltiposGrafico01](../../guias-do-relatorio/dica-evolucao-faturamento.md), [TooltiposTabela](../../guias-do-relatorio/dica-tabela-vendedores.md) |
-| `Positivação Clientes` | `12 Positivação Clientes` | [Analítico](../../guias-do-relatorio/analitico.md), [Vendedores](../../guias-do-relatorio/vendedores.md), [Analítico antes](../../arquivo/guias-anteriores.md), [Vendedores antes](../../arquivo/guias-anteriores.md) |
-| `Positivação Produtos` | `13 Positivação Produtos` | [Analítico](../../guias-do-relatorio/analitico.md), [Analítico antes](../../arquivo/guias-anteriores.md) |
-| `Qtde Vendas` | `11 Qtde Vendas` | [Analítico](../../guias-do-relatorio/analitico.md), [Analítico antes](../../arquivo/guias-anteriores.md) |
-| `rank cidade` | `52 Rank Cidade` | [Comercial](../../guias-do-relatorio/comercial.md), [Comercial antes](../../arquivo/guias-anteriores.md) |
-| `Resultado` | `09 Resultado` | [Analítico](../../guias-do-relatorio/analitico.md), [Vendedores](../../guias-do-relatorio/vendedores.md), [Comercial antes](../../arquivo/guias-anteriores.md), [Analítico antes](../../arquivo/guias-anteriores.md), [Vendedores antes](../../arquivo/guias-anteriores.md) |
-| `tabela hml contente lite v1` | `64 SVG Tabela HTML Content Lite v1` | [Comercial antes](../../arquivo/guias-anteriores.md) |
+| `Porcentagem Meta` | `41 Porcentagem Meta` | [Vendedores](../../guias-do-relatorio/vendedores.md), Vendedores antes (removida), [TooltiposGrafico01](../../guias-do-relatorio/dica-evolucao-faturamento.md), [TooltiposTabela](../../guias-do-relatorio/dica-tabela-vendedores.md) |
+| `Positivação Clientes` | `12 Positivação Clientes` | [Analítico](../../guias-do-relatorio/analitico.md), [Vendedores](../../guias-do-relatorio/vendedores.md), Analítico antes (removida), Vendedores antes (removida) |
+| `Positivação Produtos` | `13 Positivação Produtos` | [Analítico](../../guias-do-relatorio/analitico.md), Analítico antes (removida) |
+| `Qtde Vendas` | `11 Qtde Vendas` | [Analítico](../../guias-do-relatorio/analitico.md), Analítico antes (removida) |
+| `rank cidade` | `52 Rank Cidade` | [Comercial](../../guias-do-relatorio/comercial.md), Comercial antes (removida) |
+| `Resultado` | `09 Resultado` | [Analítico](../../guias-do-relatorio/analitico.md), [Vendedores](../../guias-do-relatorio/vendedores.md), Comercial antes (removida), Analítico antes (removida), Vendedores antes (removida) |
+| `tabela hml contente lite v1` | `64 SVG Tabela HTML Content Lite v1` | Comercial antes (removida) |
 
 !!! pendente "Relatório com nomes antigos de medidas"
     25 nomes de medida usados em visuais do relatório não existem no modelo atual. Isso aparece no Power BI como campo não encontrado. As páginas desta documentação ligam cada nome antigo à medida atual pelo nome, mas essa ligação é uma dedução. Confirme abrindo o relatório no Power BI Desktop e, se for o caso, reaponte os visuais para as medidas atuais.

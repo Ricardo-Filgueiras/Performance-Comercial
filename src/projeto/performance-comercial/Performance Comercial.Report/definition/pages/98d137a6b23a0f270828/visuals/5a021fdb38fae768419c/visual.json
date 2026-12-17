@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "5a021fdb38fae768419c",
   "position": {
-    "x": 141.87192118226602,
-    "y": 82.463054187192114,
+    "x": 124.78802992518703,
+    "y": 91.571072319201988,
     "z": 0,
-    "height": 148.9655172413793,
-    "width": 659.70443349753691
+    "height": 143.64089775561098,
+    "width": 753.216957605985
   },
   "visual": {
     "visualType": "htmlContent443BE3AD55E043BF878BED274D3A6865",
@@ -67,7 +67,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -75,6 +75,24 @@
               "expr": {
                 "Literal": {
                   "Value": "'Indicadores principais'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#111827'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
                 }
               }
             }

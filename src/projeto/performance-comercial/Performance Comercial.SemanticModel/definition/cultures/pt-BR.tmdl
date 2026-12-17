@@ -2743,6 +2743,16 @@ cultureInfo pt-BR
 			          "nome do mê": {
 			            "State": "Generated"
 			          }
+			        },
+			        {
+			          "Mês": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
 			        }
 			      ]
 			    },
@@ -2946,6 +2956,16 @@ cultureInfo pt-BR
 			          "42 diferença meta": {
 			            "State": "Generated"
 			          }
+			        },
+			        {
+			          "Diferença para a meta": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
 			        }
 			      ]
 			    },
@@ -3147,6 +3167,16 @@ cultureInfo pt-BR
 			        {
 			          "41 porcentagem meta": {
 			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "% da meta": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
 			          }
 			        },
 			        {
@@ -3642,6 +3672,16 @@ cultureInfo pt-BR
 			          "09 resultado": {
 			            "State": "Generated"
 			          }
+			        },
+			        {
+			          "Resultado": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
 			        }
 			      ]
 			    },
@@ -3658,6 +3698,16 @@ cultureInfo pt-BR
 			          "08 abatimento": {
 			            "State": "Generated"
 			          }
+			        },
+			        {
+			          "Abatimento": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
 			        }
 			      ]
 			    },
@@ -3673,6 +3723,16 @@ cultureInfo pt-BR
 			        {
 			          "07 comissao": {
 			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "Comissão": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
 			          }
 			        }
 			      ]
@@ -3990,6 +4050,16 @@ cultureInfo pt-BR
 			          "13 positivação produtos": {
 			            "State": "Generated"
 			          }
+			        },
+			        {
+			          "Produtos positivados": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
 			        }
 			      ]
 			    },
@@ -4006,6 +4076,16 @@ cultureInfo pt-BR
 			          "12 positivação clientes": {
 			            "State": "Generated"
 			          }
+			        },
+			        {
+			          "Clientes positivados": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
 			        }
 			      ]
 			    },
@@ -4021,6 +4101,16 @@ cultureInfo pt-BR
 			        {
 			          "11 qtde vendas": {
 			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "Qtde. de vendas": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
 			          }
 			        }
 			      ]
@@ -4108,6 +4198,27 @@ cultureInfo pt-BR
 			        }
 			      },
 			      "State": "Generated"
+			    },
+			    "table_medidas.column45_meta_grafico_evolucao": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Medidas",
+			          "ConceptualProperty": "45 Meta Grafico Evolucao"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Meta": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
 			    }
 			  },
 			  "Relationships": {

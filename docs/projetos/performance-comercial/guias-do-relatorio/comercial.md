@@ -12,43 +12,36 @@ Visão geral do desempenho comercial: quanto se faturou, com que resultado e mar
     - no resultado e na margem, o valor do ano anterior.
 
     No canto superior direito, o período analisado e o aviso de dados fictícios (`55 Periodo Analisado`).
-- **Evolução Faturamento:** gráfico de área do faturamento ao longo do tempo. Ao passar o mouse, a dica de ferramenta [evolução do faturamento](dica-evolucao-faturamento.md) mostra mês, faturamento, meta e porcentagem da meta.
-- **Rosca por gerente:** faturamento por gerente. A dica de ferramenta [gerente e vendedores](dica-gerente-vendedores.md) compara o faturamento atual com o do ano anterior.
+- **Evolução Faturamento:** gráfico nativo do faturamento por mês, com a meta comparável em linha tracejada (`45 Meta Grafico Evolucao`). Com um ano no filtro, o rótulo mostra também a variação contra o mês anterior (`56 Rotulo Variacao Mensal`). A meta some no nível de dia e com filtro de unidade, forma de pagamento, cidade, produto ou status. Com mais de um ano no filtro, é preciso rolar o gráfico para ver o período inteiro. Ao passar o mouse, a dica de ferramenta [evolução do faturamento](dica-evolucao-faturamento.md) mostra mês, faturamento, meta e porcentagem da meta.
+- **Rosca por gerente:** faturamento por gerente, desenhado em HTML pela medida `69 HTML - Visual 03 - Comerical - Medida`, com o total no centro e o percentual e o valor na legenda. É só leitura: clicar numa fatia não filtra a guia. A dica de ferramenta [gerente e vendedores](dica-gerente-vendedores.md) compara o faturamento atual com o do ano anterior.
 - **Barras por produto:** faturamento por categoria, produto e subcategoria. A dica de ferramenta [tabela de vendedores](dica-tabela-vendedores.md) detalha por vendedor.
-- **Cidades:** uma tabela personalizada em HTML/SVG, que mostra faturamento abreviado e variação da margem por cidade (e alterna os dois ao passar o mouse), mais duas tabelas por cidade: uma com cidade e faturamento e outra com cidade, faturamento e margem. Botões com marcadores alternam entre as visões de ranking e de desempenho por cidade.
-- **Filtros:** unidade, ano, mês, vendedor e forma de pagamento.
+- **Cidades:** uma tabela personalizada em HTML/SVG, que mostra faturamento abreviado e variação da margem por cidade (e alterna os dois ao passar o mouse). Há também uma tabela nativa com cidade, faturamento e margem, hoje oculta. Os botões que alternavam as duas visões continuam na guia, mas sem efeito, porque os marcadores saíram do relatório.
+- **Filtros:** mês, ano e unidade, em menus suspensos no cabeçalho. Com unidade filtrada, a meta não aparece. Os mesmos três, mais vendedor e forma de pagamento, também ficam num painel hoje oculto, sem botão que o abra (ver [Navegação em transição](index.md#navegacao-em-transicao)).
 
 ## Navegação
 
 | Botão | Destino |
 |---|---|
-| Botão de menu | [Capa](capa.md) |
-| Botão de menu | Comercial (a própria guia) |
-| Botão de menu | [Analítico](analitico.md) |
-| Botão de menu | [Mapa Calor](mapa-calor.md) |
-| Botão de menu | [Vendedores](vendedores.md) |
-| Botão de marcador | marcador `GeralCidadesTab` |
-| Botão de marcador | marcador `MenuComInVisivel01` |
-| Botão de marcador | marcador `MenuComVisivel01` |
-| Botão de marcador | marcador `RankCidVisivel` |
+| Menu lateral (cinco botões) | [Capa](capa.md), Comercial, [Vendedores](vendedores.md), [Analítico](analitico.md) e [Mapa Calor](mapa-calor.md) |
+| "Botão desempenho on" e "Botão Rank off" | sem efeito: os marcadores que eles usavam não existem mais |
 
-Também existem: 2 botão(ões) sem ação definida, usado(s) apenas como rótulo ou moldura.
+Outros três botões, também ligados a marcadores que não existem mais, estão ocultos. Ver [Navegação em transição](index.md#navegacao-em-transicao).
 
 ??? info "Detalhes técnicos"
 
     | Propriedade | Valor |
     |---|---|
     | Nome de exibição | Comercial |
-    | Ordem no relatório | 2 de 12 |
+    | Ordem no relatório | 2 de 14 |
     | Oculta | sim (`HiddenInViewMode`) |
     | Tipo | página |
     | Tamanho | 1280 × 720 |
     | Identificador | `98d137a6b23a0f270828` |
-    | Visuais | 26 (mais 4 grupos) |
+    | Visuais | 25 (mais 2 grupos) |
 
-    **Tipos de visual:** `actionButton` (13), `slicer` (5), `group` (4), `tableEx` (2), `areaChart` (1), `clusteredBarChart` (1), `donutChart` (1), `htmlContent443BE3AD55E043BF878BED274D3A6865` (2), `image` (1).
+    **Tipos de visual:** `actionButton` (10), `slicer` (8), `htmlContent443BE3AD55E043BF878BED274D3A6865` (3), `group` (2), `areaChart` (1), `clusteredBarChart` (1), `image` (1), `tableEx` (1).
 
-    **Medidas usadas:** [`01 Faturamento`](../medidas-dax/01-principais.md#01-faturamento), [`09 Resultado`](../medidas-dax/01-principais.md#09-resultado), [`10 Margem`](../medidas-dax/01-principais.md#10-margem), [`24 Faturamento MoM %`](../medidas-dax/02-temporais.md#24-faturamento-mom), [`50 Eixo Y max Grafico Comercial`](../medidas-dax/03-formatacoes.md#50-eixo-y-max-grafico-comercial), [`60 SVG Cartao Faturamento v1`](../medidas-dax/visuais-svg.md#60-svg-cartao-faturamento-v1), [`61 SVG Cartao Margem v1`](../medidas-dax/visuais-svg.md#61-svg-cartao-margem-v1), [`62 SVG Cartao Resultado v1`](../medidas-dax/visuais-svg.md#62-svg-cartao-resultado-v1), [`64 SVG Tabela HTML Content Lite v1`](../medidas-dax/visuais-svg.md#64-svg-tabela-html-content-lite-v1).
+    **Medidas usadas:** [`01 Faturamento`](../medidas-dax/01-principais.md#01-faturamento), [`10 Margem`](../medidas-dax/01-principais.md#10-margem), [`45 Meta Grafico Evolucao`](../medidas-dax/03-formatacoes.md#45-meta-grafico-evolucao), [`56 Rotulo Variacao Mensal`](../medidas-dax/03-formatacoes.md#56-rotulo-variacao-mensal), [`64 SVG Tabela HTML Content Lite v1`](../medidas-dax/visuais-svg.md#64-svg-tabela-html-content-lite-v1), [`67 HTML Cartoes KPI`](../medidas-dax/visuais-svg.md#67-html-cartoes-kpi), [`69 HTML - Visual 03 - Comerical - Medida`](../medidas-dax/visuais-svg.md#69-html-visual-03-comerical-medida).
 
     **Colunas usadas:**
 
@@ -59,6 +52,6 @@ Também existem: 2 botão(ões) sem ação definida, usado(s) apenas como rótul
     | `dPagamento` | `Forma de Pagamento` |
     | `dProdutos` | `Categoria`, `Produto`, `Subcategoria` |
     | `dUnidades` | `Unidade` |
-    | `dVendedores` | `Gerente`, `Vendedor` |
+    | `dVendedores` | `Vendedor` |
 
     **Regras específicas da guia:** segmentações de dados (filtros) por `Ano`, `Forma de Pagamento`, `Nome do Mês`, `Unidade`, `Vendedor`; dicas de ferramenta usadas: [TooltipRosca](dica-gerente-vendedores.md), [TooltiposGrafico01](dica-evolucao-faturamento.md), [TooltiposTabela](dica-tabela-vendedores.md).

@@ -18,7 +18,7 @@ Dica de ferramenta: não tem navegação. Aparece quando o mouse passa sobre um 
     | Propriedade | Valor |
     |---|---|
     | Nome de exibição | TooltiposTabela |
-    | Ordem no relatório | 12 de 12 |
+    | Ordem no relatório | 14 de 14 |
     | Oculta | sim (`HiddenInViewMode`) |
     | Tipo | dica de ferramenta |
     | Tamanho | 430 × 450 |

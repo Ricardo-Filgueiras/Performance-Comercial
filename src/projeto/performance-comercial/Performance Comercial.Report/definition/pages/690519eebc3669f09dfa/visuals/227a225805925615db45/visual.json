@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.3.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "227a225805925615db45",
   "position": {
-    "x": 687,
-    "y": 310,
+    "x": 708.32917705735656,
+    "y": 303.44139650872819,
     "z": 2000,
-    "height": 165,
-    "width": 532,
+    "height": 185.83541147132169,
+    "width": 557.5062344139651,
     "tabOrder": 3000
   },
   "visual": {
@@ -46,7 +46,8 @@
                 }
               },
               "queryRef": "_Medidas.09 Resultado",
-              "nativeQueryRef": "09 Resultado"
+              "nativeQueryRef": "Resultado",
+              "displayName": "Resultado"
             }
           ]
         }
@@ -119,7 +120,7 @@
                           },
                           "Value": {
                             "Literal": {
-                              "Value": "'#077903'"
+                              "Value": "'#1A7F37'"
                             }
                           }
                         },
@@ -146,7 +147,7 @@
                           },
                           "Value": {
                             "Literal": {
-                              "Value": "'#B8112A'"
+                              "Value": "'#CF222E'"
                             }
                           }
                         }
@@ -204,6 +205,31 @@
                   "Value": "0D"
                 }
               }
+            },
+            "labelColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#4B5563'"
+                    }
+                  }
+                }
+              }
+            },
+            "start": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "end": {
+              "expr": {
+                "Literal": {
+                  "Value": "31D"
+                }
+              }
             }
           }
         }
@@ -213,10 +239,48 @@
       "title": [
         {
           "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Resultado por dia'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#111827'"
+                    }
+                  }
+                }
+              }
+            },
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
+                  "Value": "11D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }

@@ -23,7 +23,7 @@ RANKX(
 
 - **Tabela:** `_Medidas`
 - **Formato:** `0`
-- **Usada nas guias:** pelo nome antigo `rank cidade` em [Comercial](../../guias-do-relatorio/comercial.md), [Comercial antes](../../arquivo/guias-anteriores.md)
+- **Usada nas guias:** pelo nome antigo `rank cidade` em [Comercial](../../guias-do-relatorio/comercial.md), Comercial antes (removida)
 - **Depende de:** `01 Faturamento`
 - **É usada por:** nenhuma medida
 
@@ -42,7 +42,7 @@ MAXX(
 
 - **Tabela:** `_Medidas`
 - **Formato:** padrão
-- **Usada nas guias:** pelo nome antigo `max Y visual 01 pg Vendedores` em [Vendedores](../../guias-do-relatorio/vendedores.md), [Vendedores antes](../../arquivo/guias-anteriores.md)
+- **Usada nas guias:** pelo nome antigo `max Y visual 01 pg Vendedores` em [Vendedores](../../guias-do-relatorio/vendedores.md), Vendedores antes (removida)
 - **Depende de:** `01 Faturamento`
 - **É usada por:** nenhuma medida
 

@@ -106,10 +106,11 @@ Registro de decisões de arquitetura do painel no formato ADR (*Architecture Dec
 
 - **Data:** 2025-11-11 (as guias "antes" aparecem no repositório); 2026-10-21 (decisão de mantê-las)
 - **Commit:** `e0dd518` (guias) e `56b7cb6` (decisão registrada)
+- **Situação:** encerrada em 17/12/2026. As quatro guias foram removidas do relatório durante o [rebrand de 2026](rebrand-2026.md), e a página delas saiu desta documentação. O histórico continua no Git. O texto abaixo é o registro da decisão original.
 
 **Contexto.** O relatório guarda quatro guias com a versão anterior das guias de análise: "Comercial antes", "Analítico antes", "Mapa Calor antes" e "Vendedores antes". Elas ficam fora do navegador de páginas da Capa.
 
-**Decisão.** Manter essas guias no relatório, de propósito, para que o desenvolvedor acompanhe a evolução do projeto. A documentação as trata como histórico (ver [Guias anteriores](arquivo/guias-anteriores.md)).
+**Decisão.** Manter essas guias no relatório, de propósito, para que o desenvolvedor acompanhe a evolução do projeto. A documentação as trata como histórico.
 
 **Consequências.** O relatório fica maior (72 dos 171 visuais estão nas guias "antes") e as guias anteriores usavam os nomes antigos de medidas (corrigidos em 05/11/2026) e dois marcadores inexistentes, também corrigidos em 05/11/2026 (ver [Guias do relatório](guias-do-relatorio/index.md#problemas-encontrados-nos-botoes)).
 
@@ -180,3 +181,15 @@ Registro de decisões de arquitetura do painel no formato ADR (*Architecture Dec
 **Alternativas consideradas.** Menu único com todas as guias, descartado porque exigiria mudar a grade de seis botões e misturaria as perspectivas. Papéis de segurança por linha (RLS) demonstráveis com "Exibir como", descartados para manter a [ADR-011](#adr-011-projeto-de-portfolio-com-dados-fixos-sem-rls-e-sem-atualizacao-automatica). Carteira fixa de clientes, descartada porque exigiria remodelar os dados. Unidade no mapa, descartada porque a unidade não é um recorte geográfico.
 
 **Consequências.** As guias atuais viram a base das novas: a Comercial vira Equipe, Analítico e Mapa Calor viram Explorar, a Vendedores vira Meu desempenho; Vendedores (ranking da equipe), Insights e Minha carteira são novas. O menu de seis itens decidido em 06/11/2026 no [Rebrand do dashboard 2026](rebrand-2026.md) é substituído pelo menu por perspectiva. "Análise geográfica em mapa" sai do *Fora do escopo*. A carteira se sobrepõe entre vendedores, então o total da equipe conta clientes distintos em vez de somar as carteiras. Sem RLS, a perspectiva é escolhida e não autenticada, e isso precisa estar dito na Capa.
+## ADR-016: Tema claro neutro como padrão, com a cor reservada para o que pede atenção
+
+- **Data:** 2026-12-08
+- **Commit:** a definir (reconstrução de 2026)
+
+**Contexto.** O design system da Fase 0 ([ADR-014](#adr-014-design-system-e-a-regra-html-para-ler-nativo-para-interagir)) usava um fundo azul-marinho. Num fundo saturado, toda cor compete com ele, e os gráficos de uma série só pintavam todas as barras de azul. O desenvolvedor trouxe referências de interfaces claras e "macias" e propôs um fundo neutro, para que a cor puxe o olhar só para o que importa.
+
+**Decisão.** O tema padrão passa a ser claro: página cinza-clara (`#F3F4F6`), painéis brancos com sombra suave em três níveis de elevação e texto quase preto (`#111827`). A cor fica reservada para os dados em destaque, os estados e a perspectiva: nos gráficos de uma série só, as barras ficam cinza (`dado-neutro`) e só o maior valor ou o item escolhido recebe cor; os pontos de atenção ganham fundo na cor do estado. O acabamento é misto: **plano** nos painéis com dados (a melhor leitura), **vidro líquido** só na Capa e no menu lateral, e **suave** (neumorfismo leve, sempre com borda clara) nos botões e seletores. Como o visual HTML não desfoca o que está atrás dele, o vidro é desenhado na imagem de fundo, sobre brilhos coloridos. As cores de estado foram escurecidas para manter o contraste sobre o branco, e as cores 7 e 8 da paleta foram trocadas. Os dois temas ficam num só arquivo de tokens (`tokens.json`), que gera o CSS das medidas HTML e o tema do Power BI; o gerador confere o contraste de cada par de texto e valida o tema contra o esquema oficial da Microsoft.
+
+**Alternativas consideradas.** Manter o tema escuro e só suavizá-lo, descartado porque o problema era o fundo competir com os dados. Neumorfismo e vidro como estilo geral, descartados porque baixam o contraste nos painéis com números; ficaram restritos às peças sem dados densos (Capa, menu, botões e seletores), depois de comparados lado a lado na maquete. Brilho neon, gradiente colorido e textura, descartados porque chamam atenção para o enfeite. Apagar o tema escuro, descartado: ele continua em `tokens.json` como alternativa e serve para comparar na maquete.
+
+**Consequências.** Os fundos das guias são refeitos no tema claro, inclusive o da Comercial, aprovado no escuro. A paleta dos gráficos precisa de nova validação para daltonismo sobre o branco. As tabelas de tokens do [design system](design-system.md) descrevem o tema escuro da Fase 0; os valores em vigor estão em `tokens.json`.

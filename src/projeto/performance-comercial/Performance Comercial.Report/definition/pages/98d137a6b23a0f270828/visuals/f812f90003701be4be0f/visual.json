@@ -1,38 +1,19 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.2.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "f812f90003701be4be0f",
   "position": {
-    "x": 141.81818181818181,
-    "y": 437.27272727272725,
+    "x": 123.75,
+    "y": 478.75,
     "z": 2000,
-    "height": 220.90909090909088,
-    "width": 326.36363636363632,
+    "height": 227.5,
+    "width": 368.75,
     "tabOrder": 3000
   },
   "visual": {
-    "visualType": "donutChart",
+    "visualType": "htmlContent443BE3AD55E043BF878BED274D3A6865",
     "query": {
       "queryState": {
-        "Category": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "dVendedores"
-                    }
-                  },
-                  "Property": "Gerente"
-                }
-              },
-              "queryRef": "dVendedores.Gerente",
-              "nativeQueryRef": "Gerente",
-              "active": true
-            }
-          ]
-        },
-        "Y": {
+        "content": {
           "projections": [
             {
               "field": {
@@ -42,12 +23,11 @@
                       "Entity": "_Medidas"
                     }
                   },
-                  "Property": "01 Faturamento"
+                  "Property": "69 HTML - Visual 03 - Comerical - Medida"
                 }
               },
-              "queryRef": "_Medidas.01 Faturamento",
-              "nativeQueryRef": "01 Faturamento",
-              "displayName": "Faturamento"
+              "queryRef": "_Medidas.69 HTML - Visual Rosca- Comerical - Medida",
+              "nativeQueryRef": "69 HTML - Visual 03 - Comerical - Medida"
             }
           ]
         }
@@ -62,7 +42,7 @@
                     "Entity": "_Medidas"
                   }
                 },
-                "Property": "01 Faturamento"
+                "Property": "69 HTML - Visual 03 - Comerical - Medida"
               }
             },
             "direction": "Descending"
@@ -72,198 +52,13 @@
       }
     },
     "objects": {
-      "labels": [
+      "compatibility": [
         {
           "properties": {
-            "show": {
+            "legacyRendering": {
               "expr": {
                 "Literal": {
                   "Value": "true"
-                }
-              }
-            },
-            "labelStyle": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Category, percent of total'"
-                }
-              }
-            }
-          }
-        },
-        {
-          "properties": {
-            "color": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "ThemeDataColor": {
-                      "ColorId": 0,
-                      "Percent": 0
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "dataViewWildcard": {
-                  "matchingOption": 1
-                }
-              }
-            ]
-          }
-        }
-      ],
-      "legend": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "dataPoint": [
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#00BDFD'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "dVendedores"
-                          }
-                        },
-                        "Property": "Gerente"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "'Zagallo'"
-                      }
-                    }
-                  }
-                }
-              }
-            ]
-          }
-        },
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "ThemeDataColor": {
-                      "ColorId": 0,
-                      "Percent": -0.2
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "dVendedores"
-                          }
-                        },
-                        "Property": "Gerente"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "'Marta'"
-                      }
-                    }
-                  }
-                }
-              }
-            ]
-          }
-        },
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "ThemeDataColor": {
-                      "ColorId": 3,
-                      "Percent": 0.4
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "dVendedores"
-                          }
-                        },
-                        "Property": "Gerente"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "'Guardiola'"
-                      }
-                    }
-                  }
-                }
-              }
-            ]
-          }
-        }
-      ],
-      "slices": [
-        {
-          "properties": {
-            "innerRadiusRatio": {
-              "expr": {
-                "Literal": {
-                  "Value": "82L"
                 }
               }
             }
@@ -291,7 +86,32 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Faturamento por gerente'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#111827'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
                 }
               }
             }
@@ -313,5 +133,23 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "24deb1fea274008900a5",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "69 HTML - Visual 03 - Comerical - Medida"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }

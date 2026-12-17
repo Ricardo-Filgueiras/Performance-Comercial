@@ -26,9 +26,8 @@
             "solid": {
               "color": {
                 "expr": {
-                  "ThemeDataColor": {
-                    "ColorId": 0,
-                    "Percent": -0.1
+                  "Literal": {
+                    "Value": "'#FFFFFF'"
                   }
                 }
               }
@@ -39,7 +38,7 @@
               "name": {
                 "expr": {
                   "Literal": {
-                    "Value": "'tooltips (1).png'"
+                    "Value": "'fundo-dica-gerente.png'"
                   }
                 }
               },
@@ -48,16 +47,23 @@
                   "ResourcePackageItem": {
                     "PackageName": "RegisteredResources",
                     "PackageType": 1,
-                    "ItemName": "tooltips_(1)5591401555970413.png"
+                    "ItemName": "fundo-dica-gerente2026121700000001.png"
                   }
                 }
               },
               "scaling": {
                 "expr": {
                   "Literal": {
-                    "Value": "'Fit'"
+                    "Value": "'Fill'"
                   }
                 }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
               }
             }
           }

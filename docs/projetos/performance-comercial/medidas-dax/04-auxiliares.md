@@ -12,7 +12,7 @@ Posição da cidade no ranking de faturamento, entre todas as cidades de `dClien
 <!-- gerado:inicio medida:52 Rank Cidade -->
 - **Tabela:** `_Medidas`
 - **Formato:** `0`
-- **Usada nas guias:** [Comercial ](../guias-do-relatorio/comercial.md), *Comercial antes*
+- **Usada nas guias:** nenhum visual
 - **Depende de:** [`01 Faturamento`](01-principais.md#01-faturamento)
 - **É usada por:** nenhuma medida
 
@@ -30,7 +30,7 @@ Maior faturamento diário no contexto selecionado, multiplicado por 1,5. Pelo no
 <!-- gerado:inicio medida:53 Max Y Visual 01 pg Vendedores -->
 - **Tabela:** `_Medidas`
 - **Formato:** padrão
-- **Usada nas guias:** [Vendedores](../guias-do-relatorio/vendedores.md), *Vendedores antes*
+- **Usada nas guias:** [Vendedores](../guias-do-relatorio/vendedores.md)
 - **Depende de:** [`01 Faturamento`](01-principais.md#01-faturamento)
 - **É usada por:** nenhuma medida
 

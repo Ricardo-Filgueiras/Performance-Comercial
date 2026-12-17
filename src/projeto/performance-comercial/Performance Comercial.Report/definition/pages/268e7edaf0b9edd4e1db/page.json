@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
   "name": "268e7edaf0b9edd4e1db",
   "displayName": "TooltiposTabela",
   "displayOption": "ActualSize",
@@ -45,9 +45,8 @@
             "solid": {
               "color": {
                 "expr": {
-                  "ThemeDataColor": {
-                    "ColorId": 0,
-                    "Percent": 0
+                  "Literal": {
+                    "Value": "'#FFFFFF'"
                   }
                 }
               }
@@ -58,7 +57,7 @@
               "name": {
                 "expr": {
                   "Literal": {
-                    "Value": "'tooltips (1).png'"
+                    "Value": "'fundo-dica-tabela.png'"
                   }
                 }
               },
@@ -67,7 +66,7 @@
                   "ResourcePackageItem": {
                     "PackageName": "RegisteredResources",
                     "PackageType": 1,
-                    "ItemName": "tooltips_(1)6766398308713828.png"
+                    "ItemName": "fundo-dica-tabela2026121700000001.png"
                   }
                 }
               },
@@ -83,7 +82,7 @@
           "transparency": {
             "expr": {
               "Literal": {
-                "Value": "5D"
+                "Value": "0D"
               }
             }
           }

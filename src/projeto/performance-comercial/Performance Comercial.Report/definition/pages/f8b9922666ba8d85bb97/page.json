@@ -1,9 +1,9 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
   "name": "f8b9922666ba8d85bb97",
   "displayName": "TooltiposGrafico01",
   "displayOption": "ActualSize",
-  "height": 270,
+  "height": 330,
   "width": 180,
   "filterConfig": {
     "filters": [
@@ -45,9 +45,8 @@
             "solid": {
               "color": {
                 "expr": {
-                  "ThemeDataColor": {
-                    "ColorId": 0,
-                    "Percent": 0
+                  "Literal": {
+                    "Value": "'#FFFFFF'"
                   }
                 }
               }
@@ -58,7 +57,7 @@
               "name": {
                 "expr": {
                   "Literal": {
-                    "Value": "'tooltips (1).png'"
+                    "Value": "'fundo-dica-evolucao.png'"
                   }
                 }
               },
@@ -67,14 +66,14 @@
                   "ResourcePackageItem": {
                     "PackageName": "RegisteredResources",
                     "PackageType": 1,
-                    "ItemName": "tooltips_(1)6132974703290911.png"
+                    "ItemName": "fundo-dica-evolucao2026121700000001.png"
                   }
                 }
               },
               "scaling": {
                 "expr": {
                   "Literal": {
-                    "Value": "'Normal'"
+                    "Value": "'Fill'"
                   }
                 }
               }
