@@ -88,7 +88,7 @@ O painel tem duas perspectivas de uso, o **supervisor** e o **vendedor** (ver [E
 3. Veja os cartões de **comissão, faturamento, margem e resultado** e a **meta**, como na jornada [Acompanhar a meta de um vendedor](#acompanhar-a-meta-de-um-vendedor).
 4. Nos gráficos por dia, veja em que dias vendeu e comissionou mais e quantos clientes atendeu (positivação).
 
-Hoje o relatório não mostra a carteira de clientes nem a comparação com a equipe. Isso entra nas guias Meu desempenho e Minha carteira (ver [jornadas planejadas](#jornadas-planejadas)).
+A guia [Meu desempenho](guias-do-relatorio/meu-desempenho.md) já mostra a comparação com a equipe e o resumo da carteira: entre pela Capa, no cartão Vendedor. A guia [Minha carteira](guias-do-relatorio/minha-carteira.md) mostra os clientes novos, os que pararam de comprar e os maiores.
 
 ## Cuidados ao ler os números
 

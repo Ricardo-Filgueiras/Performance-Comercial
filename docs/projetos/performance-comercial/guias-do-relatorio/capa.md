@@ -17,8 +17,8 @@ Página de entrada do relatório. É a única guia que aparece na barra de guias
 | "Equipe" e "Entrar" do supervisor | [Equipe](guias-em-construcao.md) |
 | "Vendedores" | [Vendedores da equipe](guias-em-construcao.md) |
 | "Explorar" e "Insights" | [Explorar](guias-em-construcao.md) e [Insights](guias-em-construcao.md) |
-| "Meu desempenho" e "Entrar" do vendedor | [Meu desempenho](guias-em-construcao.md) |
-| "Minha carteira" | [Minha carteira](guias-em-construcao.md) |
+| "Meu desempenho" e "Entrar" do vendedor | [Meu desempenho](meu-desempenho.md) |
+| "Minha carteira" | [Minha carteira](minha-carteira.md) |
 | Botão "Como usar" | https://www.youtube.com/@ricardofilgueiras_datascience |
 | Botão do repositório | https://github.com/Ricardo-Filgueiras/Performance-Comercial |
 | Botão do LinkedIn | https://www.linkedin.com/in/ricardo-c-filgueiras |

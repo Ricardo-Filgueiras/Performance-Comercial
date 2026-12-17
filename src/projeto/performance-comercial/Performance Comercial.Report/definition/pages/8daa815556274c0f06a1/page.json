@@ -23,7 +23,7 @@
                   "ResourcePackageItem": {
                     "PackageName": "RegisteredResources",
                     "PackageType": 1,
-                    "ItemName": "fundo-minha-carteira2026121700000002.png"
+                    "ItemName": "fundo-minha-carteira2026121700000003.png"
                   }
                 }
               },
@@ -90,5 +90,27 @@
       }
     ]
   },
-  "visibility": "HiddenInViewMode"
+  "visibility": "HiddenInViewMode",
+  "visualInteractions": [
+    {
+      "source": "119d564ef98b53f5e98a",
+      "target": "6cf711f44204272d31d1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "119d564ef98b53f5e98a",
+      "target": "f2c4a6a5465ade432b5d",
+      "type": "NoFilter"
+    },
+    {
+      "source": "119d564ef98b53f5e98a",
+      "target": "d8984f421433121db17e",
+      "type": "NoFilter"
+    },
+    {
+      "source": "119d564ef98b53f5e98a",
+      "target": "75d850adaa745a9fae19",
+      "type": "NoFilter"
+    }
+  ]
 }

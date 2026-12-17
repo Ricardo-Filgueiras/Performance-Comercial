@@ -70,8 +70,8 @@ As guias abaixo são o alvo da reconstrução. A coluna "Hoje" diz de qual guia 
 | Vendedores | Supervisor | Ranking dos vendedores da equipe por faturamento, margem, porcentagem da meta e tamanho da carteira | Nova |
 | Explorar | Supervisor | Exploração livre (árvore de decomposição ou dispersão), sazonalidade, detalhamento e mapa por cidade do cliente | [Analítico](guias-do-relatorio/analitico.md) e [Mapa Calor](guias-do-relatorio/mapa-calor.md) |
 | Insights | Supervisor | Pontos de atenção calculados por DAX, como o vendedor com a maior queda ou a unidade com a menor margem | Nova |
-| Meu desempenho | Vendedor | Indicadores, meta, evolução e a posição na equipe | [Vendedores](guias-do-relatorio/vendedores.md) |
-| Minha carteira | Vendedor | Tamanho da carteira, clientes novos, clientes que pararam de comprar e ranking dos clientes | Nova |
+| Meu desempenho | Vendedor | Indicadores, meta, evolução e a posição na equipe | [Pronta](guias-do-relatorio/meu-desempenho.md) |
+| Minha carteira | Vendedor | Tamanho da carteira, clientes novos, clientes que pararam de comprar e ranking dos clientes | [Pronta](guias-do-relatorio/minha-carteira.md) |
 
 O menu lateral mostra a Capa e as guias da perspectiva escolhida: cinco itens para o supervisor e três para o vendedor. As dicas de ferramenta continuam no relatório, fora do menu.
 

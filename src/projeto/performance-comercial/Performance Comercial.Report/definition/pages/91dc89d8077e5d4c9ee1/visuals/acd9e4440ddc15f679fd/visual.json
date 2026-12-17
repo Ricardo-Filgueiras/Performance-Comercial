@@ -58,7 +58,7 @@
               },
               "queryRef": "dUnidades.Unidade",
               "nativeQueryRef": "Unidade",
-              "active": false
+              "active": true
             },
             {
               "field": {
@@ -197,7 +197,7 @@
                     "Entity": "_Medidas"
                   }
                 },
-                "Property": "11 Qtde Vendas"
+                "Property": "09 Resultado"
               }
             },
             "direction": "Descending"
@@ -215,6 +215,7 @@
             "queryRefs": [
               "dClientes.Estado"
             ],
+            "isCollapsed": true,
             "identityKeys": [
               {
                 "Column": {
@@ -263,7 +264,32 @@
             "isPinned": true
           }
         ],
-        "root": {}
+        "root": {
+          "children": [
+            {
+              "identityValues": [
+                {
+                  "Literal": {
+                    "Value": "'Minas Gerais'"
+                  }
+                }
+              ],
+              "isToggled": true,
+              "children": [
+                {
+                  "identityValues": [
+                    {
+                      "Literal": {
+                        "Value": "'Varginha'"
+                      }
+                    }
+                  ],
+                  "isToggled": true
+                }
+              ]
+            }
+          ]
+        }
       }
     ],
     "objects": {

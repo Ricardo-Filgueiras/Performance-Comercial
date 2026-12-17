@@ -7,13 +7,13 @@ Para cada medida: tabela onde está, formato, guias em que aparece, de quais med
 <!-- gerado:inicio catalogo -->
 | Pasta de exibição | Medidas | Página |
 |---|---:|---|
-| .Visuais SVG | 12 | [.Visuais SVG](visuais-svg.md) |
-| 01.Principais | 18 | [01.Principais](01-principais.md) |
+| .Visuais SVG | 19 | [.Visuais SVG](visuais-svg.md) |
+| 01.Principais | 27 | [01.Principais](01-principais.md) |
 | 02. Temporais | 17 | [02. Temporais](02-temporais.md) |
 | 03. Formatações | 4 | [03. Formatações](03-formatacoes.md) |
-| 04. Auxiliares | 4 | [04. Auxiliares](04-auxiliares.md) |
+| 04. Auxiliares | 5 | [04. Auxiliares](04-auxiliares.md) |
 | Tooltip Rosca | 6 | [Tooltip Rosca](tooltip-rosca.md) |
-| **Total** | 61 | |
+| **Total** | 78 | |
 
 ### Todas as medidas (A–Z)
 
@@ -32,6 +32,12 @@ Para cada medida: tabela onde está, formato, guias em que aparece, de quais med
 | [11 Qtde Vendas](01-principais.md#11-qtde-vendas) | 01.Principais | `_Medidas` |
 | [12 Positivação Clientes](01-principais.md#12-positivacao-clientes) | 01.Principais | `_Medidas` |
 | [13 Positivação Produtos](01-principais.md#13-positivacao-produtos) | 01.Principais | `_Medidas` |
+| [14 Clientes Novos](01-principais.md#14-clientes-novos) | 01.Principais | `_Medidas` |
+| [15 Clientes Inativos](01-principais.md#15-clientes-inativos) | 01.Principais | `_Medidas` |
+| [16 Clientes Mantidos](01-principais.md#16-clientes-mantidos) | 01.Principais | `_Medidas` |
+| [17 Clientes Retomados](01-principais.md#17-clientes-retomados) | 01.Principais | `_Medidas` |
+| [18 Situacao Cliente](01-principais.md#18-situacao-cliente) | 01.Principais | `_Medidas` |
+| [19 Ultima Compra](01-principais.md#19-ultima-compra) | 01.Principais | `_Medidas` |
 | [20 Faturamento Acumulado](02-temporais.md#20-faturamento-acumulado) | 02. Temporais | `_Medidas` |
 | [21 Faturamento Acumulado LY](02-temporais.md#21-faturamento-acumulado-ly) | 02. Temporais | `_Medidas` |
 | [22 Faturamento LY](02-temporais.md#22-faturamento-ly) | 02. Temporais | `_Medidas` |
@@ -55,6 +61,9 @@ Para cada medida: tabela onde está, formato, guias em que aparece, de quais med
 | [43 Meta Comparavel](01-principais.md#43-meta-comparavel) | 01.Principais | `_Medidas` |
 | [44 Porcentagem Meta Comparavel](01-principais.md#44-porcentagem-meta-comparavel) | 01.Principais | `_Medidas` |
 | [45 Meta Grafico Evolucao](03-formatacoes.md#45-meta-grafico-evolucao) | 03. Formatações | `_Medidas` |
+| [46 Posicao na Equipe](01-principais.md#46-posicao-na-equipe) | 01.Principais | `_Medidas` |
+| [47 Media Faturamento Equipe](01-principais.md#47-media-faturamento-equipe) | 01.Principais | `_Medidas` |
+| [48 Margem da Equipe](01-principais.md#48-margem-da-equipe) | 01.Principais | `_Medidas` |
 | [50 Eixo Y max Grafico Comercial](03-formatacoes.md#50-eixo-y-max-grafico-comercial) | 03. Formatações | `_Medidas` |
 | [51 Faturamento formatação de texto](03-formatacoes.md#51-faturamento-formatacao-de-texto) | 03. Formatações | `_Medidas` |
 | [52 Rank Cidade](04-auxiliares.md#52-rank-cidade) | 04. Auxiliares | `_Medidas` |
@@ -62,6 +71,7 @@ Para cada medida: tabela onde está, formato, guias em que aparece, de quais med
 | [54 Nome Vendedor](04-auxiliares.md#54-nome-vendedor) | 04. Auxiliares | `_Medidas` |
 | [55 Periodo Analisado](04-auxiliares.md#55-periodo-analisado) | 04. Auxiliares | `_Medidas` |
 | [56 Rotulo Variacao Mensal](03-formatacoes.md#56-rotulo-variacao-mensal) | 03. Formatações | `_Medidas` |
+| [57 Cor Maior Mes Clientes](04-auxiliares.md#57-cor-maior-mes-clientes) | 04. Auxiliares | `_Medidas` |
 | [60 SVG Cartao Faturamento v1](visuais-svg.md#60-svg-cartao-faturamento-v1) | .Visuais SVG | `_Medidas` |
 | [61 SVG Cartao Margem v1](visuais-svg.md#61-svg-cartao-margem-v1) | .Visuais SVG | `_Medidas` |
 | [62 SVG Cartao Resultado v1](visuais-svg.md#62-svg-cartao-resultado-v1) | .Visuais SVG | `_Medidas` |
@@ -74,6 +84,13 @@ Para cada medida: tabela onde está, formato, guias em que aparece, de quais med
 | [69 HTML - Visual 03 - Comerical - Medida](visuais-svg.md#69-html-visual-03-comerical-medida) | .Visuais SVG | `_Medidas` |
 | [70 HTML Cartoes Vendedor](visuais-svg.md#70-html-cartoes-vendedor) | .Visuais SVG | `_Medidas` |
 | [71 HTML Mapa Calor](visuais-svg.md#71-html-mapa-calor) | .Visuais SVG | `_Medidas` |
+| [72 HTML Contexto Vendedor](visuais-svg.md#72-html-contexto-vendedor) | .Visuais SVG | `_Medidas` |
+| [73 HTML Indicadores Vendedor](visuais-svg.md#73-html-indicadores-vendedor) | .Visuais SVG | `_Medidas` |
+| [74 HTML Posicao na Equipe](visuais-svg.md#74-html-posicao-na-equipe) | .Visuais SVG | `_Medidas` |
+| [75 HTML Resumo Carteira](visuais-svg.md#75-html-resumo-carteira) | .Visuais SVG | `_Medidas` |
+| [76 HTML Indicadores Carteira](visuais-svg.md#76-html-indicadores-carteira) | .Visuais SVG | `_Medidas` |
+| [77 HTML Clientes Para Visitar](visuais-svg.md#77-html-clientes-para-visitar) | .Visuais SVG | `_Medidas` |
+| [78 HTML Clientes Novos](visuais-svg.md#78-html-clientes-novos) | .Visuais SVG | `_Medidas` |
 | [Context Medida z](tooltip-rosca.md#context-medida-z) | Tooltip Rosca | `zMetricas` |
 | [Linha Anterior](tooltip-rosca.md#linha-anterior) | Tooltip Rosca | `zMetricas` |
 | [Linha Atual](tooltip-rosca.md#linha-atual) | Tooltip Rosca | `zMetricas` |

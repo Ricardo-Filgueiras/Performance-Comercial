@@ -219,7 +219,9 @@ GUIAS_CLARO = {
     "explorar": {"base": "supervisor", "trilha": "Supervisor", "guia": "Explorar", "menu": MENU_SUPERVISOR, "sel": SEL_SUPERVISOR},
     "insights": {"base": "supervisor", "trilha": "Supervisor", "guia": "Insights", "menu": MENU_SUPERVISOR, "sel": SEL_SUPERVISOR},
     "meu-desempenho": {"base": "vendedor", "tela": "telaDesempenho"},
-    "minha-carteira": {"base": "vendedor", "trilha": "Vendedor", "guia": "Minha carteira", "menu": MENU_VENDEDOR, "sel": SEL_VENDEDOR},
+    "minha-carteira": {"base": "vendedor", "trilha": "Vendedor", "guia": "Minha carteira", "menu": MENU_VENDEDOR, "sel": SEL_VENDEDOR, "paineis": [
+        [128, 88, 1136, 108], [128, 212, 752, 492, "Meus clientes", "pessoas"],
+        [896, 212, 368, 238, "Para visitar", "alerta"], [896, 466, 368, 238, "Clientes novos", "estrela"]]},
 }
 
 # Fundos de transição: as páginas que o relatório tem hoje, no visual novo, até as specs das
@@ -257,7 +259,7 @@ JS_MODO_FUNDO = r"""
   const P = window.__FUNDO__;
   const html = P.tela ? window[P.tela]() :
     `<div class="pagina" data-perspectiva="${P.persp}">${menu(P.menu, P.guia)}${cabecalho(P.trilha, P.guia, P.titulo || P.guia, '', P.sel)}` +
-    (P.paineis || []).map(([x, y, w, h]) => painel(x, y, w, h, '')).join('') + `</div>`;
+    (P.paineis || []).map(([x, y, w, h, titulo, icone]) => painel(x, y, w, h, '', titulo ? {titulo, icone} : undefined)).join('') + `</div>`;
   document.body.innerHTML = html;
   const pg = document.querySelector('.pagina');
   pg.classList.add('ativa', 'modo-fundo');

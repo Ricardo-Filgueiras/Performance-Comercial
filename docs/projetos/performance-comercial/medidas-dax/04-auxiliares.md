@@ -2,7 +2,7 @@
 # 04. Auxiliares
 
 <!-- gerado:inicio resumo -->
-Medidas da pasta de exibição `04. Auxiliares`: **4**. Veja o [catálogo](index.md) para as outras pastas.
+Medidas da pasta de exibição `04. Auxiliares`: **5**. Veja o [catálogo](index.md) para as outras pastas.
 <!-- gerado:fim resumo -->
 
 ## 52 Rank Cidade
@@ -82,3 +82,22 @@ RETURN
     )
 ```
 <!-- gerado:fim medida:55 Periodo Analisado -->
+
+## 57 Cor Maior Mes Clientes
+
+Cor das colunas de clientes por mês: azul no maior mês, cinza nos demais.
+
+<!-- gerado:inicio medida:57 Cor Maior Mes Clientes -->
+- **Tabela:** `_Medidas`
+- **Formato:** padrão
+- **Usada nas guias:** [Meu desempenho](../guias-do-relatorio/meu-desempenho.md)
+- **Depende de:** [`12 Positivação Clientes`](01-principais.md#12-positivacao-clientes)
+- **É usada por:** nenhuma medida
+
+```dax
+-- Azul no mês com mais clientes; cinza nos demais (design system, tema claro)
+VAR _max = MAXX( ALLSELECTED( dCalendario[Mes Abreviado], dCalendario[Mês] ), [12 Positivação Clientes] )
+RETURN
+    IF( [12 Positivação Clientes] = _max, "#3987E5", "#C9D0DA" )
+```
+<!-- gerado:fim medida:57 Cor Maior Mes Clientes -->

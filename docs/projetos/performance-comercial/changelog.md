@@ -12,7 +12,13 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). O
 
 ### Adicionado
 
-- [Seis guias novas](guias-do-relatorio/guias-em-construcao.md), ainda sem indicadores (17/12/2026): Equipe, Vendedores da equipe, Explorar, Insights, Meu desempenho e Minha carteira.
+- Guia [Minha carteira](guias-do-relatorio/minha-carteira.md) (17/12/2026), que completa a perspectiva Vendedor: clientes mantidos, novos, que voltaram e inativos, tabela de clientes e as listas "Para visitar" e "Clientes novos". Os filtros são os mesmos de Meu desempenho.
+- `16 Clientes Mantidos`, `17 Clientes Retomados`, `18 Situacao Cliente` e `19 Ultima Compra`: situação e histórico de cada cliente. `76 HTML Indicadores Carteira`, `77 HTML Clientes Para Visitar` e `78 HTML Clientes Novos`: painéis da guia.
+- Fundo `fundo-minha-carteira` com os quatro painéis da guia (`gerar_fundos.py --claro`).
+- Guia [Meu desempenho](guias-do-relatorio/meu-desempenho.md) (17/12/2026), a primeira da perspectiva Vendedor: indicadores, evolução contra o ano anterior e a meta, posição na equipe e resumo da carteira, com filtros próprios de vendedor e ano.
+- `14 Clientes Novos`, `15 Clientes Inativos`, `46 Posicao na Equipe`, `47 Media Faturamento Equipe` e `48 Margem da Equipe`: indicadores da perspectiva Vendedor. Novo é quem compra do vendedor pela primeira vez, não quem só deixou de comprar no ano anterior.
+- `72 HTML Contexto Vendedor`, `73 HTML Indicadores Vendedor`, `74 HTML Posicao na Equipe`, `75 HTML Resumo Carteira` e `57 Cor Maior Mes Clientes`: painéis e cor das colunas da guia Meu desempenho.
+- [Seis guias novas](guias-do-relatorio/guias-em-construcao.md) (17/12/2026): Equipe, Vendedores da equipe, Explorar, Insights, Meu desempenho e Minha carteira. As duas do vendedor já têm indicadores.
 - `71 HTML Mapa Calor`: faturamento por mês e dia da semana, com o valor em cada célula, os totais e o pico destacado.
 - `70 HTML Cartoes Vendedor`: faturamento, margem, resultado e comissão da guia Vendedores, com a variação contra o ano anterior.
 - Rebrand, [fundos de transição](design-system.md#fundos-de-transicao) (17/12/2026): `fundo-transicao-comercial`, `fundo-transicao-vendedores`, `fundo-transicao-analitico` e `fundo-transicao-mapa-calor` (PNG 2560 × 1440, `gerar_fundos.py --transicao`), com o menu das páginas atuais e painéis vazios do tamanho dos visuais que já existem. Substituem nessas páginas os fundos da Equipe, do Meu desempenho e do Explorar, cujos títulos de painel não batiam com os visuais atuais.
@@ -60,7 +66,7 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). O
 
 ### Corrigido
 
-- Documentação (17/12/2026): as páginas das guias, as contagens (14 guias, 129 visuais e 61 medidas) e a lista de [medidas sem uso](arquivo/index.md#medidas-sem-uso-em-visuais) foram conferidas com os arquivos do relatório. As medidas `60`, `61` e `62` constavam como sem uso, mas a guia Vendedores as usa.
+- Documentação (17/12/2026): as páginas das guias, as contagens (14 guias, 143 visuais e 78 medidas) e a lista de [medidas sem uso](arquivo/index.md#medidas-sem-uso-em-visuais) foram conferidas com os arquivos do relatório. As medidas `60`, `61` e `62` constavam como sem uso, mas a guia Vendedores as usa.
 - Documentação: as vendas vão de 01/01/2018 a **30/04/2021**, e não até 31/12/2021. Corrigido no aviso de dados fictícios do portal, em [Como usar](como-usar.md) e em [Sobre esta documentação](readme.md).
 - Documentação: o aviso de "documentação em migração" da página inicial do portal estava desatualizado e foi trocado pelo aviso de dados fictícios.
 

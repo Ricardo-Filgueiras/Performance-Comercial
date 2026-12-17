@@ -11,7 +11,7 @@ Ao responder uma pendência: atualize a página de origem, tire o aviso e mova a
 | # | Pendência | Página | Afeta números? | Dono | Prioridade |
 |---:|---|---|---|---|---|
 | 13 | `41 Porcentagem Meta` compara 2021 (vendas só até abril) com a meta do ano inteiro e mostra 32% em vez de 83%. Ela é usada na guia Vendedores e nas dicas. Decidir se passa a usar a meta comparável (`43`), o que muda números dessas guias. A decisão fica para a perspectiva Vendedor (Fase 5 do [rebrand](rebrand-2026.md)) | [Medidas DAX](medidas-dax/01-principais.md#41-porcentagem-meta) | sim | Desenvolvedor | média |
-| 5 | Revisar a descrição das 38 medidas escritas a partir do código (as 23 medidas com `///` usam o texto do modelo), em especial `50 Eixo Y max Grafico Comercial`, `53 Max Y Visual 01 pg Vendedores` e `65 SVG Percentual Meta Velocimetro` | [Medidas DAX](medidas-dax/index.md) | não | Desenvolvedor | média |
+| 5 | Revisar a descrição das 38 medidas escritas a partir do código (as 40 medidas com `///` usam o texto do modelo), em especial `50 Eixo Y max Grafico Comercial`, `53 Max Y Visual 01 pg Vendedores` e `65 SVG Percentual Meta Velocimetro` | [Medidas DAX](medidas-dax/index.md) | não | Desenvolvedor | média |
 | 6 | Revisar os textos "Para que serve" e "Como ler" das páginas de guia, deduzidos dos visuais | [Guias do relatório](guias-do-relatorio/index.md) | não | Desenvolvedor | baixa |
 | 7 | Revisar as jornadas de uso, deduzidas dos visuais e não testadas com usuários. Desde 08/12/2026 estão agrupadas pelas perspectivas supervisor e vendedor, com as jornadas planejadas da reconstrução | [Como usar](como-usar.md) | não | Desenvolvedor | baixa |
 | 8 | Conferir os nomes dos botões do Power BI Desktop no guia de atualizar os parâmetros, que não foi executado na escrita | [Fontes de dados](fontes-de-dados.md#como-atualizar-o-valor-dos-parametros) | não | Desenvolvedor | baixa |
@@ -34,9 +34,9 @@ Problemas notados no modelo ou no relatório que a documentação não corrige (
 | 8 | A pasta local e os valores dos três parâmetros de caminho usam a grafia antiga "Performace-Comercial". Funciona, mas quem renomear a pasta precisa atualizar os parâmetros | [Fontes de dados](fontes-de-dados.md#parametros) |
 | 9 | `Catalogo.pdf` e a pasta `data/imagens/` estão no repositório, mas nenhuma consulta os usa | [Fontes de dados](fontes-de-dados.md#consultas-sem-uso-aparente) |
 | 10 | A documentação anterior, em `arquivo/`, usa os nomes antigos de medidas. É um histórico mantido de propósito. O relatório já usa os nomes atuais | [Arquivo](arquivo/index.md) |
-| 12 | As seis guias novas abertas pela Capa ainda não têm indicadores nem filtros. O conteúdo fica para as próximas fases do [rebrand](rebrand-2026.md) | [Guias do relatório](guias-do-relatorio/index.md#navegacao-em-transicao) |
+| 12 | Quatro das seis guias novas abertas pela Capa (as do supervisor) ainda não têm indicadores nem filtros. O conteúdo fica para as próximas fases do [rebrand](rebrand-2026.md) | [Guias do relatório](guias-do-relatorio/index.md#navegacao-em-transicao) |
 | 13 | O relatório não tem mais marcadores, mas oito botões ainda dependem deles. O painel de filtros das quatro guias de análise está oculto e nenhum botão o abre | [Guias do relatório](guias-do-relatorio/index.md#navegacao-em-transicao) |
-| 14 | O visual personalizado PureViz Infographic continua registrado em `report.json`, mas nenhum visual o usa | [Rebrand do dashboard 2026](rebrand-2026.md#registro) |
+| 14 | O visual personalizado PureViz Infographic continua registrado em `report.json`, mas nenhum visual o usa. **Decidido em 17/12/2026:** remover o registro. A remoção ainda não foi feita | [Rebrand do dashboard 2026](rebrand-2026.md#registro) |
 
 ## Resolvidas
 
