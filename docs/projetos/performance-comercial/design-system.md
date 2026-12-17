@@ -284,7 +284,7 @@ São **sete fundos finais**, um por guia, todos em 2560 × 1440 na pasta `fundos
 | `fundo-meu-desempenho.png` | Vendedor | Menu, cabeçalho e os cinco painéis da maquete, com título e ícone |
 | `fundo-vendedores.png` | Supervisor | Menu, cabeçalho e os quatro painéis da guia Vendedores da equipe, com título e ícone |
 | `fundo-explorar.png` | Supervisor | Menu, cabeçalho e os quatro painéis da guia, com título e ícone |
-| `fundo-insights.png` | Supervisor | Só menu e cabeçalho: os painéis entram quando o layout da guia for definido |
+| `fundo-insights.png` | Supervisor | Menu, cabeçalho e os cinco painéis da guia, com título e ícone |
 | `fundo-minha-carteira.png` | Vendedor | Menu, cabeçalho e os quatro painéis da guia (indicadores, Meus clientes, Para visitar e Clientes novos) |
 
 **Como são feitos:** `python gerar_fundos.py --claro` abre a `maquete-v2.html` aprovada no Microsoft Edge, monta cada guia, esconde o que muda com o filtro (números, gráficos, legendas, o chip do cabeçalho, os valores dos seletores e o ano nos títulos de painel) e fotografa a página com a base por trás. Assim o fundo fica igual à maquete, e uma mudança na maquete ou em `tokens.json` chega aos fundos rodando o comando de novo. O vidro da Capa e do menu desfoca a base de verdade.

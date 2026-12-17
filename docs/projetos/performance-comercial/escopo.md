@@ -68,8 +68,8 @@ As guias abaixo são o alvo da reconstrução. A coluna "Hoje" diz de qual guia 
 | Capa | — | Escolha da perspectiva | [Capa](guias-do-relatorio/capa.md), redesenhada |
 | Equipe | Supervisor | Indicadores da equipe contra o ano anterior e a meta, evolução e desempenho por unidade | [Pronta](guias-do-relatorio/equipe.md) |
 | Vendedores | Supervisor | Ranking dos vendedores da equipe por faturamento, margem, porcentagem da meta e tamanho da carteira | [Pronta](guias-do-relatorio/vendedores-da-equipe.md) |
-| Explorar | Supervisor | [Exploração livre](guias-do-relatorio/explorar.md) por árvore de decomposição, sazonalidade, e mapa e tabela por cidade do cliente | [Analítico](guias-do-relatorio/analitico.md) e [Mapa Calor](guias-do-relatorio/mapa-calor.md) |
-| Insights | Supervisor | Pontos de atenção calculados por DAX, como o vendedor com a maior queda ou a unidade com a menor margem | Nova |
+| Explorar | Supervisor | [Exploração livre](guias-do-relatorio/explorar.md) por árvore de decomposição, sazonalidade, e mapa e tabela por cidade do cliente | [Pronta](guias-do-relatorio/explorar.md) |
+| Insights | Supervisor | Pontos de atenção calculados por DAX, e os clientes que deixaram de comprar | [Pronta](guias-do-relatorio/insights.md) |
 | Meu desempenho | Vendedor | Indicadores, meta, evolução e a posição na equipe | [Pronta](guias-do-relatorio/meu-desempenho.md) |
 | Minha carteira | Vendedor | Tamanho da carteira, clientes novos, clientes que pararam de comprar e ranking dos clientes | [Pronta](guias-do-relatorio/minha-carteira.md) |
 
@@ -90,8 +90,6 @@ Até a reconstrução terminar, o relatório publicado continua com as guias atu
 
 ### Planejado, ainda não implementado
 
-- As guias novas e redesenhadas da [organização das guias](#organizacao-das-guias).
-- Mapa por cidade do cliente, na guia Explorar.
 - Ticket médio (faturamento por venda).
 - Mix de produtos (curva ABC), produtividade por vendedor e projeção de meta.
 

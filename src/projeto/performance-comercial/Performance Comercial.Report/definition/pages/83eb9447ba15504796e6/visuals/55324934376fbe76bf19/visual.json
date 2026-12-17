@@ -73,11 +73,11 @@
                       "Entity": "dClientes"
                     }
                   },
-                  "Property": "Estado"
+                  "Property": "Cidade"
                 }
               },
-              "queryRef": "dClientes.Estado",
-              "nativeQueryRef": "Estado",
+              "queryRef": "dClientes.Cidade",
+              "nativeQueryRef": "Cidade",
               "active": true
             },
             {
@@ -93,21 +93,6 @@
               },
               "queryRef": "dProdutos.Marca",
               "nativeQueryRef": "Marca",
-              "active": false
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "dClientes"
-                    }
-                  },
-                  "Property": "Cidade"
-                }
-              },
-              "queryRef": "dClientes.Cidade",
-              "nativeQueryRef": "Cidade",
               "active": false
             },
             {
@@ -153,6 +138,21 @@
               },
               "queryRef": "dPagamento.Forma de Pagamento",
               "nativeQueryRef": "Forma de Pagamento",
+              "active": false
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dClientes"
+                    }
+                  },
+                  "Property": "Estado"
+                }
+              },
+              "queryRef": "dClientes.Estado",
+              "nativeQueryRef": "Estado",
               "active": false
             }
           ]
@@ -242,7 +242,7 @@
           },
           {
             "queryRefs": [
-              "dClientes.Estado"
+              "dClientes.Cidade"
             ],
             "isCollapsed": true,
             "identityKeys": [
@@ -253,7 +253,7 @@
                       "Entity": "dClientes"
                     }
                   },
-                  "Property": "Estado"
+                  "Property": "Cidade"
                 }
               }
             ],
@@ -273,24 +273,6 @@
                     }
                   },
                   "Property": "Marca"
-                }
-              }
-            ]
-          },
-          {
-            "queryRefs": [
-              "dClientes.Cidade"
-            ],
-            "isCollapsed": true,
-            "identityKeys": [
-              {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "dClientes"
-                    }
-                  },
-                  "Property": "Cidade"
                 }
               }
             ]
@@ -345,6 +327,24 @@
                     }
                   },
                   "Property": "Forma de Pagamento"
+                }
+              }
+            ]
+          },
+          {
+            "queryRefs": [
+              "dClientes.Estado"
+            ],
+            "isCollapsed": true,
+            "identityKeys": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dClientes"
+                    }
+                  },
+                  "Property": "Estado"
                 }
               }
             ]

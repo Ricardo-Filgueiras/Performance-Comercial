@@ -8,7 +8,7 @@ Terceira guia da perspectiva **Supervisor**. Ajuda a descobrir por que o faturam
 
 - **Filtros:** gerente e ano, ligados aos de [Equipe](equipe.md) e [Vendedores da equipe](vendedores-da-equipe.md). Trocar numa guia troca nas outras.
 - **Onde a variação pesou:** a faixa do topo mostra quanto o faturamento mudou contra o ano anterior e o produto, a cidade, a unidade e o mês que mais pesaram, com a parte de cada um na mudança.
-- **O que explica a variação:** a árvore abre em categoria, subcategoria e estado. Clique num item para ver o que há dentro dele, no **+** para abrir mais um nível (marca, cidade, unidade, vendedor ou forma de pagamento) e no **×** para fechar um nível. As setas mostram os demais itens. O que mais pesou vem primeiro, tanto em queda como em crescimento.
+- **O que explica a variação:** a árvore abre em categoria, subcategoria e cidade. Clique num item para ver o que há dentro dele, no **+** para abrir mais um nível (marca, estado, unidade, vendedor ou forma de pagamento) e no **×** para fechar um nível. As setas mostram os demais itens. O que mais pesou vem primeiro, tanto em queda como em crescimento.
 - **Onde estão os clientes:** mapa das cidades dos clientes. O tamanho do círculo é o faturamento; a cor diz se a cidade foi melhor (azul) ou pior (vermelho) que a equipe. A tabela abaixo mostra os valores.
 - **Quando a equipe vende:** faturamento por mês e dia da semana, em milhões. Quanto mais escuro, maior.
 
@@ -26,7 +26,7 @@ Em 2021, com vendas só até abril, a comparação é com janeiro a abril de 202
 
 ## Navegação
 
-O menu lateral tem cinco botões: [Capa](capa.md), [Equipe](equipe.md), [Vendedores da equipe](vendedores-da-equipe.md), Explorar e [Insights](guias-em-construcao.md). As guias [Analítico](analitico.md) e [Mapa Calor](mapa-calor.md), que abriam daqui por botões provisórios, abrem pelo menu da [Comercial](comercial.md).
+O menu lateral tem cinco botões: [Capa](capa.md), [Equipe](equipe.md), [Vendedores da equipe](vendedores-da-equipe.md), Explorar e [Insights](insights.md). As guias [Analítico](analitico.md) e [Mapa Calor](mapa-calor.md), que abriam daqui por botões provisórios, abrem pelo menu da [Comercial](comercial.md).
 
 ??? info "Detalhes técnicos"
 

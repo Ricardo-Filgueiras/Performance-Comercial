@@ -6,7 +6,7 @@ Página de entrada do relatório. É a única guia que aparece na barra de guias
 
 ## Como ler
 
-- Os cartões **Supervisor** e **Vendedor**, com os textos e os nomes das guias, estão desenhados na imagem de fundo (`fundo-capa.png`). Por cima ficam oito botões transparentes, um para cada nome e para cada "Entrar". Todos levam às guias novas da [reconstrução de 2026](../escopo.md#organizacao-das-guias), cinco delas prontas (ver [Guias em construção](guias-em-construcao.md)).
+- Os cartões **Supervisor** e **Vendedor**, com os textos e os nomes das guias, estão desenhados na imagem de fundo (`fundo-capa.png`). Por cima ficam oito botões transparentes, um para cada nome e para cada "Entrar". Todos levam às guias novas da [reconstrução de 2026](../escopo.md#organizacao-das-guias), todas prontas.
 - A faixa **Visão geral**, abaixo dos cartões, abre a guia Comercial, com todas as equipes e unidades juntas. O menu lateral dela leva a Vendedores, Analítico e Mapa Calor.
 - Três botões abrem páginas externas: o LinkedIn do autor, o repositório do projeto no GitHub e o canal do autor no YouTube.
 - A guia não tem indicadores, filtros nem medidas.
@@ -17,7 +17,7 @@ Página de entrada do relatório. É a única guia que aparece na barra de guias
 |---|---|
 | "Equipe" e "Entrar" do supervisor | [Equipe](equipe.md) |
 | "Vendedores" | [Vendedores da equipe](vendedores-da-equipe.md) |
-| "Explorar" e "Insights" | [Explorar](explorar.md) e [Insights](guias-em-construcao.md) |
+| "Explorar" e "Insights" | [Explorar](explorar.md) e [Insights](insights.md) |
 | "Meu desempenho" e "Entrar" do vendedor | [Meu desempenho](meu-desempenho.md) |
 | "Minha carteira" | [Minha carteira](minha-carteira.md) |
 | "Abrir Comercial", na faixa "Visão geral" | [Comercial](comercial.md) |

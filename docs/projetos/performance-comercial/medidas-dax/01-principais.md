@@ -2,7 +2,7 @@
 # 01.Principais
 
 <!-- gerado:inicio resumo -->
-Medidas da pasta de exibição `01.Principais`: **31**. Veja o [catálogo](index.md) para as outras pastas.
+Medidas da pasta de exibição `01.Principais`: **32**. Veja o [catálogo](index.md) para as outras pastas.
 <!-- gerado:fim resumo -->
 
 ## 01 Faturamento
@@ -17,7 +17,7 @@ Soma de `Qtde × Valor Unit` das vendas válidas (`Id Status = 1`). *(descriçã
 - **Formato:** `"R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00`
 - **Usada nas guias:** [Comercial ](../guias-do-relatorio/comercial.md), [Vendedores](../guias-do-relatorio/vendedores.md), [Analítico](../guias-do-relatorio/analitico.md), [Mapa Calor](../guias-do-relatorio/mapa-calor.md), [Equipe](../guias-do-relatorio/equipe.md), [Vendedores da equipe](../guias-do-relatorio/vendedores-da-equipe.md), [Explorar](../guias-do-relatorio/explorar.md), [Meu desempenho](../guias-do-relatorio/meu-desempenho.md), [Minha carteira](../guias-do-relatorio/minha-carteira.md), *TooltiposGrafico01*, *TooltiposTabela*
 - **Depende de:** nenhuma medida
-- **É usada por:** [`03 Lucro Bruto`](#03-lucro-bruto), [`04 Margem Bruta`](#04-margem-bruta), [`09 Resultado`](#09-resultado), [`10 Margem`](#10-margem), [`18 Situacao Cliente`](#18-situacao-cliente), [`20 Faturamento Acumulado`](02-temporais.md#20-faturamento-acumulado), [`21 Faturamento Acumulado LY`](02-temporais.md#21-faturamento-acumulado-ly), [`22 Faturamento LY`](02-temporais.md#22-faturamento-ly), [`23 Faturamento YoY %`](02-temporais.md#23-faturamento-yoy), [`24 Faturamento MoM %`](02-temporais.md#24-faturamento-mom), [`37 Faturamento por Cliente`](#37-faturamento-por-cliente), [`41 Porcentagem Meta`](#41-porcentagem-meta), [`42 Diferença Meta`](#42-diferenca-meta), [`44 Porcentagem Meta Comparavel`](#44-porcentagem-meta-comparavel), [`46 Posicao na Equipe`](#46-posicao-na-equipe), [`47 Media Faturamento Equipe`](#47-media-faturamento-equipe), [`49 Diferenca Meta Comparavel`](#49-diferenca-meta-comparavel), [`50 Eixo Y max Grafico Comercial`](03-formatacoes.md#50-eixo-y-max-grafico-comercial), [`51 Faturamento formatação de texto`](03-formatacoes.md#51-faturamento-formatacao-de-texto), [`52 Rank Cidade`](04-auxiliares.md#52-rank-cidade), [`53 Max Y Visual 01 pg Vendedores`](04-auxiliares.md#53-max-y-visual-01-pg-vendedores), [`58 Cor Maior Unidade`](04-auxiliares.md#58-cor-maior-unidade), [`59 Variacao Faturamento`](#59-variacao-faturamento), [`67 HTML Cartoes KPI`](visuais-svg.md#67-html-cartoes-kpi), [`68 HTML Anel Meta`](visuais-svg.md#68-html-anel-meta), [`69 HTML - Visual 03 - Comerical - Medida`](visuais-svg.md#69-html-visual-03-comerical-medida), [`70 HTML Cartoes Vendedor`](visuais-svg.md#70-html-cartoes-vendedor), [`71 HTML Mapa Calor`](visuais-svg.md#71-html-mapa-calor), [`73 HTML Indicadores Vendedor`](visuais-svg.md#73-html-indicadores-vendedor), [`74 HTML Posicao na Equipe`](visuais-svg.md#74-html-posicao-na-equipe), [`75 HTML Resumo Carteira`](visuais-svg.md#75-html-resumo-carteira), [`76 HTML Indicadores Carteira`](visuais-svg.md#76-html-indicadores-carteira), [`77 HTML Clientes Para Visitar`](visuais-svg.md#77-html-clientes-para-visitar), [`78 HTML Clientes Novos`](visuais-svg.md#78-html-clientes-novos), [`80 HTML Indicadores Equipe`](visuais-svg.md#80-html-indicadores-equipe), [`81 HTML Ranking Equipe`](visuais-svg.md#81-html-ranking-equipe), [`82 HTML Pontos de Atencao`](visuais-svg.md#82-html-pontos-de-atencao), [`83 HTML Destaques Vendedores`](visuais-svg.md#83-html-destaques-vendedores), [`84 HTML Meta por Mes`](visuais-svg.md#84-html-meta-por-mes), [`85 HTML Onde Variou`](visuais-svg.md#85-html-onde-variou), [`86 HTML Mapa Cidades`](visuais-svg.md#86-html-mapa-cidades), [`87 HTML Sazonalidade Equipe`](visuais-svg.md#87-html-sazonalidade-equipe), [`Context Medida z`](tooltip-rosca.md#context-medida-z), [`Linha Atual`](tooltip-rosca.md#linha-atual), [`Seta para Cima`](tooltip-rosca.md#seta-para-cima), [`Seta para baixo  ( limit Inferior )`](tooltip-rosca.md#seta-para-baixo-limit-inferior), [`Seta para baixo  ( limit sup )`](tooltip-rosca.md#seta-para-baixo-limit-sup)
+- **É usada por:** [`03 Lucro Bruto`](#03-lucro-bruto), [`04 Margem Bruta`](#04-margem-bruta), [`09 Resultado`](#09-resultado), [`10 Margem`](#10-margem), [`18 Situacao Cliente`](#18-situacao-cliente), [`20 Faturamento Acumulado`](02-temporais.md#20-faturamento-acumulado), [`21 Faturamento Acumulado LY`](02-temporais.md#21-faturamento-acumulado-ly), [`22 Faturamento LY`](02-temporais.md#22-faturamento-ly), [`23 Faturamento YoY %`](02-temporais.md#23-faturamento-yoy), [`24 Faturamento MoM %`](02-temporais.md#24-faturamento-mom), [`37 Faturamento por Cliente`](#37-faturamento-por-cliente), [`41 Porcentagem Meta`](#41-porcentagem-meta), [`42 Diferença Meta`](#42-diferenca-meta), [`44 Porcentagem Meta Comparavel`](#44-porcentagem-meta-comparavel), [`46 Posicao na Equipe`](#46-posicao-na-equipe), [`47 Media Faturamento Equipe`](#47-media-faturamento-equipe), [`49 Diferenca Meta Comparavel`](#49-diferenca-meta-comparavel), [`50 Eixo Y max Grafico Comercial`](03-formatacoes.md#50-eixo-y-max-grafico-comercial), [`51 Faturamento formatação de texto`](03-formatacoes.md#51-faturamento-formatacao-de-texto), [`52 Rank Cidade`](04-auxiliares.md#52-rank-cidade), [`53 Max Y Visual 01 pg Vendedores`](04-auxiliares.md#53-max-y-visual-01-pg-vendedores), [`58 Cor Maior Unidade`](04-auxiliares.md#58-cor-maior-unidade), [`59 Variacao Faturamento`](#59-variacao-faturamento), [`67 HTML Cartoes KPI`](visuais-svg.md#67-html-cartoes-kpi), [`68 HTML Anel Meta`](visuais-svg.md#68-html-anel-meta), [`69 HTML - Visual 03 - Comerical - Medida`](visuais-svg.md#69-html-visual-03-comerical-medida), [`70 HTML Cartoes Vendedor`](visuais-svg.md#70-html-cartoes-vendedor), [`71 HTML Mapa Calor`](visuais-svg.md#71-html-mapa-calor), [`73 HTML Indicadores Vendedor`](visuais-svg.md#73-html-indicadores-vendedor), [`74 HTML Posicao na Equipe`](visuais-svg.md#74-html-posicao-na-equipe), [`75 HTML Resumo Carteira`](visuais-svg.md#75-html-resumo-carteira), [`76 HTML Indicadores Carteira`](visuais-svg.md#76-html-indicadores-carteira), [`77 HTML Clientes Para Visitar`](visuais-svg.md#77-html-clientes-para-visitar), [`78 HTML Clientes Novos`](visuais-svg.md#78-html-clientes-novos), [`80 HTML Indicadores Equipe`](visuais-svg.md#80-html-indicadores-equipe), [`81 HTML Ranking Equipe`](visuais-svg.md#81-html-ranking-equipe), [`82 HTML Pontos de Atencao`](visuais-svg.md#82-html-pontos-de-atencao), [`83 HTML Destaques Vendedores`](visuais-svg.md#83-html-destaques-vendedores), [`84 HTML Meta por Mes`](visuais-svg.md#84-html-meta-por-mes), [`85 HTML Onde Variou`](visuais-svg.md#85-html-onde-variou), [`86 HTML Mapa Cidades`](visuais-svg.md#86-html-mapa-cidades), [`87 HTML Sazonalidade Equipe`](visuais-svg.md#87-html-sazonalidade-equipe), [`88 HTML Resumo Equipe`](visuais-svg.md#88-html-resumo-equipe), [`89 HTML Pontos a Investigar`](visuais-svg.md#89-html-pontos-a-investigar), [`90 HTML Pontos Fortes`](visuais-svg.md#90-html-pontos-fortes), [`Context Medida z`](tooltip-rosca.md#context-medida-z), [`Linha Atual`](tooltip-rosca.md#linha-atual), [`Seta para Cima`](tooltip-rosca.md#seta-para-cima), [`Seta para baixo  ( limit Inferior )`](tooltip-rosca.md#seta-para-baixo-limit-inferior), [`Seta para baixo  ( limit sup )`](tooltip-rosca.md#seta-para-baixo-limit-sup)
 
 ```dax
     CALCULATE(
@@ -220,7 +220,7 @@ Margem Líquida (%) = (Resultado / Faturamento) com tratamento de divisão por z
 - **Formato:** `0.00%;-0.00%;0.00%`
 - **Usada nas guias:** [Comercial ](../guias-do-relatorio/comercial.md), [Analítico](../guias-do-relatorio/analitico.md), [Vendedores da equipe](../guias-do-relatorio/vendedores-da-equipe.md), *TooltiposTabela*
 - **Depende de:** [`01 Faturamento`](#01-faturamento), [`09 Resultado`](#09-resultado)
-- **É usada por:** [`25 Margem LM`](02-temporais.md#25-margem-lm), [`26 Margem LY`](02-temporais.md#26-margem-ly), [`27 Margem YoY %`](02-temporais.md#27-margem-yoy), [`28 Margem MoM %`](02-temporais.md#28-margem-mom), [`36 Margem YoY p.p.`](02-temporais.md#36-margem-yoy-pp), [`48 Margem da Equipe`](#48-margem-da-equipe), [`67 HTML Cartoes KPI`](visuais-svg.md#67-html-cartoes-kpi), [`70 HTML Cartoes Vendedor`](visuais-svg.md#70-html-cartoes-vendedor), [`73 HTML Indicadores Vendedor`](visuais-svg.md#73-html-indicadores-vendedor), [`80 HTML Indicadores Equipe`](visuais-svg.md#80-html-indicadores-equipe), [`82 HTML Pontos de Atencao`](visuais-svg.md#82-html-pontos-de-atencao), [`83 HTML Destaques Vendedores`](visuais-svg.md#83-html-destaques-vendedores), [`84 HTML Meta por Mes`](visuais-svg.md#84-html-meta-por-mes)
+- **É usada por:** [`25 Margem LM`](02-temporais.md#25-margem-lm), [`26 Margem LY`](02-temporais.md#26-margem-ly), [`27 Margem YoY %`](02-temporais.md#27-margem-yoy), [`28 Margem MoM %`](02-temporais.md#28-margem-mom), [`36 Margem YoY p.p.`](02-temporais.md#36-margem-yoy-pp), [`48 Margem da Equipe`](#48-margem-da-equipe), [`67 HTML Cartoes KPI`](visuais-svg.md#67-html-cartoes-kpi), [`70 HTML Cartoes Vendedor`](visuais-svg.md#70-html-cartoes-vendedor), [`73 HTML Indicadores Vendedor`](visuais-svg.md#73-html-indicadores-vendedor), [`80 HTML Indicadores Equipe`](visuais-svg.md#80-html-indicadores-equipe), [`82 HTML Pontos de Atencao`](visuais-svg.md#82-html-pontos-de-atencao), [`83 HTML Destaques Vendedores`](visuais-svg.md#83-html-destaques-vendedores), [`84 HTML Meta por Mes`](visuais-svg.md#84-html-meta-por-mes), [`89 HTML Pontos a Investigar`](visuais-svg.md#89-html-pontos-a-investigar), [`90 HTML Pontos Fortes`](visuais-svg.md#90-html-pontos-fortes)
 
 ```dax
 // Margem Líquida = Resultado / Faturamento
@@ -306,7 +306,7 @@ Clientes com compra válida no período que nunca tinham comprado antes, no cont
 - **Formato:** `0`
 - **Usada nas guias:** [Vendedores da equipe](../guias-do-relatorio/vendedores-da-equipe.md)
 - **Depende de:** nenhuma medida
-- **É usada por:** [`75 HTML Resumo Carteira`](visuais-svg.md#75-html-resumo-carteira), [`76 HTML Indicadores Carteira`](visuais-svg.md#76-html-indicadores-carteira)
+- **É usada por:** [`75 HTML Resumo Carteira`](visuais-svg.md#75-html-resumo-carteira), [`76 HTML Indicadores Carteira`](visuais-svg.md#76-html-indicadores-carteira), [`90 HTML Pontos Fortes`](visuais-svg.md#90-html-pontos-fortes)
 
 ```dax
 -- Clientes com compra válida no período que nunca tinham comprado do vendedor antes
@@ -327,7 +327,7 @@ Clientes que compraram no mesmo período do ano anterior e não compraram no per
 - **Formato:** `0`
 - **Usada nas guias:** [Vendedores da equipe](../guias-do-relatorio/vendedores-da-equipe.md)
 - **Depende de:** nenhuma medida
-- **É usada por:** [`75 HTML Resumo Carteira`](visuais-svg.md#75-html-resumo-carteira), [`76 HTML Indicadores Carteira`](visuais-svg.md#76-html-indicadores-carteira), [`77 HTML Clientes Para Visitar`](visuais-svg.md#77-html-clientes-para-visitar), [`78 HTML Clientes Novos`](visuais-svg.md#78-html-clientes-novos)
+- **É usada por:** [`75 HTML Resumo Carteira`](visuais-svg.md#75-html-resumo-carteira), [`76 HTML Indicadores Carteira`](visuais-svg.md#76-html-indicadores-carteira), [`77 HTML Clientes Para Visitar`](visuais-svg.md#77-html-clientes-para-visitar), [`78 HTML Clientes Novos`](visuais-svg.md#78-html-clientes-novos), [`89 HTML Pontos a Investigar`](visuais-svg.md#89-html-pontos-a-investigar)
 
 ```dax
 -- Clientes que compraram no mesmo período do ano anterior e não compraram no período
@@ -412,7 +412,7 @@ Data da última compra válida até o fim do período filtrado.
 <!-- gerado:inicio medida:19 Ultima Compra -->
 - **Tabela:** `_Medidas`
 - **Formato:** `dd/mm/yyyy`
-- **Usada nas guias:** [Minha carteira](../guias-do-relatorio/minha-carteira.md)
+- **Usada nas guias:** [Insights](../guias-do-relatorio/insights.md), [Minha carteira](../guias-do-relatorio/minha-carteira.md)
 - **Depende de:** nenhuma medida
 - **É usada por:** [`77 HTML Clientes Para Visitar`](visuais-svg.md#77-html-clientes-para-visitar)
 
@@ -440,6 +440,27 @@ Faturamento médio por cliente atendido no período. No total da equipe, cada cl
 DIVIDE( [01 Faturamento], [12 Positivação Clientes] )
 ```
 <!-- gerado:fim medida:37 Faturamento por Cliente -->
+
+## 38 Faturamento Clientes Inativos
+
+O que os clientes inativos (compraram no mesmo período do ano anterior e não compraram no período) tinham comprado. Vazio quando não há inativos ou ano anterior.
+
+<!-- gerado:inicio medida:38 Faturamento Clientes Inativos -->
+- **Tabela:** `_Medidas`
+- **Formato:** `"R$ "#,0.00;-"R$ "#,0.00`
+- **Usada nas guias:** [Insights](../guias-do-relatorio/insights.md)
+- **Depende de:** [`22 Faturamento LY`](02-temporais.md#22-faturamento-ly)
+- **É usada por:** [`89 HTML Pontos a Investigar`](visuais-svg.md#89-html-pontos-a-investigar)
+
+```dax
+-- O que os clientes inativos compraram no mesmo período do ano anterior
+VAR _agora = CALCULATETABLE( VALUES( fVendas[Id Cliente] ), dStatus[Id Status] = 1 )
+VAR _ly = CALCULATETABLE( VALUES( fVendas[Id Cliente] ), dStatus[Id Status] = 1, CALCULATETABLE( SAMEPERIODLASTYEAR( dCalendario[Id Data] ), dCalendario[Datas com Venda] = TRUE() ) )
+VAR _inativos = EXCEPT( _ly, _agora )
+RETURN
+    IF( NOT ISEMPTY( _inativos ), CALCULATE( [22 Faturamento LY], TREATAS( _inativos, dClientes[Id Cliente] ) ) )
+```
+<!-- gerado:fim medida:38 Faturamento Clientes Inativos -->
 
 ## 39 Variacao Absoluta
 
@@ -530,7 +551,7 @@ Meta só dos meses com vendas, e só quando a comparação faz sentido. Fica em 
 - **Formato:** `"R$"\ #,0;-"R$"\ #,0;"R$"\ #,0`
 - **Usada nas guias:** [Equipe](../guias-do-relatorio/equipe.md), [Vendedores da equipe](../guias-do-relatorio/vendedores-da-equipe.md), [Meu desempenho](../guias-do-relatorio/meu-desempenho.md)
 - **Depende de:** [`40 Meta`](#40-meta)
-- **É usada por:** [`44 Porcentagem Meta Comparavel`](#44-porcentagem-meta-comparavel), [`45 Meta Grafico Evolucao`](03-formatacoes.md#45-meta-grafico-evolucao), [`49 Diferenca Meta Comparavel`](#49-diferenca-meta-comparavel), [`73 HTML Indicadores Vendedor`](visuais-svg.md#73-html-indicadores-vendedor), [`80 HTML Indicadores Equipe`](visuais-svg.md#80-html-indicadores-equipe), [`81 HTML Ranking Equipe`](visuais-svg.md#81-html-ranking-equipe), [`82 HTML Pontos de Atencao`](visuais-svg.md#82-html-pontos-de-atencao)
+- **É usada por:** [`44 Porcentagem Meta Comparavel`](#44-porcentagem-meta-comparavel), [`45 Meta Grafico Evolucao`](03-formatacoes.md#45-meta-grafico-evolucao), [`49 Diferenca Meta Comparavel`](#49-diferenca-meta-comparavel), [`73 HTML Indicadores Vendedor`](visuais-svg.md#73-html-indicadores-vendedor), [`80 HTML Indicadores Equipe`](visuais-svg.md#80-html-indicadores-equipe), [`81 HTML Ranking Equipe`](visuais-svg.md#81-html-ranking-equipe), [`82 HTML Pontos de Atencao`](visuais-svg.md#82-html-pontos-de-atencao), [`88 HTML Resumo Equipe`](visuais-svg.md#88-html-resumo-equipe), [`89 HTML Pontos a Investigar`](visuais-svg.md#89-html-pontos-a-investigar), [`90 HTML Pontos Fortes`](visuais-svg.md#90-html-pontos-fortes)
 
 ```dax
 VAR _filtroSemMeta =
@@ -552,7 +573,7 @@ Faturamento dividido pela meta comparável. Em branco quando a meta não se apli
 - **Formato:** `0.0%;-0.0%;0.0%`
 - **Usada nas guias:** [Vendedores da equipe](../guias-do-relatorio/vendedores-da-equipe.md)
 - **Depende de:** [`01 Faturamento`](#01-faturamento), [`43 Meta Comparavel`](#43-meta-comparavel)
-- **É usada por:** [`60 SVG Cartao Faturamento v1`](visuais-svg.md#60-svg-cartao-faturamento-v1), [`67 HTML Cartoes KPI`](visuais-svg.md#67-html-cartoes-kpi), [`70 HTML Cartoes Vendedor`](visuais-svg.md#70-html-cartoes-vendedor), [`73 HTML Indicadores Vendedor`](visuais-svg.md#73-html-indicadores-vendedor), [`74 HTML Posicao na Equipe`](visuais-svg.md#74-html-posicao-na-equipe), [`80 HTML Indicadores Equipe`](visuais-svg.md#80-html-indicadores-equipe), [`81 HTML Ranking Equipe`](visuais-svg.md#81-html-ranking-equipe), [`82 HTML Pontos de Atencao`](visuais-svg.md#82-html-pontos-de-atencao), [`83 HTML Destaques Vendedores`](visuais-svg.md#83-html-destaques-vendedores), [`84 HTML Meta por Mes`](visuais-svg.md#84-html-meta-por-mes)
+- **É usada por:** [`60 SVG Cartao Faturamento v1`](visuais-svg.md#60-svg-cartao-faturamento-v1), [`67 HTML Cartoes KPI`](visuais-svg.md#67-html-cartoes-kpi), [`70 HTML Cartoes Vendedor`](visuais-svg.md#70-html-cartoes-vendedor), [`73 HTML Indicadores Vendedor`](visuais-svg.md#73-html-indicadores-vendedor), [`74 HTML Posicao na Equipe`](visuais-svg.md#74-html-posicao-na-equipe), [`80 HTML Indicadores Equipe`](visuais-svg.md#80-html-indicadores-equipe), [`81 HTML Ranking Equipe`](visuais-svg.md#81-html-ranking-equipe), [`82 HTML Pontos de Atencao`](visuais-svg.md#82-html-pontos-de-atencao), [`83 HTML Destaques Vendedores`](visuais-svg.md#83-html-destaques-vendedores), [`84 HTML Meta por Mes`](visuais-svg.md#84-html-meta-por-mes), [`88 HTML Resumo Equipe`](visuais-svg.md#88-html-resumo-equipe), [`89 HTML Pontos a Investigar`](visuais-svg.md#89-html-pontos-a-investigar), [`90 HTML Pontos Fortes`](visuais-svg.md#90-html-pontos-fortes)
 
 ```dax
 DIVIDE( [01 Faturamento], [43 Meta Comparavel], BLANK() )
@@ -642,7 +663,7 @@ Faturamento do período menos o do mesmo período do ano anterior. Vazio quando 
 <!-- gerado:inicio medida:59 Variacao Faturamento -->
 - **Tabela:** `_Medidas`
 - **Formato:** `"R$ "#,0.00;-"R$ "#,0.00`
-- **Usada nas guias:** [Explorar](../guias-do-relatorio/explorar.md)
+- **Usada nas guias:** [Explorar](../guias-do-relatorio/explorar.md), [Insights](../guias-do-relatorio/insights.md)
 - **Depende de:** [`01 Faturamento`](#01-faturamento), [`22 Faturamento LY`](02-temporais.md#22-faturamento-ly)
 - **É usada por:** [`39 Variacao Absoluta`](#39-variacao-absoluta), [`85 HTML Onde Variou`](visuais-svg.md#85-html-onde-variou)
 

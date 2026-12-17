@@ -7,13 +7,13 @@ Para cada medida: tabela onde está, formato, guias em que aparece, de quais med
 <!-- gerado:inicio catalogo -->
 | Pasta de exibição | Medidas | Página |
 |---|---:|---|
-| .Visuais SVG | 28 | [.Visuais SVG](visuais-svg.md) |
-| 01.Principais | 31 | [01.Principais](01-principais.md) |
+| .Visuais SVG | 31 | [.Visuais SVG](visuais-svg.md) |
+| 01.Principais | 32 | [01.Principais](01-principais.md) |
 | 02. Temporais | 17 | [02. Temporais](02-temporais.md) |
 | 03. Formatações | 4 | [03. Formatações](03-formatacoes.md) |
 | 04. Auxiliares | 6 | [04. Auxiliares](04-auxiliares.md) |
 | Tooltip Rosca | 6 | [Tooltip Rosca](tooltip-rosca.md) |
-| **Total** | 92 | |
+| **Total** | 96 | |
 
 ### Todas as medidas (A–Z)
 
@@ -56,6 +56,7 @@ Para cada medida: tabela onde está, formato, guias em que aparece, de quais med
 | [35 Comissao MoM %](02-temporais.md#35-comissao-mom) | 02. Temporais | `_Medidas` |
 | [36 Margem YoY p.p.](02-temporais.md#36-margem-yoy-pp) | 02. Temporais | `_Medidas` |
 | [37 Faturamento por Cliente](01-principais.md#37-faturamento-por-cliente) | 01.Principais | `_Medidas` |
+| [38 Faturamento Clientes Inativos](01-principais.md#38-faturamento-clientes-inativos) | 01.Principais | `_Medidas` |
 | [39 Variacao Absoluta](01-principais.md#39-variacao-absoluta) | 01.Principais | `_Medidas` |
 | [40 Meta](01-principais.md#40-meta) | 01.Principais | `_Medidas` |
 | [41 Porcentagem Meta](01-principais.md#41-porcentagem-meta) | 01.Principais | `_Medidas` |
@@ -105,6 +106,9 @@ Para cada medida: tabela onde está, formato, guias em que aparece, de quais med
 | [85 HTML Onde Variou](visuais-svg.md#85-html-onde-variou) | .Visuais SVG | `_Medidas` |
 | [86 HTML Mapa Cidades](visuais-svg.md#86-html-mapa-cidades) | .Visuais SVG | `_Medidas` |
 | [87 HTML Sazonalidade Equipe](visuais-svg.md#87-html-sazonalidade-equipe) | .Visuais SVG | `_Medidas` |
+| [88 HTML Resumo Equipe](visuais-svg.md#88-html-resumo-equipe) | .Visuais SVG | `_Medidas` |
+| [89 HTML Pontos a Investigar](visuais-svg.md#89-html-pontos-a-investigar) | .Visuais SVG | `_Medidas` |
+| [90 HTML Pontos Fortes](visuais-svg.md#90-html-pontos-fortes) | .Visuais SVG | `_Medidas` |
 | [Context Medida z](tooltip-rosca.md#context-medida-z) | Tooltip Rosca | `zMetricas` |
 | [Linha Anterior](tooltip-rosca.md#linha-anterior) | Tooltip Rosca | `zMetricas` |
 | [Linha Atual](tooltip-rosca.md#linha-atual) | Tooltip Rosca | `zMetricas` |

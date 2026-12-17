@@ -29,7 +29,7 @@ Em 2021, com vendas só até abril, a comparação é com janeiro a abril de 202
 
 ## Navegação
 
-O menu lateral tem cinco botões, para [Capa](capa.md), Equipe, [Vendedores da equipe](vendedores-da-equipe.md), [Explorar](explorar.md) e [Insights](guias-em-construcao.md). Para ver todas as equipes juntas, volte à Capa e abra a [Comercial](comercial.md) pela faixa "Visão geral".
+O menu lateral tem cinco botões, para [Capa](capa.md), Equipe, [Vendedores da equipe](vendedores-da-equipe.md), [Explorar](explorar.md) e [Insights](insights.md). Para ver todas as equipes juntas, volte à Capa e abra a [Comercial](comercial.md) pela faixa "Visão geral".
 
 ??? info "Detalhes técnicos"
 

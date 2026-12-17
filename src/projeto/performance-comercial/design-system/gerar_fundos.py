@@ -225,7 +225,9 @@ GUIAS_CLARO = {
     "explorar": {"base": "supervisor", "trilha": "Supervisor", "guia": "Explorar", "menu": MENU_SUPERVISOR, "sel": SEL_SUPERVISOR, "paineis": [
         [128, 88, 1136, 108], [128, 212, 752, 284, "O que explica a variação", "bussola"],
         [128, 512, 752, 192, "Quando a equipe vende (R$ mi)", "calendario"], [896, 212, 368, 492, "Onde estão os clientes", "pessoas"]]},
-    "insights": {"base": "supervisor", "trilha": "Supervisor", "guia": "Insights", "menu": MENU_SUPERVISOR, "sel": SEL_SUPERVISOR},
+    "insights": {"base": "supervisor", "trilha": "Supervisor", "guia": "Insights", "menu": MENU_SUPERVISOR, "sel": SEL_SUPERVISOR, "paineis": [
+        [128, 88, 1136, 92], [128, 196, 560, 300, "Para investigar", "lampada"], [704, 196, 560, 300, "Pontos fortes", "tendencia"],
+        [128, 512, 688, 192, "Clientes que deixaram de comprar", "pessoas"], [832, 512, 432, 192, "Variação por mês (R$ mi)", "calendario"]]},
     "meu-desempenho": {"base": "vendedor", "tela": "telaDesempenho"},
     "minha-carteira": {"base": "vendedor", "trilha": "Vendedor", "guia": "Minha carteira", "menu": MENU_VENDEDOR, "sel": SEL_VENDEDOR, "paineis": [
         [128, 88, 1136, 108], [128, 212, 752, 492, "Meus clientes", "pessoas"],

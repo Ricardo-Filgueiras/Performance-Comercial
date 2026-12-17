@@ -2,7 +2,7 @@
 # .Visuais SVG
 
 <!-- gerado:inicio resumo -->
-Medidas da pasta de exibição `.Visuais SVG`: **28**. Veja o [catálogo](index.md) para as outras pastas.
+Medidas da pasta de exibição `.Visuais SVG`: **31**. Veja o [catálogo](index.md) para as outras pastas.
 <!-- gerado:fim resumo -->
 
 ## 60 SVG Cartao Faturamento v1
@@ -982,7 +982,7 @@ Etiqueta do cabeçalho da guia Equipe: gerente, quantidade de vendedores e ano e
 <!-- gerado:inicio medida:79 HTML Contexto Equipe -->
 - **Tabela:** `_Medidas`
 - **Formato:** padrão
-- **Usada nas guias:** [Equipe](../guias-do-relatorio/equipe.md), [Vendedores da equipe](../guias-do-relatorio/vendedores-da-equipe.md), [Explorar](../guias-do-relatorio/explorar.md)
+- **Usada nas guias:** [Equipe](../guias-do-relatorio/equipe.md), [Vendedores da equipe](../guias-do-relatorio/vendedores-da-equipe.md), [Explorar](../guias-do-relatorio/explorar.md), [Insights](../guias-do-relatorio/insights.md)
 - **Depende de:** nenhuma medida
 - **É usada por:** nenhuma medida
 
@@ -1331,3 +1331,159 @@ RETURN
             & "<div class='l h'><span class='n'>Total</span>" & CONCATENATEX( _meses, VAR _m = dCalendario[Mês] VAR _t = SUMX( FILTER( _cel, dCalendario[Mês] = _m ), [@v] ) RETURN "<span style='color:#111827;font-weight:600'>" & IF( ISBLANK( _t ), "&ndash;", FORMAT( _t / 1E6, "0.0", "pt-BR" ) ) & "</span>", "", dCalendario[Mês], ASC ) & "<span class='t' style='color:#111827'>" & FORMAT( _tot / 1E6, "0.0", "pt-BR" ) & "</span></div></div>" )
 ```
 <!-- gerado:fim medida:87 HTML Sazonalidade Equipe -->
+
+## 88 HTML Resumo Equipe
+
+Resumo da equipe em uma frase (faturamento, variação e porcentagem da meta) e contagem de meses acima do ano anterior, meses na meta e vendedores na meta. Guia Insights. Só leitura.
+
+<!-- gerado:inicio medida:88 HTML Resumo Equipe -->
+- **Tabela:** `_Medidas`
+- **Formato:** padrão
+- **Usada nas guias:** [Insights](../guias-do-relatorio/insights.md)
+- **Depende de:** [`01 Faturamento`](01-principais.md#01-faturamento), [`23 Faturamento YoY %`](02-temporais.md#23-faturamento-yoy), [`43 Meta Comparavel`](01-principais.md#43-meta-comparavel), [`44 Porcentagem Meta Comparavel`](01-principais.md#44-porcentagem-meta-comparavel)
+- **É usada por:** nenhuma medida
+
+```dax
+VAR _ano = SELECTEDVALUE( dCalendario[Ano] )
+VAR _ger = SELECTEDVALUE( dVendedores[Gerente] )
+VAR _mesIni = CALCULATE( MIN( dCalendario[Mês] ), dCalendario[Datas com Venda] = TRUE() )
+VAR _mesFim = CALCULATE( MAX( dCalendario[Mês] ), dCalendario[Datas com Venda] = TRUE() )
+VAR _nomeFim = LOWER( CALCULATE( MAX( dCalendario[Mes Abreviado] ), dCalendario[Mês] = _mesFim ) )
+VAR _meses = SWITCH( TRUE(), _mesIni = 1 && _mesFim = 12, "", _mesIni = _mesFim, _nomeFim & "/", LOWER( CALCULATE( MAX( dCalendario[Mes Abreviado] ), dCalendario[Mês] = _mesIni ) ) & "–" & _nomeFim & "/" )
+VAR _ref = _meses & ( _ano - 1 )
+VAR _per = IF( _mesIni = _mesFim, _meses, "" ) & _ano
+VAR _time = ADDCOLUMNS( CALCULATETABLE( VALUES( dVendedores[Vendedor] ), dVendedores[Gerente] = _ger ), "@f", [01 Faturamento], "@y", [23 Faturamento YoY %], "@p", [44 Porcentagem Meta Comparavel], "@m", [43 Meta Comparavel] )
+VAR _fat = [01 Faturamento]
+VAR _y = [23 Faturamento YoY %]
+VAR _pm = [44 Porcentagem Meta Comparavel]
+VAR _mes = FILTER( ADDCOLUMNS( VALUES( dCalendario[Mês] ), "@f", [01 Faturamento], "@y", [23 Faturamento YoY %], "@p", [44 Porcentagem Meta Comparavel] ), NOT ISBLANK( [@f] ) )
+VAR _nm = COUNTROWS( _mes )
+VAR _nv = COUNTROWS( FILTER( _time, NOT ISBLANK( [@p] ) ) )
+VAR _css = "<style>.ri{--texto:#111827;--texto-2:#4B5563;--texto-3:#5F6B7A;--ok:#1A7F37;--ruim:#CF222E;--atencao:#8A5C00;--azul:#3987E5;--neutro:#C9D0DA;--trilho:#EBEEF2;font-family:'Segoe UI',sans-serif;color:var(--texto);height:calc(100vh - 6px);box-sizing:border-box;font-variant-numeric:tabular-nums;display:grid;grid-template-columns:minmax(0,1fr) 150px 150px 150px;align-items:center}.ri .f{font-size:18px;line-height:26px;color:var(--texto-2);padding:0 24px 0 16px}.ri .f b{color:var(--texto);font-weight:600;white-space:nowrap}.ri .f .ok{color:var(--ok)}.ri .f .ruim{color:var(--ruim)}.ri .f .atencao{color:var(--atencao)}.ri .b{padding:0 16px;border-left:1px solid var(--trilho);white-space:nowrap}.ri .v{font-size:24px;font-weight:600;line-height:30px}.ri .v small{font-size:13px;font-weight:400;color:var(--texto-2)}.ri .r{font-size:12px;line-height:16px;color:var(--texto-2);white-space:normal}</style>"
+RETURN
+    SWITCH( TRUE(), ISBLANK( _ger ) || ISBLANK( _ano ), "<style>.vz{font-family:'Segoe UI',sans-serif;color:#4B5563;font-size:13px;height:calc(100vh - 6px);display:flex;align-items:center;justify-content:center;text-align:center}</style><div class='vz'>" & IF( ISBLANK( _ger ), "Escolha um gerente", "Escolha um ano" ) & "</div>", ISBLANK( [01 Faturamento] ), "<style>.vz{font-family:'Segoe UI',sans-serif;color:#4B5563;font-size:13px;height:calc(100vh - 6px);display:flex;align-items:center;justify-content:center;text-align:center}</style><div class='vz'>Sem vendas da equipe " & _ger & " em " & _ano & "</div>",
+        _css & "<div class='ri'><div class='f'>A equipe de <b>" & _ger & "</b> vendeu <b>" & ( IF( _fat < 0, "-", "" ) & "R$ " & SWITCH( TRUE(), ABS( _fat ) >= 1E9, FORMAT( ABS( _fat ) / 1E9, "0.00", "pt-BR" ) & " bi", ABS( _fat ) >= 1E6, FORMAT( ABS( _fat ) / 1E6, "0.0", "pt-BR" ) & " mi", FORMAT( ABS( _fat ) / 1E3, "0", "pt-BR" ) & " mil" ) ) & "</b> em " & _per
+            & IF( ISBLANK( _y ), "", ", <b class='" & IF( _y < 0, "ruim'>", "ok'>" ) & FORMAT( ABS( _y ), "0.0 %", "pt-BR" ) & IF( _y < 0, " menos", " mais" ) & "</b> que em <span style='white-space:nowrap'>" & _ref & "</span>" )
+            & IF( ISBLANK( _pm ), ".", IF( _pm >= 1, ", e passou da meta: <b class='ok'>", ", e ficou em <b class='" & IF( _pm >= 0.9, "atencao'>", "ruim'>" ) ) & FORMAT( IF( _pm < 1, MIN( _pm, 0.999 ), _pm ), "0.0 %", "pt-BR" ) & "</b>" & IF( _pm >= 1, ".", " da meta." ) )
+            & "</div><div class='b'><div class='v'>" & IF( ISBLANK( _y ), "&ndash;", COUNTROWS( FILTER( _mes, [@y] > 0 ) ) + 0 & " <small>de " & _nm & "</small>" ) & "</div><div class='r'>" & IF( ISBLANK( _y ), "Sem ano anterior para comparar", "meses acima do ano anterior" )
+            & "</div></div><div class='b'><div class='v'>" & IF( ISBLANK( _pm ), "&ndash;", COUNTROWS( FILTER( _mes, [@p] >= 1 ) ) + 0 & " <small>de " & _nm & "</small>" ) & "</div><div class='r'>meses em que a equipe bateu a meta"
+            & "</div></div><div class='b'><div class='v'>" & IF( ISBLANK( _pm ), "&ndash;", COUNTROWS( FILTER( _time, [@p] >= 1 ) ) + 0 & " <small>de " & _nv & "</small>" ) & "</div><div class='r'>vendedores que bateram a meta</div></div></div>" )
+```
+<!-- gerado:fim medida:88 HTML Resumo Equipe -->
+
+## 89 HTML Pontos a Investigar
+
+Até cinco frases calculadas com o que pede atenção: vendedor mais longe da meta, clientes inativos, produto e cidade abaixo do ritmo da equipe e unidade com a menor margem. Guia Insights. Só leitura.
+
+<!-- gerado:inicio medida:89 HTML Pontos a Investigar -->
+- **Tabela:** `_Medidas`
+- **Formato:** padrão
+- **Usada nas guias:** [Insights](../guias-do-relatorio/insights.md)
+- **Depende de:** [`01 Faturamento`](01-principais.md#01-faturamento), [`10 Margem`](01-principais.md#10-margem), [`15 Clientes Inativos`](01-principais.md#15-clientes-inativos), [`22 Faturamento LY`](02-temporais.md#22-faturamento-ly), [`23 Faturamento YoY %`](02-temporais.md#23-faturamento-yoy), [`38 Faturamento Clientes Inativos`](01-principais.md#38-faturamento-clientes-inativos), [`43 Meta Comparavel`](01-principais.md#43-meta-comparavel), [`44 Porcentagem Meta Comparavel`](01-principais.md#44-porcentagem-meta-comparavel)
+- **É usada por:** nenhuma medida
+
+```dax
+VAR _ano = SELECTEDVALUE( dCalendario[Ano] )
+VAR _ger = SELECTEDVALUE( dVendedores[Gerente] )
+VAR _mesIni = CALCULATE( MIN( dCalendario[Mês] ), dCalendario[Datas com Venda] = TRUE() )
+VAR _mesFim = CALCULATE( MAX( dCalendario[Mês] ), dCalendario[Datas com Venda] = TRUE() )
+VAR _nomeFim = LOWER( CALCULATE( MAX( dCalendario[Mes Abreviado] ), dCalendario[Mês] = _mesFim ) )
+VAR _meses = SWITCH( TRUE(), _mesIni = 1 && _mesFim = 12, "", _mesIni = _mesFim, _nomeFim & "/", LOWER( CALCULATE( MAX( dCalendario[Mes Abreviado] ), dCalendario[Mês] = _mesIni ) ) & "–" & _nomeFim & "/" )
+VAR _ref = _meses & ( _ano - 1 )
+VAR _per = IF( _mesIni = _mesFim, _meses, "" ) & _ano
+VAR _time = ADDCOLUMNS( CALCULATETABLE( VALUES( dVendedores[Vendedor] ), dVendedores[Gerente] = _ger ), "@f", [01 Faturamento], "@y", [23 Faturamento YoY %], "@p", [44 Porcentagem Meta Comparavel], "@m", [43 Meta Comparavel] )
+VAR _yt = [23 Faturamento YoY %]
+VAR _mg = [10 Margem]
+-- Produto e cidade que mais se afastaram do ritmo da equipe: o faturado menos o que teria faturado se variasse como a equipe
+VAR _p = TOPN( 1, FILTER( ADDCOLUMNS( SELECTCOLUMNS( VALUES( dProdutos[Subcategoria] ), "@n", dProdutos[Subcategoria] & "" ), "@l", VAR _n = [@n] RETURN CALCULATE( [22 Faturamento LY], KEEPFILTERS( dProdutos[Subcategoria] = _n ) ), "@f", VAR _n = [@n] RETURN CALCULATE( [01 Faturamento], KEEPFILTERS( dProdutos[Subcategoria] = _n ) ) ), [@l] > 0 && [@f] - [@l] * ( 1 + _yt ) < 0 ), [@f] - [@l] * ( 1 + _yt ), ASC, [@n], ASC )
+VAR _pn = MAXX( _p, [@n] )
+VAR _py = MAXX( _p, DIVIDE( [@f] - [@l], [@l] ) )
+VAR _pv = MAXX( _p, [@f] - [@l] * ( 1 + _yt ) )
+VAR _c = TOPN( 1, FILTER( ADDCOLUMNS( SELECTCOLUMNS( VALUES( dClientes[Cidade] ), "@n", dClientes[Cidade] & "" ), "@l", VAR _n = [@n] RETURN CALCULATE( [22 Faturamento LY], KEEPFILTERS( dClientes[Cidade] = _n ) ), "@f", VAR _n = [@n] RETURN CALCULATE( [01 Faturamento], KEEPFILTERS( dClientes[Cidade] = _n ) ) ), [@l] > 0 && [@f] - [@l] * ( 1 + _yt ) < 0 ), [@f] - [@l] * ( 1 + _yt ), ASC, [@n], ASC )
+VAR _cn = MAXX( _c, [@n] )
+VAR _cy = MAXX( _c, DIVIDE( [@f] - [@l], [@l] ) )
+VAR _cv = MAXX( _c, [@f] - [@l] * ( 1 + _yt ) )
+VAR _uni = FILTER( ADDCOLUMNS( VALUES( dUnidades[Unidade] ), "@mg", [10 Margem], "@f", [01 Faturamento] ), NOT ISBLANK( [@mg] ) )
+VAR _u = TOPN( 1, _uni, [@mg], ASC, dUnidades[Unidade], ASC )
+VAR _un = MAXX( _u, dUnidades[Unidade] )
+VAR _uv = MAXX( _u, [@mg] )
+VAR _ur = MAXX( _u, [@f] * ( [@mg] - _mg ) )
+VAR _v = TOPN( 1, FILTER( _time, [@m] > 0 && [@f] < [@m] ), [@m] - [@f], DESC, dVendedores[Vendedor], ASC )
+VAR _vn = MAXX( _v, dVendedores[Vendedor] )
+VAR _vp = MAXX( _v, [@p] )
+VAR _vd = MAXX( _v, [@f] - [@m] )
+VAR _cq = [15 Clientes Inativos]
+VAR _cr = [38 Faturamento Clientes Inativos]
+VAR _css = "<style>.pi{--texto:#111827;--texto-2:#4B5563;--texto-3:#5F6B7A;--ok:#1A7F37;--ruim:#CF222E;--atencao:#8A5C00;--azul:#3987E5;--neutro:#C9D0DA;--trilho:#EBEEF2;font-family:'Segoe UI',sans-serif;color:var(--texto);height:calc(100vh - 6px);box-sizing:border-box;font-variant-numeric:tabular-nums;display:flex;flex-direction:column;gap:6px}.pi .i{flex:1 1 0;min-height:0;max-height:50px;display:grid;grid-template-columns:68px minmax(0,1fr) 112px;gap:10px;align-items:center;border-left:3px solid var(--cor);background:#F7F8FA;border-radius:0 8px 8px 0;padding:0 12px}.pi .ruim{--cor:var(--ruim)}.pi .ok{--cor:var(--ok)}.pi .a{font-size:11px;color:var(--texto-3)}.pi .f{font-size:12.5px;line-height:16px;color:var(--texto-2)}.pi em{font-style:normal;white-space:nowrap}.pi b{color:var(--texto);font-weight:600}.pi .x{text-align:right;white-space:nowrap;font-size:11px;line-height:15px;color:var(--texto-3)}.pi .x b{display:block;font-size:14px;line-height:18px;color:var(--cor)}.pi .s{font-size:12px;color:var(--texto-2);padding:4px 2px}</style>"
+RETURN
+    SWITCH( TRUE(), ISBLANK( _ger ) || ISBLANK( _ano ), "<style>.vz{font-family:'Segoe UI',sans-serif;color:#4B5563;font-size:13px;height:calc(100vh - 6px);display:flex;align-items:center;justify-content:center;text-align:center}</style><div class='vz'>" & IF( ISBLANK( _ger ), "Escolha um gerente", "Escolha um ano" ) & "</div>", ISBLANK( [01 Faturamento] ), "<style>.vz{font-family:'Segoe UI',sans-serif;color:#4B5563;font-size:13px;height:calc(100vh - 6px);display:flex;align-items:center;justify-content:center;text-align:center}</style><div class='vz'>Sem vendas da equipe " & _ger & " em " & _ano & "</div>",
+        _css & "<div class='pi'>"
+            & IF( ISBLANK( _vn ), "", "<div class='i ruim'><span class='a'>Meta</span><span class='f'>" & "<b>" & _vn & "</b> ficou em <b>" & FORMAT( MIN( _vp, 0.999 ), "0.0 %", "pt-BR" ) & "</b> da meta, a maior diferença da equipe." & "</span><span class='x'><b>" & ( IF( _vd < 0, "-", "" ) & "R$ " & SWITCH( TRUE(), ABS( _vd ) >= 1E9, FORMAT( ABS( _vd ) / 1E9, "0.00", "pt-BR" ) & " bi", ABS( _vd ) >= 1E6, FORMAT( ABS( _vd ) / 1E6, "0.0", "pt-BR" ) & " mi", FORMAT( ABS( _vd ) / 1E3, "0", "pt-BR" ) & " mil" ) ) & "</b>" & "para a meta" & "</span></div>" )
+            & IF( _cq > 0, "<div class='i ruim'><span class='a'>Clientes</span><span class='f'>" & "<b>" & _cq & IF( _cq = 1, " cliente</b> que comprou", " clientes</b> que compraram" ) & " em " & _ref & IF( _cq = 1, " não voltou", " não voltaram" ) & " em " & _per & "." & "</span><span class='x'><b>" & ( IF( _cr < 0, "-", "" ) & "R$ " & SWITCH( TRUE(), ABS( _cr ) >= 1E9, FORMAT( ABS( _cr ) / 1E9, "0.00", "pt-BR" ) & " bi", ABS( _cr ) >= 1E6, FORMAT( ABS( _cr ) / 1E6, "0.0", "pt-BR" ) & " mi", FORMAT( ABS( _cr ) / 1E3, "0", "pt-BR" ) & " mil" ) ) & "</b>" & "compraram antes" & "</span></div>", "" )
+            & IF( ISBLANK( _pn ), "", "<div class='i ruim'><span class='a'>Produto</span><span class='f'>" & "<b>" & _pn & "</b>" & IF( _py < 0, " caiu ", " cresceu " ) & FORMAT( ABS( _py ), "0.0 %", "pt-BR" ) & ", abaixo da equipe <em>(" & FORMAT( _yt, "+0.0 %;-0.0 %;0.0 %", "pt-BR" ) & ").</em>" & "</span><span class='x'><b>" & ( IF( _pv < 0, "-", "" ) & "R$ " & SWITCH( TRUE(), ABS( _pv ) >= 1E9, FORMAT( ABS( _pv ) / 1E9, "0.00", "pt-BR" ) & " bi", ABS( _pv ) >= 1E6, FORMAT( ABS( _pv ) / 1E6, "0.0", "pt-BR" ) & " mi", FORMAT( ABS( _pv ) / 1E3, "0", "pt-BR" ) & " mil" ) ) & "</b>" & "vs. ritmo da equipe" & "</span></div>" )
+            & IF( ISBLANK( _cn ), "", "<div class='i ruim'><span class='a'>Cidade</span><span class='f'>" & "<b>" & _cn & "</b>" & IF( _cy < 0, " caiu ", " cresceu " ) & FORMAT( ABS( _cy ), "0.0 %", "pt-BR" ) & ", abaixo da equipe <em>(" & FORMAT( _yt, "+0.0 %;-0.0 %;0.0 %", "pt-BR" ) & ").</em>" & "</span><span class='x'><b>" & ( IF( _cv < 0, "-", "" ) & "R$ " & SWITCH( TRUE(), ABS( _cv ) >= 1E9, FORMAT( ABS( _cv ) / 1E9, "0.00", "pt-BR" ) & " bi", ABS( _cv ) >= 1E6, FORMAT( ABS( _cv ) / 1E6, "0.0", "pt-BR" ) & " mi", FORMAT( ABS( _cv ) / 1E3, "0", "pt-BR" ) & " mil" ) ) & "</b>" & "vs. ritmo da equipe" & "</span></div>" )
+            & IF( COUNTROWS( _uni ) < 2, "", "<div class='i ruim'><span class='a'>Unidade</span><span class='f'>" & "<b>" & _un & "</b> tem a menor margem: <b>" & FORMAT( _uv, "0.0 %", "pt-BR" ) & "</b>, contra " & FORMAT( _mg, "0.0 %", "pt-BR" ) & " da equipe." & "</span><span class='x'><b>" & ( IF( _ur < 0, "-", "" ) & "R$ " & SWITCH( TRUE(), ABS( _ur ) >= 1E9, FORMAT( ABS( _ur ) / 1E9, "0.00", "pt-BR" ) & " bi", ABS( _ur ) >= 1E6, FORMAT( ABS( _ur ) / 1E6, "0.0", "pt-BR" ) & " mi", FORMAT( ABS( _ur ) / 1E3, "0", "pt-BR" ) & " mil" ) ) & "</b>" & "de resultado" & "</span></div>" )
+            & IF( ISBLANK( _yt ), "<div class='s'>Sem ano anterior: clientes, produtos e cidades não têm com o que comparar.</div>", "" )
+            & "</div>" )
+```
+<!-- gerado:fim medida:89 HTML Pontos a Investigar -->
+
+## 90 HTML Pontos Fortes
+
+Até cinco frases calculadas com o que foi bem: vendedor com a maior porcentagem da meta, clientes novos, produto e cidade acima do ritmo da equipe e unidade com a maior margem. Guia Insights. Só leitura.
+
+<!-- gerado:inicio medida:90 HTML Pontos Fortes -->
+- **Tabela:** `_Medidas`
+- **Formato:** padrão
+- **Usada nas guias:** [Insights](../guias-do-relatorio/insights.md)
+- **Depende de:** [`01 Faturamento`](01-principais.md#01-faturamento), [`10 Margem`](01-principais.md#10-margem), [`14 Clientes Novos`](01-principais.md#14-clientes-novos), [`22 Faturamento LY`](02-temporais.md#22-faturamento-ly), [`23 Faturamento YoY %`](02-temporais.md#23-faturamento-yoy), [`43 Meta Comparavel`](01-principais.md#43-meta-comparavel), [`44 Porcentagem Meta Comparavel`](01-principais.md#44-porcentagem-meta-comparavel)
+- **É usada por:** nenhuma medida
+
+```dax
+VAR _ano = SELECTEDVALUE( dCalendario[Ano] )
+VAR _ger = SELECTEDVALUE( dVendedores[Gerente] )
+VAR _mesIni = CALCULATE( MIN( dCalendario[Mês] ), dCalendario[Datas com Venda] = TRUE() )
+VAR _mesFim = CALCULATE( MAX( dCalendario[Mês] ), dCalendario[Datas com Venda] = TRUE() )
+VAR _nomeFim = LOWER( CALCULATE( MAX( dCalendario[Mes Abreviado] ), dCalendario[Mês] = _mesFim ) )
+VAR _meses = SWITCH( TRUE(), _mesIni = 1 && _mesFim = 12, "", _mesIni = _mesFim, _nomeFim & "/", LOWER( CALCULATE( MAX( dCalendario[Mes Abreviado] ), dCalendario[Mês] = _mesIni ) ) & "–" & _nomeFim & "/" )
+VAR _ref = _meses & ( _ano - 1 )
+VAR _per = IF( _mesIni = _mesFim, _meses, "" ) & _ano
+VAR _time = ADDCOLUMNS( CALCULATETABLE( VALUES( dVendedores[Vendedor] ), dVendedores[Gerente] = _ger ), "@f", [01 Faturamento], "@y", [23 Faturamento YoY %], "@p", [44 Porcentagem Meta Comparavel], "@m", [43 Meta Comparavel] )
+VAR _yt = [23 Faturamento YoY %]
+VAR _mg = [10 Margem]
+-- Produto e cidade que mais se afastaram do ritmo da equipe: o faturado menos o que teria faturado se variasse como a equipe
+VAR _p = TOPN( 1, FILTER( ADDCOLUMNS( SELECTCOLUMNS( VALUES( dProdutos[Subcategoria] ), "@n", dProdutos[Subcategoria] & "" ), "@l", VAR _n = [@n] RETURN CALCULATE( [22 Faturamento LY], KEEPFILTERS( dProdutos[Subcategoria] = _n ) ), "@f", VAR _n = [@n] RETURN CALCULATE( [01 Faturamento], KEEPFILTERS( dProdutos[Subcategoria] = _n ) ) ), [@l] > 0 && [@f] - [@l] * ( 1 + _yt ) > 0 ), [@f] - [@l] * ( 1 + _yt ), DESC, [@n], ASC )
+VAR _pn = MAXX( _p, [@n] )
+VAR _py = MAXX( _p, DIVIDE( [@f] - [@l], [@l] ) )
+VAR _pv = MAXX( _p, [@f] - [@l] * ( 1 + _yt ) )
+VAR _c = TOPN( 1, FILTER( ADDCOLUMNS( SELECTCOLUMNS( VALUES( dClientes[Cidade] ), "@n", dClientes[Cidade] & "" ), "@l", VAR _n = [@n] RETURN CALCULATE( [22 Faturamento LY], KEEPFILTERS( dClientes[Cidade] = _n ) ), "@f", VAR _n = [@n] RETURN CALCULATE( [01 Faturamento], KEEPFILTERS( dClientes[Cidade] = _n ) ) ), [@l] > 0 && [@f] - [@l] * ( 1 + _yt ) > 0 ), [@f] - [@l] * ( 1 + _yt ), DESC, [@n], ASC )
+VAR _cn = MAXX( _c, [@n] )
+VAR _cy = MAXX( _c, DIVIDE( [@f] - [@l], [@l] ) )
+VAR _cv = MAXX( _c, [@f] - [@l] * ( 1 + _yt ) )
+VAR _uni = FILTER( ADDCOLUMNS( VALUES( dUnidades[Unidade] ), "@mg", [10 Margem], "@f", [01 Faturamento] ), NOT ISBLANK( [@mg] ) )
+VAR _u = TOPN( 1, _uni, [@mg], DESC, dUnidades[Unidade], ASC )
+VAR _un = MAXX( _u, dUnidades[Unidade] )
+VAR _uv = MAXX( _u, [@mg] )
+VAR _ur = MAXX( _u, [@f] * ( [@mg] - _mg ) )
+VAR _v = TOPN( 1, FILTER( _time, NOT ISBLANK( [@p] ) ), [@p], DESC, dVendedores[Vendedor], ASC )
+VAR _vn = MAXX( _v, dVendedores[Vendedor] )
+VAR _vp = MAXX( _v, [@p] )
+VAR _vd = MAXX( _v, [@f] - [@m] )
+VAR _agora = CALCULATETABLE( VALUES( fVendas[Id Cliente] ), dStatus[Id Status] = 1 )
+VAR _ini = MIN( dCalendario[Id Data] )
+VAR _antes = CALCULATETABLE( VALUES( fVendas[Id Cliente] ), dStatus[Id Status] = 1, REMOVEFILTERS( dCalendario ), dCalendario[Id Data] < _ini )
+VAR _cq = [14 Clientes Novos]
+VAR _cr = CALCULATE( [01 Faturamento], TREATAS( EXCEPT( _agora, _antes ), dClientes[Id Cliente] ) )
+VAR _css = "<style>.pi{--texto:#111827;--texto-2:#4B5563;--texto-3:#5F6B7A;--ok:#1A7F37;--ruim:#CF222E;--atencao:#8A5C00;--azul:#3987E5;--neutro:#C9D0DA;--trilho:#EBEEF2;font-family:'Segoe UI',sans-serif;color:var(--texto);height:calc(100vh - 6px);box-sizing:border-box;font-variant-numeric:tabular-nums;display:flex;flex-direction:column;gap:6px}.pi .i{flex:1 1 0;min-height:0;max-height:50px;display:grid;grid-template-columns:68px minmax(0,1fr) 112px;gap:10px;align-items:center;border-left:3px solid var(--cor);background:#F7F8FA;border-radius:0 8px 8px 0;padding:0 12px}.pi .ruim{--cor:var(--ruim)}.pi .ok{--cor:var(--ok)}.pi .a{font-size:11px;color:var(--texto-3)}.pi .f{font-size:12.5px;line-height:16px;color:var(--texto-2)}.pi em{font-style:normal;white-space:nowrap}.pi b{color:var(--texto);font-weight:600}.pi .x{text-align:right;white-space:nowrap;font-size:11px;line-height:15px;color:var(--texto-3)}.pi .x b{display:block;font-size:14px;line-height:18px;color:var(--cor)}.pi .s{font-size:12px;color:var(--texto-2);padding:4px 2px}</style>"
+RETURN
+    SWITCH( TRUE(), ISBLANK( _ger ) || ISBLANK( _ano ), "<style>.vz{font-family:'Segoe UI',sans-serif;color:#4B5563;font-size:13px;height:calc(100vh - 6px);display:flex;align-items:center;justify-content:center;text-align:center}</style><div class='vz'>" & IF( ISBLANK( _ger ), "Escolha um gerente", "Escolha um ano" ) & "</div>", ISBLANK( [01 Faturamento] ), "<style>.vz{font-family:'Segoe UI',sans-serif;color:#4B5563;font-size:13px;height:calc(100vh - 6px);display:flex;align-items:center;justify-content:center;text-align:center}</style><div class='vz'>Sem vendas da equipe " & _ger & " em " & _ano & "</div>",
+        _css & "<div class='pi'>"
+            & IF( ISBLANK( _vn ), "", IF( _vp >= 1, "<div class='i ok'><span class='a'>Meta</span><span class='f'>" & "<b>" & _vn & "</b> passou da meta, o melhor resultado da equipe: <b>" & FORMAT( _vp, "0.0 %", "pt-BR" ) & "</b>." & "</span><span class='x'><b>" & "+" & ( IF( _vd < 0, "-", "" ) & "R$ " & SWITCH( TRUE(), ABS( _vd ) >= 1E9, FORMAT( ABS( _vd ) / 1E9, "0.00", "pt-BR" ) & " bi", ABS( _vd ) >= 1E6, FORMAT( ABS( _vd ) / 1E6, "0.0", "pt-BR" ) & " mi", FORMAT( ABS( _vd ) / 1E3, "0", "pt-BR" ) & " mil" ) ) & "</b>" & "acima da meta" & "</span></div>", "<div class='i ok'><span class='a'>Meta</span><span class='f'>" & "<b>" & _vn & "</b> foi quem chegou mais perto da meta." & "</span><span class='x'><b>" & FORMAT( MIN( _vp, 0.999 ), "0.0 %", "pt-BR" ) & "</b>" & "da meta" & "</span></div>" ) )
+            & IF( _cq > 0, "<div class='i ok'><span class='a'>Clientes</span><span class='f'>" & "<b>" & _cq & IF( _cq = 1, " cliente</b> comprou", " clientes</b> compraram" ) & " da equipe pela primeira vez." & "</span><span class='x'><b>" & "+" & ( IF( _cr < 0, "-", "" ) & "R$ " & SWITCH( TRUE(), ABS( _cr ) >= 1E9, FORMAT( ABS( _cr ) / 1E9, "0.00", "pt-BR" ) & " bi", ABS( _cr ) >= 1E6, FORMAT( ABS( _cr ) / 1E6, "0.0", "pt-BR" ) & " mi", FORMAT( ABS( _cr ) / 1E3, "0", "pt-BR" ) & " mil" ) ) & "</b>" & "em compras" & "</span></div>", "" )
+            & IF( ISBLANK( _pn ), "", "<div class='i ok'><span class='a'>Produto</span><span class='f'>" & "<b>" & _pn & "</b>" & IF( _py < 0, " caiu ", " cresceu " ) & FORMAT( ABS( _py ), "0.0 %", "pt-BR" ) & ", acima da equipe <em>(" & FORMAT( _yt, "+0.0 %;-0.0 %;0.0 %", "pt-BR" ) & ").</em>" & "</span><span class='x'><b>" & "+" & ( IF( _pv < 0, "-", "" ) & "R$ " & SWITCH( TRUE(), ABS( _pv ) >= 1E9, FORMAT( ABS( _pv ) / 1E9, "0.00", "pt-BR" ) & " bi", ABS( _pv ) >= 1E6, FORMAT( ABS( _pv ) / 1E6, "0.0", "pt-BR" ) & " mi", FORMAT( ABS( _pv ) / 1E3, "0", "pt-BR" ) & " mil" ) ) & "</b>" & "vs. ritmo da equipe" & "</span></div>" )
+            & IF( ISBLANK( _cn ), "", "<div class='i ok'><span class='a'>Cidade</span><span class='f'>" & "<b>" & _cn & "</b>" & IF( _cy < 0, " caiu ", " cresceu " ) & FORMAT( ABS( _cy ), "0.0 %", "pt-BR" ) & ", acima da equipe <em>(" & FORMAT( _yt, "+0.0 %;-0.0 %;0.0 %", "pt-BR" ) & ").</em>" & "</span><span class='x'><b>" & "+" & ( IF( _cv < 0, "-", "" ) & "R$ " & SWITCH( TRUE(), ABS( _cv ) >= 1E9, FORMAT( ABS( _cv ) / 1E9, "0.00", "pt-BR" ) & " bi", ABS( _cv ) >= 1E6, FORMAT( ABS( _cv ) / 1E6, "0.0", "pt-BR" ) & " mi", FORMAT( ABS( _cv ) / 1E3, "0", "pt-BR" ) & " mil" ) ) & "</b>" & "vs. ritmo da equipe" & "</span></div>" )
+            & IF( COUNTROWS( _uni ) < 2, "", "<div class='i ok'><span class='a'>Unidade</span><span class='f'>" & "<b>" & _un & "</b> tem a maior margem: <b>" & FORMAT( _uv, "0.0 %", "pt-BR" ) & "</b>, contra " & FORMAT( _mg, "0.0 %", "pt-BR" ) & " da equipe." & "</span><span class='x'><b>" & "+" & ( IF( _ur < 0, "-", "" ) & "R$ " & SWITCH( TRUE(), ABS( _ur ) >= 1E9, FORMAT( ABS( _ur ) / 1E9, "0.00", "pt-BR" ) & " bi", ABS( _ur ) >= 1E6, FORMAT( ABS( _ur ) / 1E6, "0.0", "pt-BR" ) & " mi", FORMAT( ABS( _ur ) / 1E3, "0", "pt-BR" ) & " mil" ) ) & "</b>" & "de resultado" & "</span></div>" )
+            & IF( ISBLANK( _yt ), "<div class='s'>Sem ano anterior: clientes, produtos e cidades não têm com o que comparar.</div>", "" )
+            & "</div>" )
+```
+<!-- gerado:fim medida:90 HTML Pontos Fortes -->

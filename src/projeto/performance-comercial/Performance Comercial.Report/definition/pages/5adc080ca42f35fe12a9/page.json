@@ -23,7 +23,7 @@
                   "ResourcePackageItem": {
                     "PackageName": "RegisteredResources",
                     "PackageType": 1,
-                    "ItemName": "fundo-insights2026121700000002.png"
+                    "ItemName": "fundo-insights2026121700000003.png"
                   }
                 }
               },
@@ -90,5 +90,52 @@
       }
     ]
   },
-  "visibility": "HiddenInViewMode"
+  "visibility": "HiddenInViewMode",
+  "visualInteractions": [
+    {
+      "source": "862a0d8b18c27617bfa1",
+      "target": "14006c8599499437c698",
+      "type": "NoFilter"
+    },
+    {
+      "source": "862a0d8b18c27617bfa1",
+      "target": "ced4cd988fcd377f0887",
+      "type": "NoFilter"
+    },
+    {
+      "source": "862a0d8b18c27617bfa1",
+      "target": "59d23af790952984d442",
+      "type": "NoFilter"
+    },
+    {
+      "source": "862a0d8b18c27617bfa1",
+      "target": "119b7b30adac7184e87f",
+      "type": "NoFilter"
+    },
+    {
+      "source": "4e3cea7d73d0fcc7cd92",
+      "target": "14006c8599499437c698",
+      "type": "NoFilter"
+    },
+    {
+      "source": "4e3cea7d73d0fcc7cd92",
+      "target": "ced4cd988fcd377f0887",
+      "type": "NoFilter"
+    },
+    {
+      "source": "4e3cea7d73d0fcc7cd92",
+      "target": "59d23af790952984d442",
+      "type": "NoFilter"
+    },
+    {
+      "source": "4e3cea7d73d0fcc7cd92",
+      "target": "119b7b30adac7184e87f",
+      "type": "NoFilter"
+    },
+    {
+      "source": "4e3cea7d73d0fcc7cd92",
+      "target": "862a0d8b18c27617bfa1",
+      "type": "NoFilter"
+    }
+  ]
 }
