@@ -1,6 +1,6 @@
 # Guias do relatório
 
-O relatório `Performance Comercial.Report` tem **14 guias**, listadas na ordem em que aparecem no relatório. As duas guias do vendedor, [Meu desempenho](meu-desempenho.md) e [Minha carteira](minha-carteira.md), e a [Equipe](equipe.md), do supervisor, estão prontas; as outras três do supervisor ainda não têm indicadores e dividem [uma página](guias-em-construcao.md).
+O relatório `Performance Comercial.Report` tem **14 guias**, listadas na ordem em que aparecem no relatório. As duas guias do vendedor, [Meu desempenho](meu-desempenho.md) e [Minha carteira](minha-carteira.md), a [Equipe](equipe.md) e a [Vendedores da equipe](vendedores-da-equipe.md), do supervisor, estão prontas; as outras duas do supervisor ainda não têm indicadores e dividem [uma página](guias-em-construcao.md).
 
 O nome do arquivo de cada página foi escolhido pelo assunto da guia, não pelo nome de exibição, para que o endereço não quebre se a guia for renomeada.
 
@@ -12,7 +12,7 @@ O nome do arquivo de cada página foi escolhido pelo assunto da guia, não pelo 
 | 4 | [Analítico](analitico.md) | 16 | Botão provisório de Explorar e menu lateral das guias atuais |
 | 5 | [Mapa Calor](mapa-calor.md) | 18 | Botão provisório de Explorar e menu lateral das guias atuais |
 | 6 | [Equipe](equipe.md) | 14 | Capa e menu lateral da perspectiva |
-| 7 | [Vendedores da equipe](guias-em-construcao.md) | 6 | Capa e menu lateral da perspectiva |
+| 7 | [Vendedores da equipe](vendedores-da-equipe.md) | 13 | Capa e menu lateral da perspectiva |
 | 8 | [Explorar](guias-em-construcao.md) | 7 | Capa e menu lateral da perspectiva |
 | 9 | [Insights](guias-em-construcao.md) | 5 | Capa e menu lateral da perspectiva |
 | 10 | [Meu desempenho](meu-desempenho.md) | 11 | Capa e menu lateral da perspectiva |
@@ -21,7 +21,7 @@ O nome do arquivo de cada página foi escolhido pelo assunto da guia, não pelo 
 | 13 | [Dica de ferramenta: gerente e vendedores](dica-gerente-vendedores.md) | 2 | Dica de ferramenta: aparece ao passar o mouse sobre visuais da guia Comercial |
 | 14 | [Dica de ferramenta: tabela de vendedores](dica-tabela-vendedores.md) | 2 | Dica de ferramenta: aparece ao passar o mouse sobre visuais da guia Comercial |
 
-São 151 visuais no total, sem contar os grupos.
+São 158 visuais no total, sem contar os grupos.
 
 ## Navegação em transição
 
@@ -29,7 +29,7 @@ O relatório está no meio do [rebrand de 2026](../rebrand-2026.md), e a navega�
 
 - O menu lateral das quatro guias atuais (Comercial, Vendedores, Analítico e Mapa Calor) tem cinco botões transparentes sobre o desenho do fundo: Capa, Comercial, Vendedores, Analítico e Mapa Calor.
 - As quatro guias de análise têm menus suspensos de mês, ano e unidade no cabeçalho.
-- Na Capa, os oito botões de página levam às seis guias novas. A Equipe e as duas do vendedor estão prontas. Em duas das que ainda não têm indicadores (Vendedores da equipe e Explorar), um botão "Ver guia atual" no cabeçalho abre a guia atual do mesmo assunto.
+- Na Capa, os oito botões de página levam às seis guias novas. A Equipe, a Vendedores da equipe e as duas do vendedor estão prontas. Na Explorar, dois botões "Ver guia atual" no cabeçalho abrem a Analítico e a Mapa Calor. É o único caminho da Capa até as quatro guias atuais.
 - O relatório não tem mais marcadores. Os botões que dependiam deles (abrir e fechar o painel de filtros, alternar as visões de cidades) continuam nas guias, sem efeito.
 - O painel com os filtros das quatro guias de análise está oculto, e nenhum botão o abre.
 

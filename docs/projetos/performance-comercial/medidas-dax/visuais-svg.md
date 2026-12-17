@@ -2,7 +2,7 @@
 # .Visuais SVG
 
 <!-- gerado:inicio resumo -->
-Medidas da pasta de exibição `.Visuais SVG`: **23**. Veja o [catálogo](index.md) para as outras pastas.
+Medidas da pasta de exibição `.Visuais SVG`: **25**. Veja o [catálogo](index.md) para as outras pastas.
 <!-- gerado:fim resumo -->
 
 ## 60 SVG Cartao Faturamento v1
@@ -982,7 +982,7 @@ Etiqueta do cabeçalho da guia Equipe: gerente, quantidade de vendedores e ano e
 <!-- gerado:inicio medida:79 HTML Contexto Equipe -->
 - **Tabela:** `_Medidas`
 - **Formato:** padrão
-- **Usada nas guias:** [Equipe](../guias-do-relatorio/equipe.md)
+- **Usada nas guias:** [Equipe](../guias-do-relatorio/equipe.md), [Vendedores da equipe](../guias-do-relatorio/vendedores-da-equipe.md)
 - **Depende de:** nenhuma medida
 - **É usada por:** nenhuma medida
 
@@ -1142,3 +1142,81 @@ RETURN
             & "</div>" )
 ```
 <!-- gerado:fim medida:82 HTML Pontos de Atencao -->
+
+## 83 HTML Destaques Vendedores
+
+Cinco destaques da guia Vendedores da equipe: quantos bateram a meta, maior faturamento, maior crescimento ou menor queda, maior margem e maior carteira. Pede um gerente e um ano. Só leitura.
+
+<!-- gerado:inicio medida:83 HTML Destaques Vendedores -->
+- **Tabela:** `_Medidas`
+- **Formato:** padrão
+- **Usada nas guias:** [Vendedores da equipe](../guias-do-relatorio/vendedores-da-equipe.md)
+- **Depende de:** [`01 Faturamento`](01-principais.md#01-faturamento), [`10 Margem`](01-principais.md#10-margem), [`12 Positivação Clientes`](01-principais.md#12-positivacao-clientes), [`23 Faturamento YoY %`](02-temporais.md#23-faturamento-yoy), [`44 Porcentagem Meta Comparavel`](01-principais.md#44-porcentagem-meta-comparavel)
+- **É usada por:** nenhuma medida
+
+```dax
+VAR _ano = SELECTEDVALUE( dCalendario[Ano] )
+VAR _ger = SELECTEDVALUE( dVendedores[Gerente] )
+VAR _mesIni = CALCULATE( MIN( dCalendario[Mês] ), dCalendario[Datas com Venda] = TRUE() )
+VAR _mesFim = CALCULATE( MAX( dCalendario[Mês] ), dCalendario[Datas com Venda] = TRUE() )
+VAR _nomeFim = LOWER( CALCULATE( MAX( dCalendario[Mes Abreviado] ), dCalendario[Mês] = _mesFim ) )
+VAR _meses = SWITCH( TRUE(), _mesIni = 1 && _mesFim = 12, "", _mesIni = _mesFim, _nomeFim & "/", LOWER( CALCULATE( MAX( dCalendario[Mes Abreviado] ), dCalendario[Mês] = _mesIni ) ) & "–" & _nomeFim & "/" )
+VAR _ref = _meses & ( _ano - 1 )
+VAR _per = IF( _mesIni = _mesFim, _meses, "" ) & _ano
+VAR _time = FILTER( ADDCOLUMNS( CALCULATETABLE( VALUES( dVendedores[Vendedor] ), dVendedores[Gerente] = _ger ), "@f", [01 Faturamento], "@y", [23 Faturamento YoY %], "@p", [44 Porcentagem Meta Comparavel], "@m", [10 Margem], "@c", [12 Positivação Clientes] ), NOT ISBLANK( [@f] ) )
+VAR _n = COUNTROWS( _time )
+VAR _comMeta = COUNTROWS( FILTER( _time, NOT ISBLANK( [@p] ) ) )
+VAR _ac = COUNTROWS( FILTER( _time, [@p] >= 1 ) ) + 0
+VAR _nomes = CONCATENATEX( FILTER( _time, [@p] >= 1 ), dVendedores[Vendedor], ", ", [@p], DESC )
+VAR _pt = TOPN( 1, _time, [@p], DESC, dVendedores[Vendedor], ASC )
+VAR _ft = TOPN( 1, _time, [@f], DESC, dVendedores[Vendedor], ASC )
+VAR _mt = TOPN( 1, _time, [@m], DESC, dVendedores[Vendedor], ASC )
+VAR _ct = TOPN( 1, _time, [@c], DESC, dVendedores[Vendedor], ASC )
+VAR _yt = TOPN( 1, FILTER( _time, NOT ISBLANK( [@y] ) ), [@y], DESC, dVendedores[Vendedor], ASC )
+VAR _yv = MAXX( _yt, [@y] )
+VAR _corA = SWITCH( TRUE(), ISBLANK( _comMeta ), "", _ac = _n, "ok", _ac = 0, "ruim", "atencao" )
+VAR _css = "<style>.dv{--texto:#111827;--texto-2:#4B5563;--texto-3:#5F6B7A;--ok:#1A7F37;--ruim:#CF222E;--atencao:#8A5C00;--azul:#3987E5;--neutro:#C9D0DA;--trilho:#EBEEF2;font-family:'Segoe UI',sans-serif;color:var(--texto);height:calc(100vh - 6px);box-sizing:border-box;font-variant-numeric:tabular-nums;display:grid;grid-template-columns:repeat(5,1fr);align-items:center}.dv .b{min-width:0;padding:0 16px;border-left:1px solid var(--trilho)}.dv .b:first-child{border-left:0}.dv .r{font-size:12px;color:var(--texto-2)}.dv .v{font-size:24px;font-weight:600;height:30px;line-height:30px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dv .v small{line-height:1;font-size:12px;font-weight:400;color:var(--texto-2)}.dv .c{font-size:12px;font-weight:600;white-space:nowrap;line-height:17px}.dv .d{font-size:11px;color:var(--texto-3);white-space:nowrap;line-height:16px;overflow:hidden;text-overflow:ellipsis}.dv .ok{color:var(--ok)}.dv .ruim{color:var(--ruim)}.dv .atencao{color:var(--atencao)}</style>"
+RETURN
+    SWITCH( TRUE(), ISBLANK( _ger ) || ISBLANK( _ano ), "<style>.vz{font-family:'Segoe UI',sans-serif;color:#4B5563;font-size:13px;height:calc(100vh - 6px);display:flex;align-items:center;justify-content:center;text-align:center}</style><div class='vz'>" & IF( ISBLANK( _ger ), "Escolha um gerente", "Escolha um ano" ) & "</div>", ISBLANK( [01 Faturamento] ), "<style>.vz{font-family:'Segoe UI',sans-serif;color:#4B5563;font-size:13px;height:calc(100vh - 6px);display:flex;align-items:center;justify-content:center;text-align:center}</style><div class='vz'>Sem vendas da equipe " & _ger & " em " & _ano & "</div>",
+        _css & "<div class='dv'>"
+            & "<div class='b'><div class='r'>Bateram a meta</div>" & IF( ISBLANK( _comMeta ), "<div class='v'>&ndash;</div><div class='c'>Não se aplica a este filtro</div><div class='d'>&nbsp;</div>", "<div class='v " & _corA & "'>" & _ac & " <small>de " & _n & " vendedores</small></div><div class='c'>" & IF( _ac = 0, "Mais perto: " & MAXX( _pt, dVendedores[Vendedor] ), _nomes ) & "</div><div class='d'>" & IF( _ac = 0, FORMAT( MAXX( _pt, [@p] ), "0.0 %", "pt-BR" ) & " da meta", "Meta da equipe: " & FORMAT( [44 Porcentagem Meta Comparavel], "0.0 %", "pt-BR" ) ) & "</div>" ) & "</div>"
+            & "<div class='b'><div class='r'>Maior faturamento</div><div class='v'>" & MAXX( _ft, dVendedores[Vendedor] ) & "</div><div class='c'>" & ( IF( MAXX( _ft, [@f] ) < 0, "-", "" ) & "R$ " & SWITCH( TRUE(), ABS( MAXX( _ft, [@f] ) ) >= 1E9, FORMAT( ABS( MAXX( _ft, [@f] ) ) / 1E9, "0.00", "pt-BR" ) & " bi", ABS( MAXX( _ft, [@f] ) ) >= 1E6, FORMAT( ABS( MAXX( _ft, [@f] ) ) / 1E6, "0.0", "pt-BR" ) & " mi", FORMAT( ABS( MAXX( _ft, [@f] ) ) / 1E3, "0", "pt-BR" ) & " mil" ) ) & "</div><div class='d'>" & FORMAT( DIVIDE( MAXX( _ft, [@f] ), SUMX( _time, [@f] ) ), "0 %", "pt-BR" ) & " do faturamento da equipe</div></div>"
+            & "<div class='b'><div class='r'>" & IF( _yv < 0, "Menor queda", "Maior crescimento" ) & "</div>" & IF( ISBLANK( _yv ), "<div class='v'>&ndash;</div><div class='c'>Sem ano anterior</div><div class='d'>&nbsp;</div>", "<div class='v'>" & MAXX( _yt, dVendedores[Vendedor] ) & "</div><div class='c " & IF( _yv >= 0, "ok'>▲ ", "ruim'>▼ " ) & FORMAT( _yv, "+0.0 %;-0.0 %;0.0 %", "pt-BR" ) & " vs. " & _ref & "</div><div class='d'>Equipe: " & FORMAT( [23 Faturamento YoY %], "+0.0 %;-0.0 %;0.0 %", "pt-BR" ) & "</div>" ) & "</div>"
+            & "<div class='b'><div class='r'>Maior margem</div><div class='v'>" & MAXX( _mt, dVendedores[Vendedor] ) & "</div><div class='c'>" & FORMAT( MAXX( _mt, [@m] ), "0.0 %", "pt-BR" ) & "</div><div class='d'>Equipe: " & FORMAT( [10 Margem], "0.0 %", "pt-BR" ) & "</div></div>"
+            & "<div class='b'><div class='r'>Maior carteira</div><div class='v'>" & MAXX( _ct, dVendedores[Vendedor] ) & "</div><div class='c'>" & MAXX( _ct, [@c] ) & " clientes</div><div class='d'>Equipe: " & [12 Positivação Clientes] & ", sem repetir</div></div></div>" )
+```
+<!-- gerado:fim medida:83 HTML Destaques Vendedores -->
+
+## 84 HTML Meta por Mes
+
+Porcentagem da meta de cada vendedor da equipe em cada mês, com o número de meses na meta. Guia Vendedores da equipe. Só leitura.
+
+<!-- gerado:inicio medida:84 HTML Meta por Mes -->
+- **Tabela:** `_Medidas`
+- **Formato:** padrão
+- **Usada nas guias:** [Vendedores da equipe](../guias-do-relatorio/vendedores-da-equipe.md)
+- **Depende de:** [`01 Faturamento`](01-principais.md#01-faturamento), [`10 Margem`](01-principais.md#10-margem), [`12 Positivação Clientes`](01-principais.md#12-positivacao-clientes), [`23 Faturamento YoY %`](02-temporais.md#23-faturamento-yoy), [`44 Porcentagem Meta Comparavel`](01-principais.md#44-porcentagem-meta-comparavel)
+- **É usada por:** nenhuma medida
+
+```dax
+VAR _ano = SELECTEDVALUE( dCalendario[Ano] )
+VAR _ger = SELECTEDVALUE( dVendedores[Gerente] )
+VAR _time = FILTER( ADDCOLUMNS( CALCULATETABLE( VALUES( dVendedores[Vendedor] ), dVendedores[Gerente] = _ger ), "@f", [01 Faturamento], "@y", [23 Faturamento YoY %], "@p", [44 Porcentagem Meta Comparavel], "@m", [10 Margem], "@c", [12 Positivação Clientes] ), NOT ISBLANK( [@f] ) )
+VAR _meses = CALCULATETABLE( SUMMARIZE( dCalendario, dCalendario[Mês], dCalendario[Mes Abreviado] ) )
+VAR _nm = COUNTROWS( FILTER( _meses, NOT ISBLANK( [44 Porcentagem Meta Comparavel] ) ) )
+VAR _linhas = UNION( SELECTCOLUMNS( _time, "@o", 1, "@v", dVendedores[Vendedor], "@f", [@f] ), ROW( "@o", 2, "@v", "Equipe", "@f", 0 ) )
+VAR _css = "<style>.mm{--texto:#111827;--texto-2:#4B5563;--texto-3:#5F6B7A;--ok:#1A7F37;--ruim:#CF222E;--atencao:#8A5C00;--azul:#3987E5;--neutro:#C9D0DA;--trilho:#EBEEF2;font-family:'Segoe UI',sans-serif;color:var(--texto);height:calc(100vh - 6px);box-sizing:border-box;font-variant-numeric:tabular-nums;display:flex;flex-direction:column;font-size:12px}.mm .l{flex:1 1 0;min-height:0;max-height:38px;display:grid;grid-template-columns:62px repeat(12,minmax(0,1fr)) 44px;gap:3px;align-items:stretch;margin-bottom:3px}.mm .h{flex:none;height:20px;color:var(--texto-3);font-size:11px;text-align:center;align-items:center}.mm .h span:first-child{text-align:left}.mm .n{font-weight:600;align-self:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mm .k{display:flex;align-items:center;justify-content:center;border-radius:4px;background:#F7F8FA;color:var(--texto-3)}.mm .ok{background:#DDF1E3;color:#14602A;font-weight:600}.mm .atencao{background:#FBEFD2;color:#6E4700}.mm .ruim{background:#FBE3E5;color:#A11823}.mm .x{align-self:center;text-align:right;font-weight:600;white-space:nowrap}.mm .eq{border-top:1px solid #D5DAE1;padding-top:4px}.mm .g{flex:none;display:flex;gap:14px;font-size:11px;color:var(--texto-2);margin-top:auto;padding-top:4px}.mm .g i{display:inline-block;width:12px;height:10px;border-radius:3px;margin-right:5px}</style>"
+RETURN
+    SWITCH( TRUE(), ISBLANK( _ger ) || ISBLANK( _ano ), "<style>.vz{font-family:'Segoe UI',sans-serif;color:#4B5563;font-size:13px;height:calc(100vh - 6px);display:flex;align-items:center;justify-content:center;text-align:center}</style><div class='vz'>" & IF( ISBLANK( _ger ), "Escolha um gerente", "Escolha um ano" ) & "</div>", ISBLANK( [01 Faturamento] ), "<style>.vz{font-family:'Segoe UI',sans-serif;color:#4B5563;font-size:13px;height:calc(100vh - 6px);display:flex;align-items:center;justify-content:center;text-align:center}</style><div class='vz'>Sem vendas da equipe " & _ger & " em " & _ano & "</div>",
+        _css & "<div class='mm'><div class='l h'><span>% da meta</span>" & CONCATENATEX( _meses, "<span>" & dCalendario[Mes Abreviado] & "</span>", "", dCalendario[Mês], ASC ) & "<span style='text-align:right'>Na meta</span></div>"
+            & CONCATENATEX( _linhas,
+                VAR _o = [@o]
+                VAR _v = [@v]
+                VAR _cel = ADDCOLUMNS( _meses, "@q", IF( _o = 1, CALCULATE( [44 Porcentagem Meta Comparavel], dVendedores[Vendedor] = _v ), [44 Porcentagem Meta Comparavel] ) )
+                RETURN "<div class='l" & IF( _o = 2, " eq" ) & "'><span class='n'>" & _v & "</span>"
+                    & CONCATENATEX( _cel, VAR _q = [@q] RETURN IF( ISBLANK( _q ), "<span class='k'>&ndash;</span>", "<span class='k " & SWITCH( TRUE(), _q >= 1, "ok", _q >= 0.9, "atencao", "ruim" ) & "'>" & FORMAT( IF( _q < 1, MIN( ROUND( _q * 100, 0 ), 99 ), _q * 100 ), "0" ) & "</span>" ), "", dCalendario[Mês], ASC )
+                    & "<span class='x'>" & ( COUNTROWS( FILTER( _cel, [@q] >= 1 ) ) + 0 ) & " de " & ( _nm + 0 ) & "</span></div>",
+                "", [@o], ASC, [@f], DESC )
+            & "<div class='g'><span><i style='background:#BFE5CA'></i>Bateu (100 ou mais)</span><span><i style='background:#F5DDA0'></i>Perto (90 a 99)</span><span><i style='background:#F3BFC4'></i>Abaixo de 90</span></div></div>" )
+```
+<!-- gerado:fim medida:84 HTML Meta por Mes -->

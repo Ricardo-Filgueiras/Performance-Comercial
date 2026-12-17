@@ -6,7 +6,7 @@ Primeira guia da perspectiva **Supervisor**. Mostra como a equipe de um gerente 
 
 ## Como ler
 
-- **Filtros:** gerente e ano, sempre com um escolhido de cada. São próprios da perspectiva Supervisor e não mudam os filtros das outras guias. A etiqueta ao lado mostra o gerente, o número de vendedores e o ano.
+- **Filtros:** gerente e ano, sempre com um escolhido de cada. São os mesmos de [Vendedores da equipe](vendedores-da-equipe.md) e não mudam os filtros das outras guias. A etiqueta ao lado mostra o gerente, o número de vendedores e o ano.
 - **Indicadores:** faturamento, meta, resultado, margem e clientes atendidos, com a variação contra o mesmo período do ano anterior.
 - **Evolução do faturamento:** linhas do ano escolhido, do ano anterior e da meta, mês a mês.
 - **Ranking:** vendedores do maior para o menor faturamento, com a variação e a porcentagem da meta de cada um.
@@ -29,7 +29,7 @@ Em 2021, com vendas só até abril, a comparação é com janeiro a abril de 202
 
 ## Navegação
 
-O menu lateral tem cinco botões, para [Capa](capa.md), Equipe e as [três guias em construção](guias-em-construcao.md): Vendedores da equipe, Explorar e Insights. As guias atuais continuam acessíveis pelo botão "Ver guia atual" de Vendedores da equipe e de Explorar; a [Comercial](comercial.md) abre pelo menu lateral delas.
+O menu lateral tem cinco botões, para [Capa](capa.md), Equipe, [Vendedores da equipe](vendedores-da-equipe.md) e as duas [guias em construção](guias-em-construcao.md), Explorar e Insights. As guias atuais continuam acessíveis pelos botões "Ver guia atual" da Explorar; a [Comercial](comercial.md) abre pelo menu lateral delas.
 
 ??? info "Detalhes técnicos"
 

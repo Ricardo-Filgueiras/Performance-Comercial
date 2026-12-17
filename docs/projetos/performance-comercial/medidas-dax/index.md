@@ -7,13 +7,13 @@ Para cada medida: tabela onde está, formato, guias em que aparece, de quais med
 <!-- gerado:inicio catalogo -->
 | Pasta de exibição | Medidas | Página |
 |---|---:|---|
-| .Visuais SVG | 23 | [.Visuais SVG](visuais-svg.md) |
-| 01.Principais | 27 | [01.Principais](01-principais.md) |
+| .Visuais SVG | 25 | [.Visuais SVG](visuais-svg.md) |
+| 01.Principais | 29 | [01.Principais](01-principais.md) |
 | 02. Temporais | 17 | [02. Temporais](02-temporais.md) |
 | 03. Formatações | 4 | [03. Formatações](03-formatacoes.md) |
 | 04. Auxiliares | 6 | [04. Auxiliares](04-auxiliares.md) |
 | Tooltip Rosca | 6 | [Tooltip Rosca](tooltip-rosca.md) |
-| **Total** | 83 | |
+| **Total** | 87 | |
 
 ### Todas as medidas (A–Z)
 
@@ -55,6 +55,7 @@ Para cada medida: tabela onde está, formato, guias em que aparece, de quais med
 | [34 Comissao YoY %](02-temporais.md#34-comissao-yoy) | 02. Temporais | `_Medidas` |
 | [35 Comissao MoM %](02-temporais.md#35-comissao-mom) | 02. Temporais | `_Medidas` |
 | [36 Margem YoY p.p.](02-temporais.md#36-margem-yoy-pp) | 02. Temporais | `_Medidas` |
+| [37 Faturamento por Cliente](01-principais.md#37-faturamento-por-cliente) | 01.Principais | `_Medidas` |
 | [40 Meta](01-principais.md#40-meta) | 01.Principais | `_Medidas` |
 | [41 Porcentagem Meta](01-principais.md#41-porcentagem-meta) | 01.Principais | `_Medidas` |
 | [42 Diferença Meta](01-principais.md#42-diferenca-meta) | 01.Principais | `_Medidas` |
@@ -64,6 +65,7 @@ Para cada medida: tabela onde está, formato, guias em que aparece, de quais med
 | [46 Posicao na Equipe](01-principais.md#46-posicao-na-equipe) | 01.Principais | `_Medidas` |
 | [47 Media Faturamento Equipe](01-principais.md#47-media-faturamento-equipe) | 01.Principais | `_Medidas` |
 | [48 Margem da Equipe](01-principais.md#48-margem-da-equipe) | 01.Principais | `_Medidas` |
+| [49 Diferenca Meta Comparavel](01-principais.md#49-diferenca-meta-comparavel) | 01.Principais | `_Medidas` |
 | [50 Eixo Y max Grafico Comercial](03-formatacoes.md#50-eixo-y-max-grafico-comercial) | 03. Formatações | `_Medidas` |
 | [51 Faturamento formatação de texto](03-formatacoes.md#51-faturamento-formatacao-de-texto) | 03. Formatações | `_Medidas` |
 | [52 Rank Cidade](04-auxiliares.md#52-rank-cidade) | 04. Auxiliares | `_Medidas` |
@@ -96,6 +98,8 @@ Para cada medida: tabela onde está, formato, guias em que aparece, de quais med
 | [80 HTML Indicadores Equipe](visuais-svg.md#80-html-indicadores-equipe) | .Visuais SVG | `_Medidas` |
 | [81 HTML Ranking Equipe](visuais-svg.md#81-html-ranking-equipe) | .Visuais SVG | `_Medidas` |
 | [82 HTML Pontos de Atencao](visuais-svg.md#82-html-pontos-de-atencao) | .Visuais SVG | `_Medidas` |
+| [83 HTML Destaques Vendedores](visuais-svg.md#83-html-destaques-vendedores) | .Visuais SVG | `_Medidas` |
+| [84 HTML Meta por Mes](visuais-svg.md#84-html-meta-por-mes) | .Visuais SVG | `_Medidas` |
 | [Context Medida z](tooltip-rosca.md#context-medida-z) | Tooltip Rosca | `zMetricas` |
 | [Linha Anterior](tooltip-rosca.md#linha-anterior) | Tooltip Rosca | `zMetricas` |
 | [Linha Atual](tooltip-rosca.md#linha-atual) | Tooltip Rosca | `zMetricas` |

@@ -34,7 +34,7 @@ Problemas notados no modelo ou no relatório que a documentação não corrige (
 | 8 | A pasta local e os valores dos três parâmetros de caminho usam a grafia antiga "Performace-Comercial". Funciona, mas quem renomear a pasta precisa atualizar os parâmetros | [Fontes de dados](fontes-de-dados.md#parametros) |
 | 9 | `Catalogo.pdf` e a pasta `data/imagens/` estão no repositório, mas nenhuma consulta os usa | [Fontes de dados](fontes-de-dados.md#consultas-sem-uso-aparente) |
 | 10 | A documentação anterior, em `arquivo/`, usa os nomes antigos de medidas. É um histórico mantido de propósito. O relatório já usa os nomes atuais | [Arquivo](arquivo/index.md) |
-| 12 | Três das seis guias novas abertas pela Capa (Vendedores da equipe, Explorar e Insights) ainda não têm indicadores nem filtros. O conteúdo fica para as próximas fases do [rebrand](rebrand-2026.md) | [Guias do relatório](guias-do-relatorio/index.md#navegacao-em-transicao) |
+| 12 | Duas das seis guias novas abertas pela Capa (Explorar e Insights) ainda não têm indicadores nem filtros. O conteúdo fica para as próximas fases do [rebrand](rebrand-2026.md) | [Guias do relatório](guias-do-relatorio/index.md#navegacao-em-transicao) |
 | 13 | O relatório não tem mais marcadores, mas oito botões ainda dependem deles. O painel de filtros das quatro guias de análise está oculto e nenhum botão o abre | [Guias do relatório](guias-do-relatorio/index.md#navegacao-em-transicao) |
 | 14 | O visual personalizado PureViz Infographic continua registrado em `report.json`, mas nenhum visual o usa. **Decidido em 17/12/2026:** remover o registro. A remoção ainda não foi feita | [Rebrand do dashboard 2026](rebrand-2026.md#registro) |
 
