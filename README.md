@@ -10,6 +10,14 @@ Dashboard de Business Intelligence para acompanhamento de KPIs comerciais: fatur
 
 O modelo semântico segue arquitetura **Star Schema** com medidas DAX organizadas por categoria e documentação técnica completa publicada via MkDocs Material.
 
+![Capa do painel: escolha entre as perspectivas Supervisor e Vendedor, e a visão geral](docs/imagens/painel-capa.png)
+
+| Supervisor: guia Equipe | Vendedor: guia Meu desempenho |
+|---|---|
+| ![Guia Equipe: indicadores, evolução do faturamento, ranking, unidades e pontos de atenção da equipe](docs/imagens/painel-equipe.png) | ![Guia Meu desempenho: indicadores, faturamento por mês, posição na equipe e carteira do vendedor](docs/imagens/painel-meu-desempenho.png) |
+
+Imagens do [painel publicado](https://app.powerbi.com/view?r=eyJrIjoiMjdlZWIyNjgtYTY3Ny00YzZiLTk3ZWMtOWM1ODJkZDcyNzY0IiwidCI6ImVhNmIyNzRlLTE4MmYtNDc0Yy04YWMwLTQzOWM5ZTE1Yjg3ZSJ9) na versão 2026, com dados fictícios.
+
 ---
 
 ## Stack

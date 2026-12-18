@@ -9,6 +9,7 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). O
 ### Adicionado
 
 - [Sobre esta documentação](readme.md#links) (18/12/2026): link do painel publicado na versão 2026 (3.0.0). O link da versão anterior (2.1.0) continua na página.
+- Imagens do painel (18/12/2026): a Capa, a guia Equipe e a guia Meu desempenho, em `docs/imagens/`, no [Sobre esta documentação](readme.md) e no `README.md` do repositório.
 
 ## [3.0.0] - 2026-12-18
 

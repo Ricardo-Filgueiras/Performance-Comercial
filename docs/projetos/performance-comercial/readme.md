@@ -6,6 +6,18 @@ O Performance Comercial é um projeto de **portfólio**, com dados fictícios. A
 
 O que não dá para saber pelos arquivos está marcado como pendência e reunido em [Pendências](pendencias.md).
 
+![Capa do painel: escolha entre as perspectivas Supervisor e Vendedor, e a visão geral](../../imagens/painel-capa.png)
+
+<div class="grid" markdown>
+
+![Guia Equipe: indicadores, evolução do faturamento, ranking, unidades e pontos de atenção da equipe](../../imagens/painel-equipe.png)
+
+![Guia Meu desempenho: indicadores, faturamento por mês, posição na equipe e carteira do vendedor](../../imagens/painel-meu-desempenho.png)
+
+</div>
+
+Imagens da versão 2026 (3.0.0) do painel publicado: a Capa, a guia Equipe do supervisor e a guia Meu desempenho do vendedor.
+
 ## O projeto em números
 
 | Item | Quantidade |
