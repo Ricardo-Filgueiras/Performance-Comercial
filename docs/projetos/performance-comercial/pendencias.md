@@ -49,7 +49,7 @@ Respostas do desenvolvedor durante a reescrita da documentação.
 | 9 | O período das vendas coincide com o calendário? | Sim, de 2018 a 2021. Não haverá dados depois de 31/12/2021. **Correção em 06/11/2026:** as vendas vão só até 30/04/2021; o calendário e as metas vão até 31/12/2021 | 2026-10-21 |
 | 10 | Quais são os valores de `Status`? | Válidas (`1`) e Inválidas (`2`), lidos da planilha | 2026-10-21 |
 | 11 | O uso de `zMetricas` na dica `TooltipRosca` é intencional? | Sim | 2026-10-21 |
-| 12 | A numeração 80 a 99 continua reservada? | Sim | 2026-10-21 |
+| 12 | A numeração 80 a 99 continua reservada? | Sim. **Mudou em 17/12/2026:** os painéis HTML das guias novas usam de 80 a 90; 91 a 99 seguem livres | 2026-10-21 |
 | 13 | A composição de despesa, impostos e comissão precisa ser definida? | Não, porque é um projeto de portfólio | 2026-10-21 |
 | 14 | `11 Qtde Vendas` deve contar vendas de qualquer status? | Sim, é intencional | 2026-10-21 |
 | 15 | A cor da meta (60% e 10%) e o uso de `ABS` na diferença para a meta são intencionais? | Sim. **Mudou em 17/12/2026:** a cor segue a regra dos cartões (100% e 90%) | 2026-10-21 |

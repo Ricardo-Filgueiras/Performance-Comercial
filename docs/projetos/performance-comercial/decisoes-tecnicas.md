@@ -76,7 +76,7 @@ Registro de decisões de arquitetura do painel no formato ADR (*Architecture Dec
 
 **Contexto.** As medidas tinham nomes sem numeração (por exemplo, `Faturamento`). A documentação da época, de 30/01/2026, descreve o sistema de numeração como parte da versão 2.0.
 
-**Decisão.** Nomear tabelas pelo prefixo do papel (`f`, `d`, `_` e `z`) e as medidas com número e descrição (`01 Faturamento`), organizadas nas pastas de exibição `01.Principais`, `02. Temporais`, `03. Formatações` e `.Visuais SVG`. As faixas 80 a 89 (rankings) e 90 a 99 (testes) ficam reservadas, por decisão do desenvolvedor em 21/10/2026, embora nenhuma medida as use. Os detalhes estão no [Guia do desenvolvedor](guia-do-desenvolvedor.md#nomes).
+**Decisão.** Nomear tabelas pelo prefixo do papel (`f`, `d`, `_` e `z`) e as medidas com número e descrição (`01 Faturamento`), organizadas nas pastas de exibição `01.Principais`, `02. Temporais`, `03. Formatações` e `.Visuais SVG`. As faixas 80 a 89 (rankings) e 90 a 99 (testes) ficam reservadas, por decisão do desenvolvedor em 21/10/2026, embora nenhuma medida as use. **Atualização em 17/12/2026:** os painéis HTML das guias novas passaram a ocupar de 80 a 90; livres hoje, 91 a 99. Os detalhes estão no [Guia do desenvolvedor](guia-do-desenvolvedor.md#nomes).
 
 **Consequências.** As medidas ficam fáceis de achar e de ordenar. Mas a renomeação não chegou aos visuais do relatório, que ficaram com 25 nomes antigos até 05/11/2026 (ver [Nomes antigos de medidas](medidas-dax/index.md#nomes-antigos-de-medidas-no-relatorio)), e 9 medidas ficaram sem pasta de exibição até a mesma data, quando foram para `04. Auxiliares` e `Tooltip Rosca`.
 
@@ -89,7 +89,7 @@ Registro de decisões de arquitetura do painel no formato ADR (*Architecture Dec
 
 **Decisão.** Desenhar esses elementos com medidas DAX que devolvem imagens SVG (`60` a `64`) e usar um visual personalizado de conteúdo HTML. O relatório também usa um visual personalizado de infográfico na guia Vendedores.
 
-**Consequências.** O visual fica mais rico, mas depende de visuais personalizados (o relatório guarda ao menos um na pasta `CustomVisuals`) e de medidas longas, difíceis de ler (ver [Visuais SVG](medidas-dax/visuais-svg.md)). A medida `65 SVG Percentual Meta Velocimetro` tem só o valor `1` como expressão.
+**Consequências.** O visual fica mais rico, mas depende de visuais personalizados (o relatório guarda ao menos um na pasta `CustomVisuals`) e de medidas longas, difíceis de ler (ver [Visuais SVG](medidas-dax/visuais-svg.md)). **Atualização em 17/12/2026:** as medidas SVG sem uso (`60` a `63`, `65` e `66`) saíram do modelo, e o único visual personalizado é o HTML Content (lite), registrado em `report.json` e baixado do AppSource; a pasta `CustomVisuals` não existe mais.
 
 ## ADR-008: Dicas de ferramenta com tabela auxiliar `zMetricas`
 

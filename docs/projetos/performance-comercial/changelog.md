@@ -11,6 +11,13 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). O
 - [Sobre esta documentação](readme.md#links) (18/12/2026): link do painel publicado na versão 2026 (3.0.0). O link da versão anterior (2.1.0) continua na página.
 - Imagens do painel (18/12/2026): a Capa, a guia Equipe e a guia Meu desempenho, em `docs/imagens/`, no [Sobre esta documentação](readme.md) e no `README.md` do repositório.
 
+### Corrigido
+
+- [Visuais SVG](medidas-dax/visuais-svg.md) (18/12/2026): saíram as seções das medidas `60` a `63`, `65` e `66`, removidas do modelo em 17/12/2026, e a descrição da `68 HTML Anel Meta` passou a citar as cores e o aviso atuais.
+- [Decisões técnicas](decisoes-tecnicas.md) e [Pendências](pendencias.md) (18/12/2026): notas de atualização sobre a numeração 80 a 90, já em uso, e sobre os visuais personalizados.
+- Changelog da versão 3.0.0: o título *Alterado* tinha sumido numa edição e a primeira entrada estava emendada.
+- `README.md` (18/12/2026): a pasta `design-system/` entrou na estrutura de pastas.
+
 ## [3.0.0] - 2026-12-18
 
 Tag `performance-comercial/v3.0.0`. **O painel foi reorganizado por quem usa**, com o [Rebrand do dashboard 2026](rebrand-2026.md): uma Capa para escolher a perspectiva, quatro guias do supervisor (Equipe, Vendedores da equipe, Explorar e Insights), duas do vendedor (Meu desempenho e Minha carteira) e as quatro guias anteriores como visão geral, todas no tema claro. **Muda números:** a porcentagem da meta passou a contar só os meses com vendas (2021 foi de 32% para 83%).
@@ -65,7 +72,10 @@ Tag `performance-comercial/v3.0.0`. **O painel foi reorganizado por quem usa**, 
 - Rebrand: decidido o menu lateral com seis itens (Capa, Comercial, Analítico, Mapa Calor, Vendedores e Insights). Substituído pelo menu por perspectiva ([ADR-015](decisoes-tecnicas.md#adr-015-produto-organizado-em-duas-perspectivas-supervisor-e-vendedor)).
 - [Design system](design-system.md) (Fase 0 do rebrand, aprovado em 06/11/2026, [ADR-014](decisoes-tecnicas.md#adr-014-design-system-e-a-regra-html-para-ler-nativo-para-interagir)): tokens de cor, tipografia e espaço, paleta dos gráficos validada para daltonismo, grade 1280 × 720, componentes e tema do Power BI, em `src/projeto/performance-comercial/design-system/`.
 
-\1- Planilha `Dimensões.xlsx` (18/12/2026): o produto com a marca "Northwin" passou para "Northwind", que agora tem 16 produtos.\n- `68 HTML Anel Meta` (17/12/2026): mesma cor do cartão ao lado (verde com 100%, laranja-escuro a partir de 90%, vermelho abaixo) e porcentagem com uma casa decimal.
+### Alterado
+
+- Planilha `Dimensões.xlsx` (18/12/2026): o produto com a marca "Northwin" passou para "Northwind", que agora tem 16 produtos.
+- `68 HTML Anel Meta` (17/12/2026): mesma cor do cartão ao lado (verde com 100%, laranja-escuro a partir de 90%, vermelho abaixo) e porcentagem com uma casa decimal.
 - Descrição (`///`) no modelo para as 35 medidas que não tinham (17/12/2026), com o texto da documentação.
 - Capa (17/12/2026): textos dos dois cartões mais legíveis. O brilho do vidro passava por cima deles.
 - **Muda números:** `41 Porcentagem Meta`, `42 Diferença Meta` e `68 HTML Anel Meta` (17/12/2026) usam a meta comparável (`43 Meta Comparavel`). Em 2021, a porcentagem passa de 32% para 83%; 2018 a 2020 não mudam. Com filtro de unidade, produto ou cliente, ficam vazias, porque a meta não existe nesse detalhe. O cartão da guia Vendedores e a dica de evolução acompanham.

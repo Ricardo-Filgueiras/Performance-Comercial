@@ -5,42 +5,6 @@
 Medidas da pasta de exibição `.Visuais SVG`: **25**. Veja o [catálogo](index.md) para as outras pastas.
 <!-- gerado:fim resumo -->
 
-## 60 SVG Cartao Faturamento v1
-
-**Fora da guia Comercial desde 06/11/2026; em uso na guia Vendedores.** O cartão da Comercial que mostrava esta imagem foi trocado pela faixa de KPIs em HTML, desenhada pela [`67 HTML Cartoes KPI`](#67-html-cartoes-kpi). A medida continua no modelo; a versão atual desenha duas linhas em 219 × 38, conforme a descrição do modelo abaixo.
-
-<!-- gerado:inicio medida:60 SVG Cartao Faturamento v1 -->
-!!! pendente "Removido do modelo"
-    Este item não existe mais no modelo. Mova a seção para `arquivo/` ou apague-a, e registre no changelog.
-<!-- gerado:fim medida:60 SVG Cartao Faturamento v1 -->
-
-## 61 SVG Cartao Margem v1
-
-**Fora da guia Comercial desde 06/11/2026; em uso na guia Vendedores.** O cartão da Comercial que mostrava esta imagem foi trocado pela faixa de KPIs em HTML, desenhada pela [`67 HTML Cartoes KPI`](#67-html-cartoes-kpi). A medida continua no modelo; a versão atual desenha duas linhas em 219 × 38, conforme a descrição do modelo abaixo.
-
-<!-- gerado:inicio medida:61 SVG Cartao Margem v1 -->
-!!! pendente "Removido do modelo"
-    Este item não existe mais no modelo. Mova a seção para `arquivo/` ou apague-a, e registre no changelog.
-<!-- gerado:fim medida:61 SVG Cartao Margem v1 -->
-
-## 62 SVG Cartao Resultado v1
-
-**Fora da guia Comercial desde 06/11/2026; em uso na guia Vendedores.** O cartão da Comercial que mostrava esta imagem foi trocado pela faixa de KPIs em HTML, desenhada pela [`67 HTML Cartoes KPI`](#67-html-cartoes-kpi). A medida continua no modelo; a versão atual desenha duas linhas em 219 × 38, conforme a descrição do modelo abaixo.
-
-<!-- gerado:inicio medida:62 SVG Cartao Resultado v1 -->
-!!! pendente "Removido do modelo"
-    Este item não existe mais no modelo. Mova a seção para `arquivo/` ou apague-a, e registre no changelog.
-<!-- gerado:fim medida:62 SVG Cartao Resultado v1 -->
-
-## 63 SVG Cartao Comissao v1
-
-Desenha, em SVG, a variação da comissão contra o ano anterior (`34 Comissao YoY %`), com seta e cor. *(descrição deduzida do código)*
-
-<!-- gerado:inicio medida:63 SVG Cartao Comissao v1 -->
-!!! pendente "Removido do modelo"
-    Este item não existe mais no modelo. Mova a seção para `arquivo/` ou apague-a, e registre no changelog.
-<!-- gerado:fim medida:63 SVG Cartao Comissao v1 -->
-
 ## 64 SVG Tabela HTML Content Lite v1
 
 Desenha, em SVG, uma linha de tabela por cidade, com o faturamento abreviado e a variação da margem contra o ano anterior, nas cores do tema claro. Os textos trocam de lado ao passar o mouse.
@@ -111,28 +75,6 @@ RETURN
     "
 ```
 <!-- gerado:fim medida:64 SVG Tabela HTML Content Lite v1 -->
-
-## 65 SVG Percentual Meta Velocimetro
-
-Medida de nome "velocímetro", cuja expressão é apenas o valor `1`. *(descrição deduzida do código)*
-
-- **Observação:** O formato de exibição é `0` e a expressão é o valor fixo `1`.
-
-<!-- gerado:inicio medida:65 SVG Percentual Meta Velocimetro -->
-!!! pendente "Removido do modelo"
-    Este item não existe mais no modelo. Mova a seção para `arquivo/` ou apague-a, e registre no changelog.
-<!-- gerado:fim medida:65 SVG Percentual Meta Velocimetro -->
-
-## 66 Meta Cor
-
-Cor da meta conforme o percentual atingido: verde a partir de 60%, vermelho abaixo de 10% e cinza entre os dois. Sem uso desde a troca do velocímetro da guia Vendedores pelo anel em HTML, que aplica os mesmos limites no próprio código. *(descrição deduzida do código)*
-
-- **Regra de negócio:** [Metas](../regras-de-negocio.md#metas)
-
-<!-- gerado:inicio medida:66 Meta Cor -->
-!!! pendente "Removido do modelo"
-    Este item não existe mais no modelo. Mova a seção para `arquivo/` ou apague-a, e registre no changelog.
-<!-- gerado:fim medida:66 Meta Cor -->
 
 ## 67 HTML Cartoes KPI
 
@@ -221,7 +163,7 @@ RETURN
 
 ## 68 HTML Anel Meta
 
-HTML do anel de atingimento da meta da guia Vendedores, para o visual HTML Content (lite). Mostra o percentual no centro e, embaixo, o faturamento e a meta em milhões. A cor segue os limites da [`66 Meta Cor`](#66-meta-cor): verde a partir de 60%, vermelho abaixo de 10% e cinza entre os dois. O anel enche até 100%, e o número mostra o valor real, mesmo acima de 100%. Sem meta no filtro, mostra "Sem meta no filtro". As cores vêm do [design system](../design-system.md#medidas-html-e-os-tokens), no tema escuro, enquanto a guia não é redesenhada. Substituiu em 08/12/2026 o velocímetro feito com o visual personalizado PureViz.
+HTML do anel de atingimento da meta da guia Vendedores, para o visual HTML Content (lite). Mostra o percentual no centro e, embaixo, o faturamento e a meta em milhões. A cor segue a mesma regra do cartão ao lado (`70 HTML Cartoes Vendedor`): verde com 100% da meta, laranja-escuro a partir de 90% e vermelho abaixo (ver [Metas](../regras-de-negocio.md#metas)). O percentual usa a meta comparável e tem uma casa decimal. O anel enche até 100%, e o número mostra o valor real, mesmo acima de 100%. Sem meta no filtro (por exemplo, com filtro de unidade), mostra "A meta não se aplica a este filtro". As cores vêm do [design system](../design-system.md#medidas-html-e-os-tokens), no tema claro. Substituiu em 08/12/2026 o velocímetro feito com o visual personalizado PureViz.
 
 <!-- gerado:inicio medida:68 HTML Anel Meta -->
 - **Tabela:** `_Medidas`

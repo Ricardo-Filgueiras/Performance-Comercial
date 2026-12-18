@@ -51,6 +51,7 @@ Performance-Comercial/
 ├── src/
 │   └── projeto/
 │       └── performance-comercial/ # Arquivos Power BI (PBIP)
+│           ├── design-system/     # Tokens, tema, fundos e componentes HTML do rebrand
 │           ├── Performance Comercial.pbip
 │           ├── Performance Comercial.Report/
 │           └── Performance Comercial.SemanticModel/
