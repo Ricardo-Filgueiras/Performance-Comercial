@@ -9,7 +9,7 @@ O painel tem duas perspectivas de uso, o **supervisor** e o **vendedor** (ver [E
 
 ## Antes de começar
 
-- **Abrir o relatório:** use o [painel publicado](readme.md#links) ou abra o arquivo `.pbip` no Power BI Desktop (ver [Como atualizar o valor dos parâmetros](fontes-de-dados.md#como-atualizar-o-valor-dos-parametros)).
+- **Abrir o relatório:** use o [painel publicado, versão 2026](readme.md#links) ou abra o arquivo `.pbip` no Power BI Desktop (ver [Como atualizar o valor dos parâmetros](fontes-de-dados.md#como-atualizar-o-valor-dos-parametros)).
 - **Navegar:** comece pela [Capa](guias-do-relatorio/capa.md). O cartão **Supervisor** e o cartão **Vendedor** abrem as guias de cada perspectiva, e "Abrir Comercial" abre a visão geral. Dentro das guias, use o menu lateral. Para trocar de perspectiva, volte à Capa.
 - **Filtrar:** os filtros ficam no cabeçalho. A escolha vale para todas as guias da mesma perspectiva e não muda as outras.
 

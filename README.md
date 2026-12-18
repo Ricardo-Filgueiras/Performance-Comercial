@@ -108,7 +108,7 @@ O comando faz o build e faz push do conteúdo estático para a branch `gh-pages`
 
 **Ricardo Filgueiras**
 - LinkedIn: [ricardo-c-filgueiras](https://www.linkedin.com/in/ricardo-c-filgueiras)
-- Dashboard publicado: [Power BI Service](https://app.powerbi.com/view?r=eyJrIjoiNjRlNmRhYzktODY2Yy00MTI2LWIyYTYtMDczNTFjNTkyZDMzIiwidCI6ImVhNmIyNzRlLTE4MmYtNDc0Yy04YWMwLTQzOWM5ZTE1Yjg3ZSJ9)
+- Dashboard publicado (Power BI Service): [versão 2026](https://app.powerbi.com/view?r=eyJrIjoiMjdlZWIyNjgtYTY3Ny00YzZiLTk3ZWMtOWM1ODJkZDcyNzY0IiwidCI6ImVhNmIyNzRlLTE4MmYtNDc0Yy04YWMwLTQzOWM5ZTE1Yjg3ZSJ9) (3.0.0, atual) e [versão anterior](https://app.powerbi.com/view?r=eyJrIjoiNjRlNmRhYzktODY2Yy00MTI2LWIyYTYtMDczNTFjNTkyZDMzIiwidCI6ImVhNmIyNzRlLTE4MmYtNDc0Yy04YWMwLTQzOWM5ZTE1Yjg3ZSJ9) (2.1.0)
 
 ---
 

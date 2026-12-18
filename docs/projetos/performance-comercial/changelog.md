@@ -6,7 +6,9 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). O
 
 ## [Não publicado]
 
-Nada ainda.
+### Adicionado
+
+- [Sobre esta documentação](readme.md#links) (18/12/2026): link do painel publicado na versão 2026 (3.0.0). O link da versão anterior (2.1.0) continua na página.
 
 ## [3.0.0] - 2026-12-18
 

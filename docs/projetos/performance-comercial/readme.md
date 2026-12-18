@@ -21,7 +21,9 @@ Os números vêm do script de levantamento, rodado sobre o projeto em 17/12/2026
 
 ## Links
 
-- **Painel publicado** no Power BI Service: [abrir o painel](https://app.powerbi.com/view?r=eyJrIjoiNjRlNmRhYzktODY2Yy00MTI2LWIyYTYtMDczNTFjNTkyZDMzIiwidCI6ImVhNmIyNzRlLTE4MmYtNDc0Yy04YWMwLTQzOWM5ZTE1Yjg3ZSJ9)
+- **Painel publicado** no Power BI Service:
+    - [Versão 2026](https://app.powerbi.com/view?r=eyJrIjoiMjdlZWIyNjgtYTY3Ny00YzZiLTk3ZWMtOWM1ODJkZDcyNzY0IiwidCI6ImVhNmIyNzRlLTE4MmYtNDc0Yy04YWMwLTQzOWM5ZTE1Yjg3ZSJ9) (3.0.0, atual): Capa com as perspectivas supervisor e vendedor.
+    - [Versão anterior](https://app.powerbi.com/view?r=eyJrIjoiNjRlNmRhYzktODY2Yy00MTI2LWIyYTYtMDczNTFjNTkyZDMzIiwidCI6ImVhNmIyNzRlLTE4MmYtNDc0Yy04YWMwLTQzOWM5ZTE1Yjg3ZSJ9) (2.1.0): as guias por tipo de análise, antes do rebrand.
 - **Repositório:** [Performance-Comercial no GitHub](https://github.com/Ricardo-Filgueiras/Performance-Comercial)
 - **Autor:** Ricardo Filgueiras, no [LinkedIn](https://www.linkedin.com/in/ricardo-c-filgueiras)
 
