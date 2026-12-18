@@ -68,7 +68,7 @@ Ela foi escrita a partir dos arquivos do modelo e do relatório, conferida com u
 |---|---|
 | O que o painel resolve e para quem | [Escopo](https://ricardo-filgueiras.github.io/Performance-Comercial/projetos/performance-comercial/escopo/) |
 | Cada guia do relatório | [Guias do relatório](https://ricardo-filgueiras.github.io/Performance-Comercial/projetos/performance-comercial/guias-do-relatorio/) |
-| O código e as dependências das 78 medidas | [Medidas DAX](https://ricardo-filgueiras.github.io/Performance-Comercial/projetos/performance-comercial/medidas-dax/) |
+| O código e as dependências das 90 medidas | [Medidas DAX](https://ricardo-filgueiras.github.io/Performance-Comercial/projetos/performance-comercial/medidas-dax/) |
 | Por que o projeto é como é | [Decisões técnicas](https://ricardo-filgueiras.github.io/Performance-Comercial/projetos/performance-comercial/decisoes-tecnicas/) |
 | Como trabalhar no projeto e na documentação | [Guia do desenvolvedor](https://ricardo-filgueiras.github.io/Performance-Comercial/projetos/performance-comercial/guia-do-desenvolvedor/) |
 | A visão geral da documentação | [Sobre esta documentação](https://ricardo-filgueiras.github.io/Performance-Comercial/projetos/performance-comercial/readme/) |
@@ -107,7 +107,7 @@ O comando faz o build e faz push do conteúdo estático para a branch `gh-pages`
 ## Autor
 
 **Ricardo Filgueiras**
-- LinkedIn: [ricardo-filgueiras-b4607b232](https://www.linkedin.com/in/ricardo-filgueiras-b4607b232/)
+- LinkedIn: [ricardo-c-filgueiras](https://www.linkedin.com/in/ricardo-c-filgueiras)
 - Dashboard publicado: [Power BI Service](https://app.powerbi.com/view?r=eyJrIjoiNjRlNmRhYzktODY2Yy00MTI2LWIyYTYtMDczNTFjNTkyZDMzIiwidCI6ImVhNmIyNzRlLTE4MmYtNDc0Yy04YWMwLTQzOWM5ZTE1Yjg3ZSJ9)
 
 ---

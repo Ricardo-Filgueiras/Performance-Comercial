@@ -1,6 +1,7 @@
 table zMetricas
 	lineageTag: cec9ca05-4ec4-4837-89ce-0575cab4e99e
 
+	/// Devolve o faturamento atual ou o do ano anterior, conforme o valor de `zMetricas[Metrica]` ("Atual" ou "Anterior").
 	measure 'Context Medida z' = ```
 			
 			
@@ -23,6 +24,7 @@ table zMetricas
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
+	/// Faturamento do mesmo período do ano anterior (repete `22 Faturamento LY`).
 	measure 'Linha Anterior' =
 			
 			
@@ -32,6 +34,7 @@ table zMetricas
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
+	/// Faturamento atual, quando a métrica selecionada é "Atual" ou não há seleção.
 	measure 'Linha Atual' =
 			
 			VAR _selecao = SELECTEDVALUE( zMetricas[Metrica] )
@@ -43,6 +46,7 @@ table zMetricas
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
+	/// Faturamento atual, quando não há métrica selecionada e o atual é maior ou igual ao do ano anterior.
 	measure 'Seta para Cima' = ```
 			
 			VAR _context = SELECTEDVALUE( zMetricas[Metrica] )
@@ -61,6 +65,7 @@ table zMetricas
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
+	/// Faturamento do ano anterior, quando não há métrica selecionada e o atual é menor.
 	measure 'Seta para baixo  ( limit sup )' = ```
 			
 			VAR _context = SELECTEDVALUE( zMetricas[Metrica] )
@@ -78,6 +83,7 @@ table zMetricas
 		displayFolder: Tooltip Rosca
 		lineageTag: f730d612-e8d7-4a11-aca5-ec01757e23ce
 
+	/// Faturamento atual, quando não há métrica selecionada e o atual é menor que o do ano anterior.
 	measure 'Seta para baixo  ( limit Inferior )' = ```
 			
 			VAR _context = SELECTEDVALUE( zMetricas[Metrica] )

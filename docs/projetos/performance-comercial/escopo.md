@@ -11,9 +11,9 @@ Permite acompanhar o desempenho comercial de uma empresa de vendas (faturamento,
 
 ## Objetivo
 
-O painel foi criado em 2024 como um conjunto de guias por tipo de análise. A reconstrução de 2026 moderniza o projeto em duas frentes:
+O painel foi criado em 2024 como um conjunto de guias por tipo de análise. A reconstrução de 2026 modernizou o projeto em duas frentes:
 
-- **Produto:** o painel passa a ser organizado por **quem usa**, em duas perspectivas, o supervisor e o vendedor (ver [ADR-015](decisoes-tecnicas.md#adr-015-produto-organizado-em-duas-perspectivas-supervisor-e-vendedor)). Cada uma responde às suas próprias perguntas, com as suas guias.
+- **Produto:** o painel passou a ser organizado por **quem usa**, em duas perspectivas, o supervisor e o vendedor (ver [ADR-015](decisoes-tecnicas.md#adr-015-produto-organizado-em-duas-perspectivas-supervisor-e-vendedor)). Cada uma responde às suas próprias perguntas, com as suas guias.
 - **Visual:** o [Rebrand do dashboard 2026](rebrand-2026.md) aplica o [design system](design-system.md), com componentes em HTML, CSS e SVG e recursos recentes do Power BI.
 
 Não há objetivo mensurável definido. Os indicadores de sucesso do texto anterior (tempo de resposta, engajamento dos usuários e opinião dos gestores) não se aplicam a um projeto sem usuários reais.
@@ -23,7 +23,7 @@ Não há objetivo mensurável definido. Os indicadores de sucesso do texto anter
 
 ## Perspectivas de uso
 
-O painel tem duas perspectivas. Como não há usuários reais nem segurança por linha (RLS, ver [ADR-011](decisoes-tecnicas.md#adr-011-projeto-de-portfolio-com-dados-fixos-sem-rls-e-sem-atualizacao-automatica)), **a perspectiva é escolhida, não autenticada**: na Capa, quem abre o painel escolhe ser supervisor ou vendedor e, em seguida, escolhe o gerente ou o vendedor num seletor. Sem essa escolha, as guias pedem que ela seja feita, em vez de mostrar os números da empresa inteira.
+O painel tem duas perspectivas. Como não há usuários reais nem segurança por linha (RLS, ver [ADR-011](decisoes-tecnicas.md#adr-011-projeto-de-portfolio-com-dados-fixos-sem-rls-e-sem-atualizacao-automatica)), **a perspectiva é escolhida, não autenticada**: na Capa, quem abre o painel escolhe ser supervisor ou vendedor e, em seguida, escolhe o gerente ou o vendedor num seletor. O seletor tem sempre um nome escolhido, então as guias das perspectivas nunca mostram os números da empresa inteira. Para isso existe a visão geral.
 
 ### Supervisor
 
@@ -33,7 +33,7 @@ O gerente de uma equipe. Vê **só a sua equipe**, por unidade, carteira e vende
 |---|---|
 | Como está a minha equipe: faturamento, resultado, margem e meta, contra o ano anterior? | Equipe |
 | Como a equipe vai em cada unidade? | Equipe |
-| Quais vendedores estão acima e abaixo da meta? Quem tem a maior carteira? | Vendedores |
+| Quais vendedores estão acima e abaixo da meta? Quem tem a maior carteira? | Vendedores da equipe |
 | Onde e quando a equipe vende? Que padrão explica uma variação? | Explorar |
 | O que merece atenção agora? | Insights |
 
@@ -61,32 +61,31 @@ Definidos sobre o modelo atual, sem tabelas novas. Os números foram conferidos 
 
 ## Organização das guias
 
-As guias abaixo são o alvo da reconstrução. A coluna "Hoje" diz de qual guia atual cada uma vem. A construção segue as fases do [Rebrand do dashboard 2026](rebrand-2026.md).
+Todas as guias abaixo estão prontas desde 17/12/2026. A construção seguiu as fases do [Rebrand do dashboard 2026](rebrand-2026.md).
 
-| Guia | Perspectiva | O que mostra | Hoje |
+| Guia | Perspectiva | O que mostra | Página |
 |---|---|---|---|
-| Capa | — | Escolha da perspectiva | [Capa](guias-do-relatorio/capa.md), redesenhada |
-| Equipe | Supervisor | Indicadores da equipe contra o ano anterior e a meta, evolução e desempenho por unidade | [Pronta](guias-do-relatorio/equipe.md) |
-| Vendedores | Supervisor | Ranking dos vendedores da equipe por faturamento, margem, porcentagem da meta e tamanho da carteira | [Pronta](guias-do-relatorio/vendedores-da-equipe.md) |
-| Explorar | Supervisor | [Exploração livre](guias-do-relatorio/explorar.md) por árvore de decomposição, sazonalidade, e mapa e tabela por cidade do cliente | [Pronta](guias-do-relatorio/explorar.md) |
-| Insights | Supervisor | Pontos de atenção calculados por DAX, e os clientes que deixaram de comprar | [Pronta](guias-do-relatorio/insights.md) |
-| Meu desempenho | Vendedor | Indicadores, meta, evolução e a posição na equipe | [Pronta](guias-do-relatorio/meu-desempenho.md) |
-| Minha carteira | Vendedor | Tamanho da carteira, clientes novos, clientes que pararam de comprar e ranking dos clientes | [Pronta](guias-do-relatorio/minha-carteira.md) |
+| Capa | — | Escolha da perspectiva | [Capa](guias-do-relatorio/capa.md) |
+| Equipe | Supervisor | Indicadores da equipe contra o ano anterior e a meta, evolução e desempenho por unidade | [Equipe](guias-do-relatorio/equipe.md) |
+| Vendedores da equipe | Supervisor | Ranking dos vendedores da equipe por faturamento, margem, porcentagem da meta e tamanho da carteira | [Vendedores da equipe](guias-do-relatorio/vendedores-da-equipe.md) |
+| Explorar | Supervisor | Exploração livre por árvore de decomposição, sazonalidade, e mapa e tabela por cidade do cliente | [Explorar](guias-do-relatorio/explorar.md) |
+| Insights | Supervisor | Pontos de atenção calculados por DAX, e os clientes que deixaram de comprar | [Insights](guias-do-relatorio/insights.md) |
+| Meu desempenho | Vendedor | Indicadores, meta, evolução e a posição na equipe | [Meu desempenho](guias-do-relatorio/meu-desempenho.md) |
+| Minha carteira | Vendedor | Tamanho da carteira, clientes novos, clientes que pararam de comprar e ranking dos clientes | [Minha carteira](guias-do-relatorio/minha-carteira.md) |
+| Comercial, Vendedores, Analítico e Mapa Calor | Visão geral | Todas as equipes e unidades juntas: indicadores, metas, matriz detalhada e sazonalidade | [Guias do relatório](guias-do-relatorio/index.md) |
 
-O menu lateral mostra a Capa e as guias da perspectiva escolhida: cinco itens para o supervisor e três para o vendedor. As dicas de ferramenta continuam no relatório, fora do menu.
-
-Até a reconstrução terminar, o relatório publicado continua com as guias atuais, descritas em [Guias do relatório](guias-do-relatorio/index.md) e em [Como usar](como-usar.md).
+O menu lateral mostra a Capa e as guias da mesma perspectiva: cinco itens para o supervisor, três para o vendedor e cinco na visão geral. As dicas de ferramenta ficam fora do menu. Os caminhos de uso estão em [Como usar](como-usar.md).
 
 ## Dentro do escopo
 
 - **Indicadores** (ver [regras de negócio](regras-de-negocio.md) e [medidas DAX](medidas-dax/index.md)): faturamento, custo, despesa, impostos, comissão, lucro bruto, margem bruta, resultado, margem, quantidade de vendas, positivação de clientes e de produtos, meta, porcentagem da meta e diferença para a meta.
-- **Indicadores planejados para as perspectivas:** tamanho da carteira, clientes novos, clientes que pararam de comprar, posição no ranking da equipe e média da equipe.
+- **Indicadores das perspectivas:** tamanho da carteira, clientes novos, clientes que pararam de comprar, posição no ranking da equipe e média da equipe.
 - **Comparações no tempo:** ano anterior (YoY), mês anterior (MoM) e acumulado no ano, aplicadas a faturamento, margem, resultado e comissão. O acumulado existe só para o faturamento.
 - **Dimensões de análise:** tempo (ano, semestre, trimestre, mês e dia), produto (categoria, subcategoria e produto), cliente (cliente, cidade e estado), vendedor (vendedor e gerente), unidade e forma de pagamento.
-- **Relatório atual** (ver [guias do relatório](guias-do-relatorio/index.md)): Capa, Comercial, Analítico, Mapa Calor, Vendedores e três dicas de ferramenta.
-- **Interatividade:** filtros por unidade, ano, mês, vendedor e forma de pagamento, botões de navegação em menu recolhível, dicas de ferramenta e visuais personalizados (cartões e tabelas em SVG e HTML).
+- **Relatório** (ver [guias do relatório](guias-do-relatorio/index.md)): 14 guias. São a Capa, quatro do supervisor, duas do vendedor, quatro da visão geral e três dicas de ferramenta.
+- **Interatividade:** filtros no cabeçalho (gerente e ano, vendedor e ano, ou mês, ano e unidade, conforme a guia), botões de navegação na Capa e no menu lateral, clique nos gráficos e tabelas nativos para filtrar, dicas de ferramenta e painéis em HTML e SVG.
 - **Dados** (ver [fontes de dados](fontes-de-dados.md)): planilhas Excel guardadas junto com o projeto, em `data/`, com vendas de janeiro de 2018 a abril de 2021 e metas até dezembro de 2021, em modo Import, com os caminhos em três parâmetros do Power Query.
-- **Modelo** (ver [modelo de dados](modelo-de-dados.md)): esquema estrela com duas tabelas fato (`fVendas` e `fMetas`) e sete dimensões. A reconstrução não muda as tabelas; as perspectivas usam medidas novas.
+- **Modelo** (ver [modelo de dados](modelo-de-dados.md)): esquema estrela com duas tabelas fato (`fVendas` e `fMetas`) e sete dimensões. A reconstrução não mudou as tabelas; as perspectivas usam medidas novas.
 
 ### Planejado, ainda não implementado
 
@@ -99,7 +98,7 @@ Não há data prevista para essas análises.
 
 - **Controle de acesso por usuário (RLS).** O modelo não tem papéis. A perspectiva é escolhida num seletor.
 - **Carteira fixa de clientes.** A carteira é deduzida das vendas.
-- **Mudança nas tabelas do modelo.** O modelo está concluído; a reconstrução acrescenta medidas.
+- **Mudança nas tabelas do modelo.** O modelo está concluído; a reconstrução só acrescentou medidas.
 - **Previsão de vendas, análise RFM e análise de perda de clientes (churn)** com modelo estatístico. A guia Minha carteira só conta os clientes que pararam de comprar.
 - **Atualização automática dos dados.** Os dados são fixos e não haverá valores depois de 31/12/2021.
 - **Validação por uma área de negócio.** Não existe área de negócio por trás do projeto.

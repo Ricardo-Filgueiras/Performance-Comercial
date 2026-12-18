@@ -6,7 +6,7 @@ Página de entrada do relatório. É a única guia que aparece na barra de guias
 
 ## Como ler
 
-- Os cartões **Supervisor** e **Vendedor**, com os textos e os nomes das guias, estão desenhados na imagem de fundo (`fundo-capa.png`). Por cima ficam oito botões transparentes, um para cada nome e para cada "Entrar". Todos levam às guias novas da [reconstrução de 2026](../escopo.md#organizacao-das-guias), todas prontas.
+- Os cartões **Supervisor** e **Vendedor**, com os textos e os nomes das guias, estão desenhados na imagem de fundo (`fundo-capa.png`). Por cima ficam oito botões transparentes, um para cada nome e para cada "Entrar". Todos levam às [guias das perspectivas](../escopo.md#organizacao-das-guias).
 - A faixa **Visão geral**, abaixo dos cartões, abre a guia Comercial, com todas as equipes e unidades juntas. O menu lateral dela leva a Vendedores, Analítico e Mapa Calor.
 - Três botões abrem páginas externas: o LinkedIn do autor, o repositório do projeto no GitHub e o canal do autor no YouTube.
 - A guia não tem indicadores, filtros nem medidas.

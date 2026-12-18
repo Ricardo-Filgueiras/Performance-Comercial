@@ -12,8 +12,8 @@ O que não dá para saber pelos arquivos está marcado como pendência e reunido
 |---|---|
 | Tabelas | 11: 2 fatos (`fVendas`, `fMetas`), 7 dimensões e 2 auxiliares (`_Medidas`, `zMetricas`) |
 | Relacionamentos | 10 (9 ativos e 1 inativo) |
-| Medidas DAX | 59 |
-| Guias do relatório | 8: 5 de análise e entrada e 3 dicas de ferramenta |
+| Medidas DAX | 90 |
+| Guias do relatório | 14: a Capa, 4 do supervisor, 2 do vendedor, 4 da visão geral e 3 dicas de ferramenta |
 | Período dos dados | Vendas de jan/2018 a abr/2021; metas de 2018 a 2021 |
 | Formato dos dados | Planilhas Excel, na pasta `data/` do repositório |
 
@@ -23,7 +23,7 @@ Os números vêm do script de levantamento, rodado sobre o projeto em 17/12/2026
 
 - **Painel publicado** no Power BI Service: [abrir o painel](https://app.powerbi.com/view?r=eyJrIjoiNjRlNmRhYzktODY2Yy00MTI2LWIyYTYtMDczNTFjNTkyZDMzIiwidCI6ImVhNmIyNzRlLTE4MmYtNDc0Yy04YWMwLTQzOWM5ZTE1Yjg3ZSJ9)
 - **Repositório:** [Performance-Comercial no GitHub](https://github.com/Ricardo-Filgueiras/Performance-Comercial)
-- **Autor:** Ricardo Filgueiras, no [LinkedIn](https://www.linkedin.com/in/ricardo-filgueiras-b4607b232/)
+- **Autor:** Ricardo Filgueiras, no [LinkedIn](https://www.linkedin.com/in/ricardo-c-filgueiras)
 
 ## Termos usados
 

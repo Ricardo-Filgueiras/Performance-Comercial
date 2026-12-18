@@ -7,10 +7,10 @@ O nome do arquivo de cada página foi escolhido pelo assunto da guia, não pelo 
 | # | Guia | Visuais | Como se chega |
 |---:|---|---:|---|
 | 1 | [Capa](capa.md) | 13 | Guia visível; é a primeira ao abrir o relatório |
-| 2 | [Comercial](comercial.md) | 14 | Capa e menu lateral das guias atuais |
-| 3 | [Vendedores](vendedores.md) | 16 | Menu lateral das guias atuais |
-| 4 | [Analítico](analitico.md) | 9 | Menu lateral das guias atuais |
-| 5 | [Mapa Calor](mapa-calor.md) | 11 | Menu lateral das guias atuais |
+| 2 | [Comercial](comercial.md) | 14 | Capa e menu lateral da visão geral |
+| 3 | [Vendedores](vendedores.md) | 16 | Menu lateral da visão geral |
+| 4 | [Analítico](analitico.md) | 9 | Menu lateral da visão geral |
+| 5 | [Mapa Calor](mapa-calor.md) | 11 | Menu lateral da visão geral |
 | 6 | [Equipe](equipe.md) | 14 | Capa e menu lateral da perspectiva |
 | 7 | [Vendedores da equipe](vendedores-da-equipe.md) | 13 | Capa e menu lateral da perspectiva |
 | 8 | [Explorar](explorar.md) | 13 | Capa e menu lateral da perspectiva |
@@ -23,13 +23,13 @@ O nome do arquivo de cada página foi escolhido pelo assunto da guia, não pelo 
 
 São 142 visuais no total.
 
-## Navegação em transição
+## Navegação
 
 A navegação foi refeita no [rebrand de 2026](../rebrand-2026.md). Conferido nos arquivos do relatório em 17/12/2026:
 
-- O menu lateral das quatro guias atuais (Comercial, Vendedores, Analítico e Mapa Calor) tem cinco botões transparentes sobre o desenho do fundo: Capa, Comercial, Vendedores, Analítico e Mapa Calor.
+- O menu lateral das quatro guias da visão geral (Comercial, Vendedores, Analítico e Mapa Calor) tem cinco botões transparentes sobre o desenho do fundo: Capa, Comercial, Vendedores, Analítico e Mapa Calor.
 - As quatro guias de análise têm menus suspensos de mês, ano e unidade no cabeçalho.
-- Na Capa, os oito botões de página levam às seis guias novas. Todas estão prontas. As quatro guias atuais abrem pela faixa "Visão geral" da Capa, que leva à Comercial; o menu lateral dela leva às outras três.
+- Na Capa, os oito botões de página levam às seis guias das perspectivas. As quatro da visão geral abrem pela faixa "Visão geral" da Capa, que leva à Comercial; o menu lateral dela leva às outras três.
 - O relatório não tem marcadores. Os oito botões que dependiam deles e o painel oculto de filtros das guias de análise foram removidos em 17/12/2026.
 - Todos os visuais têm texto alternativo, e a tecla Tab segue a ordem de leitura: menu, filtros e painéis, de cima para baixo.
 
@@ -37,11 +37,11 @@ No Power BI Desktop, as guias continuam acessíveis pela barra de guias.
 
 ## Guias ocultas
 
-13 das 14 guias estão marcadas como **ocultas** (`HiddenInViewMode`): só a Capa aparece na barra de guias de quem lê o relatório. As quatro guias de análise (Comercial, Analítico, Mapa Calor e Vendedores) ficam ocultas na barra, mas são o conteúdo principal, e se chega a elas pelos botões. As três páginas de dica de ferramenta são ocultas por natureza.
+13 das 14 guias estão marcadas como **ocultas** (`HiddenInViewMode`): só a Capa aparece na barra de guias de quem lê o relatório. As quatro guias de análise (Comercial, Analítico, Mapa Calor e Vendedores) ficam ocultas na barra, e se chega a elas pela Capa e pelo menu lateral. As três páginas de dica de ferramenta são ocultas por natureza.
 
 ## Problemas encontrados nos botões
 
-Corrigidos em 05/11/2026, antes do rebrand (a situação atual está em [Navegação em transição](#navegacao-em-transicao)). Cada botão passou a seguir o padrão dos botões que já funcionavam:
+Corrigidos em 05/11/2026, antes do rebrand (a situação atual está em [Navegação](#navegacao)). Cada botão passou a seguir o padrão dos botões que já funcionavam:
 
 - Na guia [Comercial](comercial.md), o botão "Botão desempenho on" apontava para o marcador inexistente `b665145e7737d486954d` e passou a apontar para `RankCidVisivel`, a visão do grupo em que ele está (o par simétrico, no outro grupo, aponta para `GeralCidadesTab`).
 - Na guia Comercial, o botão do menu lateral com o ícone "geral" não tinha destino e passou a levar à própria guia, como nas outras guias.

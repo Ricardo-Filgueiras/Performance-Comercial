@@ -161,7 +161,7 @@ Registro de decisões de arquitetura do painel no formato ADR (*Architecture Dec
 ## ADR-014: Design system e a regra "HTML para ler, nativo para interagir"
 
 - **Data:** 2026-11-06
-- **Commit:** a definir (Fase 0 do [Rebrand do dashboard 2026](rebrand-2026.md))
+- **Commit:** `daca2da` (Fase 0 do [Rebrand do dashboard 2026](rebrand-2026.md))
 
 **Contexto.** O [Rebrand do dashboard 2026](rebrand-2026.md), que redesenha a guia Comercial e depois as demais, tomou como inspiração um painel escuro com menu de ícone e nome, indicadores com barra de meta, ranking com barras e insights. As medidas HTML e SVG do projeto tinham cores e tamanhos escritos à mão, cada uma de um jeito, e o tema "Innovate" usava como primeira cor de série um azul quase igual ao fundo. A troca do cartão nativo pela faixa de indicadores em HTML mostrou também o limite de cada tipo de visual: o HTML controla o texto, mas não filtra nem navega.
 
@@ -172,7 +172,7 @@ Registro de decisões de arquitetura do painel no formato ADR (*Architecture Dec
 ## ADR-015: Produto organizado em duas perspectivas, supervisor e vendedor
 
 - **Data:** 2026-12-08
-- **Commit:** a definir (reconstrução de 2026)
+- **Commit:** `b991a3f` (reconstrução de 2026)
 
 **Contexto.** O painel foi criado em 2024 como um conjunto de guias por tipo de análise (Comercial, Analítico, Mapa Calor e Vendedores), sem dizer para quem cada uma serve. O [escopo](escopo.md) listava quatro perfis de público que nunca foram validados. Como projeto de portfólio, o painel precisa mostrar usos reconhecíveis e completos. Os dados limitam as definições: cada vendedor vende nas 10 unidades, cada cliente comprou de 5 a 6 vendedores em média e todas as unidades vendem para MG, RJ e SP.
 
@@ -184,7 +184,7 @@ Registro de decisões de arquitetura do painel no formato ADR (*Architecture Dec
 ## ADR-016: Tema claro neutro como padrão, com a cor reservada para o que pede atenção
 
 - **Data:** 2026-12-08
-- **Commit:** a definir (reconstrução de 2026)
+- **Commit:** `c324014` (reconstrução de 2026)
 
 **Contexto.** O design system da Fase 0 ([ADR-014](#adr-014-design-system-e-a-regra-html-para-ler-nativo-para-interagir)) usava um fundo azul-marinho. Num fundo saturado, toda cor compete com ele, e os gráficos de uma série só pintavam todas as barras de azul. O desenvolvedor trouxe referências de interfaces claras e "macias" e propôs um fundo neutro, para que a cor puxe o olhar só para o que importa.
 

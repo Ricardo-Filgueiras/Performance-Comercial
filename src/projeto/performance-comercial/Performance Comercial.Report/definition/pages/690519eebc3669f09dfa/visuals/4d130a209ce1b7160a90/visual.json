@@ -2,8 +2,8 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "4d130a209ce1b7160a90",
   "position": {
-    "x": 793.3333333333333,
-    "y": 22.22222222222222,
+    "x": 793.33333333333326,
+    "y": 22.222222222222221,
     "z": 14002,
     "height": 43.888888888888886,
     "width": 156.66666666666666,
@@ -43,6 +43,13 @@
               "expr": {
                 "Literal": {
                   "Value": "'Dropdown'"
+                }
+              }
+            },
+            "isInvertedSelectionMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }

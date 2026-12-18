@@ -234,12 +234,12 @@ HTML do anel de atingimento da meta da guia Vendedores, para o visual HTML Conte
 VAR _p = [41 Porcentagem Meta]
 VAR _fat = [01 Faturamento]
 VAR _meta = [43 Meta Comparavel]
--- Verde a partir de 60%, vermelho abaixo de 10%, azul entre os dois
-VAR _estado = SWITCH( TRUE(), ISBLANK( _p ), "", _p >= 0.6, "pos", _p < 0.1, "neg", "" )
+-- Mesma regra do cartão (70): verde na meta, atenção a partir de 90%, vermelho abaixo
+VAR _estado = SWITCH( TRUE(), ISBLANK( _p ), "", _p >= 1, "pos", _p >= 0.9, "atencao", "neg" )
 VAR _circ = 364.42
 VAR _arco = FORMAT( MIN( MAX( _p, 0 ), 1 ) * _circ, "0.00", "en-US" )
 -- CSS gerado de tokens.json (tema claro)
-VAR _css = "<style>.am{--trilho:#EBEEF2;--texto:#111827;--texto-2:#4B5563;--texto-3:#5F6B7A;--positivo:#1A7F37;--negativo:#CF222E;--neutro:#3987E5;font-family:'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif;color:var(--texto);height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;box-sizing:border-box;text-align:center}.am-rot{font-size:13px;color:var(--texto-2)}.am-centro{position:relative;display:grid;place-items:center;animation:am-sobe 400ms cubic-bezier(.2,.8,.2,1) both}.am svg{display:block;transform:rotate(-90deg)}.am-trilho{fill:none;stroke:var(--trilho)}.am-valor{fill:none;stroke:var(--neutro);stroke-linecap:round}.am.pos .am-valor{stroke:var(--positivo)}.am.neg .am-valor{stroke:var(--negativo)}.am-centro b{position:absolute;font-size:26px;font-weight:600;line-height:1}.am-det{font-size:12px;color:var(--texto-3)}@keyframes am-sobe{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}@media (prefers-reduced-motion:reduce){.am-centro{animation:none}}</style>"
+VAR _css = "<style>.am{--trilho:#EBEEF2;--texto:#111827;--texto-2:#4B5563;--texto-3:#5F6B7A;--positivo:#1A7F37;--atencao:#8A5C00;--negativo:#CF222E;--neutro:#3987E5;font-family:'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif;color:var(--texto);height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;box-sizing:border-box;text-align:center}.am-rot{font-size:13px;color:var(--texto-2)}.am-centro{position:relative;display:grid;place-items:center;animation:am-sobe 400ms cubic-bezier(.2,.8,.2,1) both}.am svg{display:block;transform:rotate(-90deg)}.am-trilho{fill:none;stroke:var(--trilho)}.am-valor{fill:none;stroke:var(--neutro);stroke-linecap:round}.am.pos .am-valor{stroke:var(--positivo)}.am.atencao .am-valor{stroke:var(--atencao)}.am.neg .am-valor{stroke:var(--negativo)}.am-centro b{position:absolute;font-size:26px;font-weight:600;line-height:1}.am-det{font-size:12px;color:var(--texto-3)}@keyframes am-sobe{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}@media (prefers-reduced-motion:reduce){.am-centro{animation:none}}</style>"
 RETURN
     IF(
         ISBLANK( _meta ),
@@ -249,7 +249,7 @@ RETURN
             & "<div class='am-centro'><svg width='132' height='132'>"
             & "<circle class='am-trilho' cx='66' cy='66' r='58' stroke-width='12'/>"
             & "<circle class='am-valor' cx='66' cy='66' r='58' stroke-width='12' stroke-dasharray='" & _arco & " 364.42'/>"
-            & "</svg><b>" & FORMAT( _p, "0%" ) & "</b></div>"
+            & "</svg><b>" & FORMAT( _p, "0.0 %", "pt-BR" ) & "</b></div>"
             & "<span class='am-det'>R$ " & FORMAT( _fat / 1E6, "#,0.0" ) & " mi de R$ " & FORMAT( _meta / 1E6, "#,0.0" ) & " mi</span></div>"
     )
 ```

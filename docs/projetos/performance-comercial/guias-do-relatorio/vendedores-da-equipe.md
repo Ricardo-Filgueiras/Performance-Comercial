@@ -2,7 +2,7 @@
 
 ## Para que serve
 
-Segunda guia da perspectiva **Supervisor**. Compara os vendedores de uma equipe: quem bateu a meta, quem vende mais, quem tem a melhor margem e quem tem a maior carteira. No menu ela aparece como "Vendedores"; o nome completo a distingue da guia [Vendedores](vendedores.md) atual, que mostra um vendedor por vez.
+Segunda guia da perspectiva **Supervisor**. Compara os vendedores de uma equipe: quem bateu a meta, quem vende mais, quem tem a melhor margem e quem tem a maior carteira. No menu ela aparece como "Vendedores"; o nome completo a distingue da guia [Vendedores](vendedores.md) da visão geral, que soma todos os vendedores.
 
 ## Como ler
 

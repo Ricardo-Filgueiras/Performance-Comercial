@@ -42,7 +42,7 @@ Prefira editar pelo Power BI Desktop e salvar. Editar o TMDL à mão funciona, m
         displayFolder: 01.Principais
     ```
 
-    Hoje 55 das 90 medidas têm `///` e 8 começam com comentário `//`.
+    Hoje as 90 medidas têm `///` e 8 começam com comentário `//`.
 
 ## Nomes
 
@@ -70,7 +70,7 @@ Prefira editar pelo Power BI Desktop e salvar. Editar o TMDL à mão funciona, m
 
 Sufixos de tempo: `LY` (mesmo período do ano anterior), `LM` (mês anterior), `YoY` (variação contra o ano anterior) e `MoM` (variação contra o mês anterior). O acumulado no ano (YTD) é `Acumulado`, sem sufixo.
 
-**Pastas de exibição.** `01.Principais`, `02. Temporais`, `03. Formatações` e `.Visuais SVG`. Repare que `01.Principais` não tem espaço depois do ponto e as outras têm.
+**Pastas de exibição.** `01.Principais`, `02. Temporais`, `03. Formatações`, `04. Auxiliares`, `Tooltip Rosca` e `.Visuais SVG`. Repare que `01.Principais` não tem espaço depois do ponto e as outras têm.
 
 As faixas **80 a 89** (rankings) e **90 a 99** (testes e desenvolvimento) tinham sido **reservadas** pelo desenvolvedor. Desde 17/12/2026, os painéis HTML das guias novas ocupam de 80 a 90, porque os números anteriores acabaram. Livres hoje: 91 a 99.
 
@@ -82,7 +82,7 @@ O que o código do modelo faz hoje (conferido nas 90 medidas):
 - **Variáveis (`VAR`):** 60 medidas usam variáveis, entre elas todas as de variação (`YoY` e `MoM`), a `04 Margem Bruta` e as de SVG. As medidas curtas (soma, subtração) não usam.
 - **Filtro de status explícito:** as medidas de valor filtram `dStatus[Id Status] = 1` dentro de `CALCULATE`.
 - **Comparações no tempo:** usam `SAMEPERIODLASTYEAR`, `DATEADD` e `DATESYTD`, com o filtro `dCalendario[Datas com Venda] = TRUE()` (ver [Comparações no tempo](regras-de-negocio.md#comparacoes-no-tempo)).
-- **Quase sem `FILTER`:** só a `69 HTML - Visual 03 - Comerical - Medida` usa a função `FILTER`, sobre uma tabela já resumida por gerente.
+- **`FILTER` só nas medidas de visual:** 16 medidas usam a função, todas painéis em HTML. As de cálculo não usam.
 - **Colunas calculadas:** só existem em `dCalendario` (`Datas com Venda`, `Semana dia Num` e `Semana dia Nome`). Valores de linha, como o total de uma venda, são calculados por medida (`SUMX`), não por coluna.
 - **Formatos de exibição:** moeda `"R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00` (algumas medidas sem centavos), percentual `0.00%;-0.00%;0.00%` e inteiros `#,0` ou `0`.
 

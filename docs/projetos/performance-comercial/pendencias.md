@@ -10,9 +10,9 @@ Ao responder uma pendência: atualize a página de origem, tire o aviso e mova a
 
 | # | Pendência | Página | Afeta números? | Dono | Prioridade |
 |---:|---|---|---|---|---|
-| 5 | Revisar a descrição das 35 medidas escritas a partir do código (as demais usam o texto `///` do modelo), em especial `50 Eixo Y max Grafico Comercial` e `53 Max Y Visual 01 pg Vendedores` | [Medidas DAX](medidas-dax/index.md) | não | Desenvolvedor | média |
+| 5 | Revisar a descrição das 35 medidas escritas a partir do código, gravadas também no modelo (`///`) em 17/12/2026, em especial `50 Eixo Y max Grafico Comercial` e `53 Max Y Visual 01 pg Vendedores` | [Medidas DAX](medidas-dax/index.md) | não | Desenvolvedor | média |
 | 6 | Revisar os textos "Para que serve" e "Como ler" das páginas de guia, deduzidos dos visuais | [Guias do relatório](guias-do-relatorio/index.md) | não | Desenvolvedor | baixa |
-| 7 | Revisar as jornadas de uso, deduzidas dos visuais e não testadas com usuários. Desde 08/12/2026 estão agrupadas pelas perspectivas supervisor e vendedor, com as jornadas planejadas da reconstrução | [Como usar](como-usar.md) | não | Desenvolvedor | baixa |
+| 7 | Revisar as jornadas de uso, reescritas em 17/12/2026 para as guias das duas perspectivas e da visão geral. São deduzidas dos visuais e não foram testadas com usuários | [Como usar](como-usar.md) | não | Desenvolvedor | baixa |
 | 8 | Conferir os nomes dos botões do Power BI Desktop no guia de atualizar os parâmetros, que não foi executado na escrita | [Fontes de dados](fontes-de-dados.md#como-atualizar-o-valor-dos-parametros) | não | Desenvolvedor | baixa |
 | 9 | Definir uma meta de tempo de resposta do relatório. O texto anterior falava em menos de 5 segundos, mas isso nunca foi medido | [Escopo](escopo.md) | não | Desenvolvedor | baixa |
 | 10 | Completar os motivos das decisões mais antigas, que o histórico do Git não registra | [Decisões técnicas](decisoes-tecnicas.md) | não | Desenvolvedor | baixa |
@@ -31,7 +31,6 @@ Problemas notados no modelo ou no relatório que a documentação não corrige (
 | 8 | A pasta local e os valores dos três parâmetros de caminho usam a grafia antiga "Performace-Comercial". Funciona, mas quem renomear a pasta precisa atualizar os parâmetros | [Fontes de dados](fontes-de-dados.md#parametros) |
 | 9 | `Catalogo.pdf` e a pasta `data/imagens/` estão no repositório, mas nenhuma consulta os usa | [Fontes de dados](fontes-de-dados.md#consultas-sem-uso-aparente) |
 | 10 | A documentação anterior, em `arquivo/`, usa os nomes antigos de medidas. É um histórico mantido de propósito. O relatório já usa os nomes atuais | [Arquivo](arquivo/index.md) |
-| 15 | Um produto do cadastro está com a marca "Northwin", provável erro de digitação de "Northwind" (15 produtos). Ele aparece como marca separada na árvore da guia Explorar. A correção é na planilha de origem | [Explorar](guias-do-relatorio/explorar.md) |
 
 ## Resolvidas
 
@@ -53,7 +52,7 @@ Respostas do desenvolvedor durante a reescrita da documentação.
 | 12 | A numeração 80 a 99 continua reservada? | Sim | 2026-10-21 |
 | 13 | A composição de despesa, impostos e comissão precisa ser definida? | Não, porque é um projeto de portfólio | 2026-10-21 |
 | 14 | `11 Qtde Vendas` deve contar vendas de qualquer status? | Sim, é intencional | 2026-10-21 |
-| 15 | A cor da meta (60% e 10%) e o uso de `ABS` na diferença para a meta são intencionais? | Sim | 2026-10-21 |
+| 15 | A cor da meta (60% e 10%) e o uso de `ABS` na diferença para a meta são intencionais? | Sim. **Mudou em 17/12/2026:** a cor segue a regra dos cartões (100% e 90%) | 2026-10-21 |
 | 16 | `35 Comissao MoM %` sem o filtro `Datas com Venda` é intencional? | Sim | 2026-10-21 |
 | 17 | É preciso validação de negócio? | Não: o projeto é de portfólio | 2026-10-21 |
 | 18 | O arquivo `LICENSE` deve ser criado? | Sim, criado com a licença MIT | 2026-10-21 |
@@ -74,3 +73,7 @@ Respostas do desenvolvedor durante a reescrita da documentação.
 | 33 | Oito botões sem marcador e o painel de filtros oculto | Removidos das quatro guias de análise. Os números não mudaram | 2026-12-17 |
 | 34 | Registro do visual personalizado PureViz | Removido de `report.json` | 2026-12-17 |
 | 35 | As quatro guias de análise ficam no relatório? | Sim: são a única visão de todas as equipes juntas | 2026-12-17 |
+| 36 | Qual é o endereço certo do LinkedIn? | O da Capa, `ricardo-c-filgueiras`, testado pelo desenvolvedor. Esta documentação usava outro e foi corrigida | 2026-12-17 |
+| 37 | O botão "Como usar" da Capa deve abrir o canal do YouTube? | Sim, testado pelo desenvolvedor | 2026-12-17 |
+| 38 | Marca "Northwin", erro de digitação de "Northwind" (observação 15) | Corrigida na planilha `Dimensões.xlsx`: Northwind tem agora 16 produtos | 2026-12-18 |
+| 39 | A pasta `design-system/` deve ir para o Git (observação 16)? | Não. Ela fica só na máquina do desenvolvedor; o relatório já leva os fundos e o tema que usa | 2026-12-18 |

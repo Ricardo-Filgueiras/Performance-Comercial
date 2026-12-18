@@ -2,7 +2,7 @@
 
 Esta página descreve as jornadas de quem usa o painel: em que momento da rotina, para tomar qual decisão e por quais guias passar.
 
-O painel tem duas perspectivas de uso, o **supervisor** e o **vendedor** (ver [Escopo](escopo.md#perspectivas-de-uso)). As jornadas das guias atuais estão agrupadas por perspectiva. As [jornadas planejadas](#jornadas-planejadas), no fim da página, descrevem o caminho pelas guias da reconstrução de 2026, que ainda não existem no relatório.
+O painel tem duas perspectivas de uso, o **supervisor** e o **vendedor** (ver [Escopo](escopo.md#perspectivas-de-uso)), e uma **visão geral**, com todas as equipes e unidades juntas.
 
 !!! info "Jornadas deduzidas dos visuais"
     O Performance Comercial é um projeto de portfólio, sem usuários reais e sem área de negócio para validar. As jornadas abaixo foram **deduzidas dos visuais das guias e do [escopo](escopo.md)** e não foram testadas com usuários. O "Quando" de cada uma é um cenário possível, não uma rotina observada.
@@ -10,72 +10,63 @@ O painel tem duas perspectivas de uso, o **supervisor** e o **vendedor** (ver [E
 ## Antes de começar
 
 - **Abrir o relatório:** use o [painel publicado](readme.md#links) ou abra o arquivo `.pbip` no Power BI Desktop (ver [Como atualizar o valor dos parâmetros](fontes-de-dados.md#como-atualizar-o-valor-dos-parametros)).
-- **Navegar:** comece pela [Capa](guias-do-relatorio/capa.md). A navegação está sendo refeita: hoje só parte dos botões leva a outra guia (ver [Navegação em transição](guias-do-relatorio/index.md#navegacao-em-transicao)).
-- **Filtrar:** as guias de análise têm filtros por unidade, ano, mês, vendedor e forma de pagamento. Os filtros valem para os visuais da guia. O painel deles está oculto até a navegação ser refeita.
-- **Período dos dados:** vendas de janeiro de 2018 a abril de 2021. Escolha o ano antes de ler os números; sem um ano escolhido, os cartões pedem a escolha em vez de comparar com o ano anterior.
+- **Navegar:** comece pela [Capa](guias-do-relatorio/capa.md). O cartão **Supervisor** e o cartão **Vendedor** abrem as guias de cada perspectiva, e "Abrir Comercial" abre a visão geral. Dentro das guias, use o menu lateral. Para trocar de perspectiva, volte à Capa.
+- **Filtrar:** os filtros ficam no cabeçalho. A escolha vale para todas as guias da mesma perspectiva e não muda as outras.
+
+    | Onde | Filtros |
+    |---|---|
+    | Supervisor | Gerente e ano |
+    | Vendedor | Vendedor e ano |
+    | Visão geral | Mês, ano e unidade |
+
+- **Período dos dados:** vendas de janeiro de 2018 a abril de 2021. Na visão geral, escolha um ano antes de ler os números; sem ele, os cartões pedem a escolha em vez de comparar com o ano anterior.
 
 ## Perspectiva Supervisor
 
-### Conferir o resultado do período
+### Conferir a situação da equipe
 
 - **Quem:** supervisor (gerente de equipe).
 - **Quando:** ao fechar um mês ou um ano.
-- **Decisão:** se o período foi bom e se o resultado se sustenta contra o ano anterior.
+- **Decisão:** se a equipe está bem e em que unidade agir.
 
-1. Abra a guia [Comercial](guias-do-relatorio/comercial.md).
-2. Filtre por **ano** e **mês** (e por unidade, se quiser).
-3. Olhe os cartões de **faturamento, resultado e margem**. Cada um mostra a variação contra o ano anterior, com seta e cor.
-4. Olhe o gráfico **Evolução Faturamento**. Passe o mouse sobre um ponto para ver o mês, o faturamento, a meta e a porcentagem da meta.
-5. Para entender de onde veio o faturamento, olhe a rosca por gerente e as barras por categoria, produto e subcategoria.
+1. Na Capa, clique em **Equipe** e escolha o **gerente** e o **ano** na guia [Equipe](guias-do-relatorio/equipe.md).
+2. Olhe os indicadores: faturamento, meta, resultado, margem e clientes atendidos, contra o ano anterior.
+3. Veja na evolução em que meses a equipe ficou acima ou abaixo da meta.
+4. Clique numa **unidade** para ver a página só com ela.
+5. Leia os **pontos de atenção**.
 
-### Acompanhar a meta de um vendedor
+### Acompanhar a meta dos vendedores
 
 - **Quem:** supervisor.
 - **Quando:** durante o mês, para ver quem está perto da meta.
 - **Decisão:** com quem conversar e onde agir.
 
-1. Abra a guia [Vendedores](guias-do-relatorio/vendedores.md).
-2. Escolha o **vendedor** no filtro, e o ano e o mês.
-3. Veja os cartões de **comissão, faturamento, margem e resultado**.
-4. Veja a **meta** e a diferença para a meta, e o visual com a porcentagem da meta. A cor indica a situação: verde a partir de 60% da meta, vermelho abaixo de 10% e cinza no meio.
-5. Olhe os gráficos por dia para ver em que dias o vendedor vendeu e comissionou mais.
+1. Abra a guia [Vendedores da equipe](guias-do-relatorio/vendedores-da-equipe.md).
+2. Na tabela, clique no título de uma coluna para ordenar por ela: meta, margem ou carteira, por exemplo.
+3. Em **Meta por mês**, veja quem bateu a meta em cada mês. A cor segue [as regras de metas](regras-de-negocio.md#metas).
+4. Clique num **vendedor** para ver os meses dele no gráfico.
 
-!!! warning "Diferença para a meta"
-    O valor da diferença para a meta é sempre positivo, porque usa valor absoluto. Ele **não diz** se o faturamento está acima ou abaixo da meta. Use a porcentagem da meta e a cor para saber a situação (ver [Metas](regras-de-negocio.md#metas)).
-
-### Ver quais cidades e produtos vendem mais
+### Descobrir o que explica uma variação
 
 - **Quem:** supervisor.
-- **Quando:** ao planejar visitas ou campanhas.
-- **Decisão:** onde concentrar esforço.
+- **Quando:** quando o faturamento subiu ou caiu e não está claro por quê.
+- **Decisão:** onde investigar: produto, cidade, unidade ou época do ano.
 
-1. Abra a guia [Comercial](guias-do-relatorio/comercial.md).
-2. Na área das cidades, leia a tabela personalizada. Ela alterna, ao passar o mouse, entre o faturamento e a variação da margem.
-3. Passe o mouse sobre uma cidade ou um produto para ver, na dica de ferramenta, os vendedores com faturamento, margem e porcentagem da meta.
-4. Nas barras por produto, compare categorias, produtos e subcategorias.
+1. Abra a guia [Explorar](guias-do-relatorio/explorar.md).
+2. Na faixa do topo, veja o produto, a cidade, a unidade e o mês que mais pesaram.
+3. Na árvore, clique nos itens para descer de categoria a subcategoria e cidade. O **+** abre outros níveis.
+4. No mapa, veja quais cidades foram melhor ou pior que a equipe.
+5. No calendário, veja em que meses e dias da semana a equipe vende mais.
 
-### Descobrir quando as vendas acontecem
-
-- **Quem:** supervisor.
-- **Quando:** ao dimensionar a equipe ou planejar promoções.
-- **Decisão:** em que meses e dias da semana reforçar a equipe.
-
-1. Abra a guia [Mapa Calor](guias-do-relatorio/mapa-calor.md).
-2. Escolha o ano.
-3. Leia a **matriz** de mês por dia da semana e compare o faturamento entre os meses e entre os dias da semana.
-4. Compare o ano atual com o ano anterior nos gráficos de linha, mês a mês e acumulado no ano.
-
-### Detalhar os números
+### Escolher o que merece atenção agora
 
 - **Quem:** supervisor.
-- **Quando:** quando um número chamou atenção em outra guia.
-- **Decisão:** onde está a causa de uma variação.
+- **Quando:** antes de uma reunião com a equipe.
+- **Decisão:** que assuntos levar e que clientes retomar.
 
-1. Abra a guia [Analítico](guias-do-relatorio/analitico.md).
-2. Aplique os filtros (ano, mês, unidade, vendedor, forma de pagamento).
-3. Na **matriz**, abra os níveis (cidade, estado, subcategoria, unidade) e leia abatimento, faturamento, margem, positivação de clientes e de produtos, quantidade de vendas e resultado.
-
-A guia [Equipe](guias-do-relatorio/equipe.md) já mostra a situação da equipe do gerente e os pontos de atenção: entre pela Capa, no cartão Supervisor. A guia [Vendedores da equipe](guias-do-relatorio/vendedores-da-equipe.md) compara os vendedores e mostra quem bateu a meta em cada mês. A guia [Explorar](guias-do-relatorio/explorar.md) mostra o que explica a variação do faturamento.
+1. Abra a guia [Insights](guias-do-relatorio/insights.md).
+2. Leia o resumo e compare **Para investigar** com **Pontos fortes**.
+3. Na lista de clientes que deixaram de comprar, clique num cliente para ver em que meses ele comprava.
 
 ## Perspectiva Vendedor
 
@@ -85,34 +76,49 @@ A guia [Equipe](guias-do-relatorio/equipe.md) já mostra a situação da equipe 
 - **Quando:** durante o mês, para saber quanto falta para a meta.
 - **Decisão:** onde concentrar as próximas vendas.
 
-1. Abra a guia [Vendedores](guias-do-relatorio/vendedores.md).
-2. Escolha o **seu nome** no filtro de vendedor, e o ano e o mês.
-3. Veja os cartões de **comissão, faturamento, margem e resultado** e a **meta**, como na jornada [Acompanhar a meta de um vendedor](#acompanhar-a-meta-de-um-vendedor).
-4. Nos gráficos por dia, veja em que dias vendeu e comissionou mais e quantos clientes atendeu (positivação).
+1. Na Capa, clique em **Meu desempenho** e escolha o **seu nome** e o **ano** na guia [Meu desempenho](guias-do-relatorio/meu-desempenho.md).
+2. Olhe faturamento, meta, resultado, margem e comissão, contra o ano anterior.
+3. Veja a sua **posição na equipe** e a distância da média.
+4. Clique num **mês** de um dos gráficos para ver os outros painéis só com ele.
 
-A guia [Meu desempenho](guias-do-relatorio/meu-desempenho.md) já mostra a comparação com a equipe e o resumo da carteira: entre pela Capa, no cartão Vendedor. A guia [Minha carteira](guias-do-relatorio/minha-carteira.md) mostra os clientes novos, os que pararam de comprar e os maiores.
+### Decidir quem visitar
+
+- **Quem:** vendedor.
+- **Quando:** ao planejar as visitas da semana.
+- **Decisão:** que clientes retomar e quais acompanhar de perto.
+
+1. Abra a guia [Minha carteira](guias-do-relatorio/minha-carteira.md).
+2. Em **Para visitar**, veja os inativos que mais compravam, com a cidade e a última compra.
+3. Em **Clientes novos**, veja quem começou a comprar há pouco.
+4. Em **Meus clientes**, ordene a tabela para achar os maiores.
+
+## Visão geral
+
+### Conferir o resultado da empresa
+
+- **Quem:** quem precisa dos números de todas as equipes juntas.
+- **Quando:** ao fechar um mês ou um ano.
+- **Decisão:** se o período foi bom e se o resultado se sustenta contra o ano anterior.
+
+1. Na Capa, clique em **Abrir Comercial**. A guia é a [Comercial](guias-do-relatorio/comercial.md).
+2. Escolha o **ano** e, se quiser, o mês e a unidade.
+3. Olhe os cartões de **faturamento, resultado e margem**.
+4. No gráfico **Evolução Faturamento**, passe o mouse sobre um ponto para ver o mês, o faturamento, a meta e a porcentagem da meta.
+5. Para entender de onde veio o faturamento, olhe a rosca por gerente, as barras por produto e a tabela de cidades.
+
+### Detalhar os números
+
+O menu lateral da Comercial leva às outras três guias da visão geral:
+
+- [Vendedores](guias-do-relatorio/vendedores.md): todos os vendedores somados, com a meta e os valores por dia. Para ver uma pessoa, use [Meu desempenho](guias-do-relatorio/meu-desempenho.md).
+- [Analítico](guias-do-relatorio/analitico.md): matriz por cidade, estado, subcategoria e unidade, para achar a causa de uma variação.
+- [Mapa Calor](guias-do-relatorio/mapa-calor.md): em que meses e dias da semana as vendas acontecem, e o ano atual contra o anterior.
 
 ## Cuidados ao ler os números
 
-- Os valores consideram só as **vendas válidas**. A **quantidade de vendas** conta vendas válidas e inválidas, então não se refere ao mesmo conjunto que o faturamento (ver [Vendas válidas](regras-de-negocio.md#vendas-validas)).
-- As margens são **razões** em porcentagem. A variação da margem contra o ano anterior é relativa, e não a diferença em pontos percentuais.
+- Os valores consideram só as **vendas válidas**. A **quantidade de vendas**, na guia Analítico, conta vendas válidas e inválidas, então não se refere ao mesmo conjunto que o faturamento (ver [Vendas válidas](regras-de-negocio.md#vendas-validas)).
+- A **diferença para a meta**, na guia Vendedores, é sempre positiva. Ela **não diz** se o faturamento ficou acima ou abaixo. Use a porcentagem da meta e a cor do anel.
+- A **meta** existe só por vendedor e mês. Com filtro de unidade, ela não aparece.
+- As **carteiras se sobrepõem**: o mesmo cliente compra de vários vendedores. Por isso a soma dos clientes de cada vendedor é maior que o total de clientes da equipe.
 - Os dados são fictícios. As vendas vão só até 30/04/2021, então 2021 é um ano parcial: as comparações com o ano anterior e com a meta usam só os mesmos meses (janeiro a abril).
-
-
-## Jornadas planejadas
-
-Caminho previsto nas guias da reconstrução de 2026 (ver [Organização das guias](escopo.md#organizacao-das-guias)). Ainda não implementado.
-
-### Supervisor: da situação da equipe à hipótese
-
-1. Na **Capa**, escolha **Supervisor** e o seu nome no seletor de gerente. As guias seguintes mostram só a sua equipe.
-2. Em **Equipe**, veja se a equipe está acima ou abaixo do ano anterior e da meta, e em que unidade.
-3. Em **Vendedores**, veja quem puxa o resultado para cima ou para baixo e quem tem a maior carteira.
-4. Em **Explorar**, abra a variação por produto, cidade, unidade e época do ano até encontrar um padrão. O mapa mostra onde estão os clientes.
-5. Em **Insights**, confira os pontos de atenção calculados e compare com as suas hipóteses.
-
-### Vendedor: dos meus números à minha carteira
-
-1. Na **Capa**, escolha **Vendedor** e o seu nome no seletor de vendedor.
-2. Em **Meu desempenho**, veja faturamento, comissão, resultado, margem e meta, e a sua posição em relação à média da equipe.
-3. Em **Minha carteira**, veja quantos clientes atendeu no período, quais são novos, quais pararam de comprar e quais são os maiores.
+- A perspectiva é **escolhida, não autenticada**: não há login nem segurança por linha.

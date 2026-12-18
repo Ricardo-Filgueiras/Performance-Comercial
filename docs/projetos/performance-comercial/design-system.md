@@ -3,12 +3,12 @@
 Padrão visual do relatório Performance Comercial: cores, tipografia, grade da página, componentes e o tema do Power BI. Serve para que cada guia nova ou redesenhada siga as mesmas regras, seja num visual nativo, seja numa medida que desenha HTML ou SVG.
 
 !!! info "Situação"
-    **Aprovado** pelo desenvolvedor em 06/11/2026, na Fase 0 do [Rebrand do dashboard 2026](rebrand-2026.md) (ver [ADR-014](decisoes-tecnicas.md#adr-014-design-system-e-a-regra-html-para-ler-nativo-para-interagir)). Ainda não foi aplicado ao relatório: o tema não está carregado e as guias continuam com o visual atual, exceto a faixa de indicadores da guia Comercial.
+    **Aprovado** pelo desenvolvedor em 06/11/2026, na Fase 0 do [Rebrand do dashboard 2026](rebrand-2026.md) (ver [ADR-014](decisoes-tecnicas.md#adr-014-design-system-e-a-regra-html-para-ler-nativo-para-interagir)). Aplicado ao relatório em 17/12/2026, com o **tema claro** ([ADR-016](decisoes-tecnicas.md#adr-016-tema-claro-neutro-como-padrao-com-a-cor-reservada-para-o-que-pede-atencao)). As tabelas de cores, a grade e o menu de seis itens desta página são os da Fase 0, no tema escuro, e ficam como registro. Os valores em vigor estão em `tokens.json` e em [Linguagem visual 2026](#linguagem-visual-2026-fase-2).
 
 !!! warning "Menu revisto em 08/12/2026"
-    A [ADR-015](decisoes-tecnicas.md#adr-015-produto-organizado-em-duas-perspectivas-supervisor-e-vendedor) organizou o painel em duas perspectivas. O menu passa a mostrar a Capa e as guias da perspectiva escolhida, e não mais os seis itens fixos citados abaixo (Capa, Comercial, Analítico, Mapa Calor, Vendedores e Insights). A grade de seis botões continua; os itens e a cor de destaque de cada perspectiva entram com a linguagem visual 2026 (Fase 2 do [rebrand](rebrand-2026.md)).
+    A [ADR-015](decisoes-tecnicas.md#adr-015-produto-organizado-em-duas-perspectivas-supervisor-e-vendedor) organizou o painel em duas perspectivas. O menu passou a mostrar a Capa e as guias da perspectiva escolhida, e não mais os seis itens fixos citados abaixo (Capa, Comercial, Analítico, Mapa Calor, Vendedores e Insights). Hoje são cinco itens para o supervisor, três para o vendedor e cinco na visão geral.
 
-Os arquivos ficam em `src/projeto/performance-comercial/design-system/`:
+Os arquivos ficam em `src/projeto/performance-comercial/design-system/`, que fica fora do Git por decisão do desenvolvedor (18/12/2026). Só alguns arquivos antigos estão no repositório. O relatório já leva os fundos e o tema que usa, em `StaticResources`:
 
 | Arquivo | Para que serve |
 |---|---|
@@ -24,7 +24,7 @@ Os arquivos ficam em `src/projeto/performance-comercial/design-system/`:
 | `maquete-comercial.html` | Maquete da Fase 0 (guia Comercial), substituída pela `maquete-v2.html` |
 | `gerar_fundos.py` | Lê as cores de `tokens.json` e gera os fundos das guias em SVG e, com `--png`, em PNG 2560 × 1440 (pelo Microsoft Edge). Para uma guia nova, acrescente uma entrada em `GUIAS` |
 | `fundos/fundo-<guia>.png` | Fundos prontos, um por guia (o da Comercial, do tema escuro, também em `.svg`). O PNG é o que entra no Power BI |
-| `fundos/fundo-transicao-<pagina>.png` | Fundos de transição das páginas atuais, gerados por `gerar_fundos.py --transicao`. Ver [Fundos de transição](#fundos-de-transicao) |
+| `fundos/fundo-transicao-<pagina>.png` | Fundos das quatro guias da visão geral, gerados por `gerar_fundos.py --transicao`. Ver [Fundos de transição](#fundos-de-transicao) |
 | `fundos/fundo-*-base.svg` e `.png` | Bases do tema claro (cinza e brilhos), geradas por `gerar_fundos.py --bases --png`. Ver [Fundos da linguagem 2026](#fundos-da-linguagem-2026) |
 | `prompt-fundo-capa.md` e `prompt-fundo-guias.md` | Prompts para gerar as bases com IA. Não usados: ficam como referência |
 | `fundos/*-guia-ia.png` e `.svg` | Imagens-guia de composição para anexar ao gerador de imagem junto com o prompt |
@@ -256,7 +256,7 @@ O texto da imagem não é lido por leitores de tela. Por isso cada visual leva, 
 ## Linguagem visual 2026 (Fase 2)
 
 !!! info "Situação"
-    **Aprovada** pelo desenvolvedor em 08/12/2026 na `maquete-v2.html`, com o tema claro ([ADR-016](decisoes-tecnicas.md#adr-016-tema-claro-neutro-como-padrao-com-a-cor-reservada-para-o-que-pede-atencao)). Ainda não aplicada ao relatório; os componentes já passaram no teste do Power BI Desktop (veja [Medidas HTML e os tokens](#medidas-html-e-os-tokens)).
+    **Aprovada** pelo desenvolvedor em 08/12/2026 na `maquete-v2.html`, com o tema claro ([ADR-016](decisoes-tecnicas.md#adr-016-tema-claro-neutro-como-padrao-com-a-cor-reservada-para-o-que-pede-atencao)). Aplicada ao relatório em 17/12/2026, depois de os componentes passarem no teste do Power BI Desktop (veja [Medidas HTML e os tokens](#medidas-html-e-os-tokens)).
 
 A Fase 2 do [rebrand](rebrand-2026.md) moderniza os componentes do projeto de 2024:
 
@@ -273,7 +273,7 @@ A Fase 2 do [rebrand](rebrand-2026.md) moderniza os componentes do projeto de 20
 ### Fundos da linguagem 2026
 
 !!! info "Situação"
-    Lista de fundos aprovada pelo desenvolvedor em 08/12/2026, e os sete fundos **gerados** no mesmo dia. As bases foram desenhadas por código, e não pela IA: as imagens geradas com os prompts ficaram abaixo das imagens-guia, então as imagens-guia, sem as marcações, viraram as bases. Ainda não aplicados ao relatório.
+    Lista de fundos aprovada pelo desenvolvedor em 08/12/2026, e os sete fundos **gerados** no mesmo dia. As bases foram desenhadas por código, e não pela IA: as imagens geradas com os prompts ficaram abaixo das imagens-guia, então as imagens-guia, sem as marcações, viraram as bases. Aplicados ao relatório em 17/12/2026.
 
 São **sete fundos finais**, um por guia, todos em 2560 × 1440 na pasta `fundos/`:
 
@@ -299,13 +299,13 @@ As bases saem de `python gerar_fundos.py --bases --png`; as cores vêm de `token
 
 **Fica no fundo** o que não muda com o filtro: menu com ícones, nomes e item ativo na cor da perspectiva, trilha, título da guia, linha do cabeçalho, painéis brancos com título e ícone, assentos com sombra suave dos seletores e dos links, e, na Capa, todos os textos dos cartões. **Fica nos visuais**, por cima: números, gráficos, legendas, o chip com gerente ou vendedor e período, os seletores e os botões nativos transparentes (menu, cartões da Capa e links).
 
-**Como entra no relatório:** o PNG da guia entra em **Formatar página › Plano de fundo da tela**, como em [Como entra no Power BI](#como-entra-no-power-bi-fase-2). As bases não entram direto no Power BI. O tema escuro antigo da guia Comercial (`fundo-comercial.png`) continua sendo gerado por `python gerar_fundos.py --png` até a guia ser substituída pela Equipe.
+**Como entra no relatório:** o PNG da guia entra em **Formatar página › Plano de fundo da tela**, como em [Como entra no Power BI](#como-entra-no-power-bi-fase-2). As bases não entram direto no Power BI. O tema escuro antigo da guia Comercial (`fundo-comercial.png`) não é mais usado no relatório. Ele ainda pode ser gerado por `python gerar_fundos.py --png`.
 
 #### Fundos de transição
 
-Os fundos da Equipe e do Meu desempenho trazem desenhados o menu e os títulos de painel das guias novas. Esses títulos não batem com os visuais que as páginas atuais mostram, e o conteúdo das guias novas ainda depende das specs do supervisor e do vendedor. Por isso, desde 17/12/2026, as páginas atuais usam **fundos de transição**, gerados por `python gerar_fundos.py --transicao`:
+Os fundos da Equipe e do Meu desempenho trazem desenhados o menu e os títulos de painel das guias novas. Esses títulos não batem com os visuais das quatro guias da visão geral. Por isso, desde 17/12/2026, elas usam fundos próprios, criados como **fundos de transição** e mantidos em definitivo, gerados por `python gerar_fundos.py --transicao`:
 
-- O menu tem as páginas que existem hoje: Capa, Comercial, Vendedores, Analítico e Mapa calor.
+- O menu tem as páginas da visão geral: Capa, Comercial, Vendedores, Analítico e Mapa calor.
 - O cabeçalho traz a trilha, o título da página e três assentos vazios: Ano (x 792, largura 160), Mês (x 960, largura 160) e Filtros (x 1128, largura 136), todos em y 24 com altura 40.
 - Os painéis ficam vazios, sem título nem ícone, cada um do tamanho de um visual que já existe. O título fica no próprio visual.
 
@@ -316,7 +316,7 @@ Os fundos da Equipe e do Meu desempenho trazem desenhados o menu e os títulos d
 | Analítico | `fundo-transicao-analitico.png` | supervisor | Matriz 128, 88, 1136 × 616 |
 | Mapa Calor | `fundo-transicao-mapa-calor.png` | supervisor | Mapa de calor 128, 88, 560 × 616 · comparações 704, 88 e 704, 404, 560 × 300 |
 
-Os botões do menu ficam em x 12, largura 88, altura 64, nos y 96 (Capa), 168, 240, 312 e 384. Quando as guias novas forem especificadas, os fundos de transição saem e entram os fundos finais da tabela acima.
+Os botões do menu ficam em x 12, largura 88, altura 64, nos y 96 (Capa), 168, 240, 312 e 384. As guias das perspectivas usam os fundos finais da tabela acima.
 
 ### Componentes HTML
 
